@@ -799,7 +799,7 @@ input:focus, select:focus, textarea:focus {
 <div class="hero">
   <div>
     <h1>Oral Clinical Assessment</h1>
-    <p>Hands-Free Sequential Voice Assistant & Anatomical Lesion Map</p>
+    <p>Hands-Free Sequential Voice Assistant &amp; Anatomical Lesion Map</p>
   </div>
   <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
     <button id="masterDictationBtn" type="button" class="dictation-master-btn" onclick="toggleVoiceAssistant()" aria-label="Open AI voice assistant">
@@ -991,7 +991,7 @@ input:focus, select:focus, textarea:focus {
         </select>
       </div>
       <div class="field">
-        <label for="tobacco_containing_tooth_powder">Tooth Powder</label>
+        <label for="tooth_powder">Tooth Powder</label>
         <select id="tooth_powder" name="tooth_powder">
           <option value="">Select</option>
           <option value="Danth Manjan">Danth Manjan</option>
@@ -1129,7 +1129,7 @@ input:focus, select:focus, textarea:focus {
       </select>
     </div>
     <div class="field full">
-      <label for="other_systemic_diseases">Other Systemic Diseases & Clinical Notes</label>
+      <label for="other_systemic_diseases">Other Systemic Diseases &amp; Clinical Notes</label>
       <input id="other_systemic_diseases" name="other_systemic_diseases" placeholder="Enter clinical notes...">
     </div>
   </div>
@@ -1137,7 +1137,7 @@ input:focus, select:focus, textarea:focus {
 
 <!-- ================= 6. SYMPTOMS & ANATOMICAL LESION MAP ================= -->
 <div class="card">
-  <h2 class="section-title"><span>6</span> Symptoms & Interactive Lesion Mapping</h2>
+  <h2 class="section-title"><span>6</span> Symptoms &amp; Interactive Lesion Mapping</h2>
   <div class="grid">
     <div class="field">
       <label for="pain_presence">Pain Presence</label>
@@ -1236,7 +1236,7 @@ input:focus, select:focus, textarea:focus {
               <option value="">Select</option>
               <option value="Irregular">Irregular</option>
               <option value="Ill-defined">Ill-defined</option>
-                          </select>
+            </select>
           </div>
           <div class="field">
             <label for="lesion_surface_characteristics">Surface Characteristics</label>
@@ -1292,7 +1292,7 @@ input:focus, select:focus, textarea:focus {
                   Remove
                 </button>
               </div>
-              <div class="camera-note">Use the rear camera when available for a clearer clinical image.</div>
+              <div class="camera-note">Use the rear camera when available for a clearer clinical image. The image is uploaded to secure storage when you save the assessment.</div>
             </div>
           </div>
           <div class="field">
@@ -1357,7 +1357,7 @@ input:focus, select:focus, textarea:focus {
 
 <!-- ================= 7. EXAMINATION & LYMPH NODES ================= -->
 <div class="card">
-  <h2 class="section-title"><span>7</span> Examination & Lymph Nodes</h2>
+  <h2 class="section-title"><span>7</span> Examination &amp; Lymph Nodes</h2>
   <div class="grid">
     <div class="field">
       <label for="inter_incisal_distance_mm">Inter-Incisal Distance (mm)</label>
@@ -1530,10 +1530,44 @@ if ('speechSynthesis' in window) {
 }
 
 /* =========================================
+   SUPABASE STORAGE: LESION IMAGE
+   Bucket: lesion-images (private). The DB column
+   oral_clinical_assessments.lesion_image stores the storage path.
+========================================= */
+const LESION_BUCKET = 'lesion-images';
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
+
+async function uploadLesionImage(file, patientId, assessmentId) {
+  if (!file || !file.size) return null;
+  if (!file.type.startsWith('image/')) throw new Error('Lesion file must be an image.');
+  if (file.size > MAX_IMAGE_BYTES) throw new Error('Lesion image must be under 10 MB.');
+
+  const ext = (file.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+  const safePatient = String(patientId).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const path = `${safePatient}/${assessmentId}.${ext}`;
+
+  const { error } = await supabaseClient.storage
+    .from(LESION_BUCKET)
+    .upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error;
+  return path;
+}
+
+// Use this wherever you display the image later (patients page, analytics, etc.)
+async function getLesionImageUrl(path, expiresInSec = 3600) {
+  if (!path || !supabaseClient) return null;
+  const { data, error } = await supabaseClient.storage
+    .from(LESION_BUCKET)
+    .createSignedUrl(path, expiresInSec);
+  return error ? null : data.signedUrl;
+}
+
+/* =========================================
    GEOLOCATION CAPTURE
 ========================================= */
 function captureGeoLocation() {
   const geoStatus = $('geoStatus');
+  if (!geoStatus) return;
   if (!('geolocation' in navigator)) {
     geoStatus.textContent = 'Geolocation not supported by this browser.';
     return;
@@ -1575,7 +1609,6 @@ function normalizeVoiceText(text) {
     .replace(/\byears?\b/g, 'years')
     .replace(/\bdays?\b/g, 'days')
     // Speech-recognition commonly hears "male" as "mail".
-    .replace(/\bmail\b/g, 'male')
     .replace(/\bmail\b/g, 'male')
     .replace(/\s+/g, ' ')
     .trim();
@@ -1746,8 +1779,7 @@ function splitVoiceStatements(transcript) {
  *  sex male religion is Hindu occupation is student"
  *
  * Each field marker is located independently. The value for a field ends
- * exactly where the NEXT field marker begins. This prevents the old bug
- * where one spoken sentence was inserted into a single field.
+ * exactly where the NEXT field marker begins.
  */
 function parseVoiceFieldStatements(transcript) {
   const fields = getVoiceFieldElements();
@@ -1780,7 +1812,6 @@ function parseVoiceFieldStatements(transcript) {
   let match;
 
   while ((match = regex.exec(source)) !== null) {
-    const matchedText = match[0];
     const aliasText = match[1];
     const normalizedAlias = normalizeVoiceText(aliasText);
 
@@ -1825,8 +1856,6 @@ function parseVoiceFieldStatements(transcript) {
       .replace(/^\s*(?:and|then)\s+/i, '')
       .trim();
 
-    // For bare phrases like "sex male", the regex marker consumes "sex"
-    // and the value remains "male".
     if (value) {
       matches.push({
         field: marker.field,
@@ -2046,7 +2075,6 @@ function startNextDictationStep() {
 
   isAutoDictating = true;
   btn.classList.add('active');
-  btn.textContent = '⏹ Stop Auto-Dictation';
 
   if (currentField) {
     currentField.classList.remove('dictating-active');
@@ -2130,7 +2158,7 @@ function speakText(text, onEndCallback) {
 function stopAutoDictation() {
   isAutoDictating = false;
   if (recognition) {
-    recognition.abort();
+    try { recognition.abort(); } catch (_) {}
   }
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
@@ -2139,8 +2167,7 @@ function stopAutoDictation() {
     currentField.classList.remove('dictating-active');
   }
   const btn = $('masterDictationBtn');
-  btn.classList.remove('active');
-  btn.textContent = 'Voice Assistant';
+  if (btn && !isConversationalListening) btn.classList.remove('active');
 }
 
 /* =========================================
@@ -2427,10 +2454,11 @@ function toggle(id, show) {
 
 async function resetFormState() {
   stopAutoDictation();
+  removeLesionImage();                       // clear captured image + preview
   activeTeeth.clear();
   document.querySelectorAll('.tooth-btn').forEach(btn => btn.classList.remove('selected'));
   $('pointerPin').classList.add('hidden');
-  $('geoStatus') && ($('geoStatus').textContent = '');
+  if ($('geoStatus')) $('geoStatus').textContent = '';
   $('status').className = 'status';
   $('status').textContent = '';
   selectedPatient = null;
@@ -2449,10 +2477,16 @@ async function resetFormState() {
 ========================================= */
 let activeCameraStream = null;
 
+function showToast(message, type) {
+  const status = $('status');
+  if (!status) { alert(message); return; }
+  status.className = `status ${type === 'error' ? 'error' : 'ok'}`;
+  status.textContent = message;
+}
+
 async function openLesionCamera(event) {
   if (event) event.stopPropagation();
 
-  const box = $('cameraBox');
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     showToast('Camera access is not supported by this browser.', 'error');
     return;
@@ -2476,7 +2510,6 @@ async function openLesionCamera(event) {
     }
 
     // Prefer an external/USB camera when one is available.
-    // Browser labels commonly expose USB/Webcam/HD Camera names.
     const usbCamera = cameras.find(device => {
       const label = (device.label || '').toLowerCase();
       return /usb|webcam|external|hd camera|logitech|brio|c920|c922|elgato/.test(label);
@@ -2487,7 +2520,6 @@ async function openLesionCamera(event) {
       return !/integrated|built.?in|facetime|front camera/.test(label);
     }) || cameras[0];
 
-    // Open the camera directly in our own capture interface.
     activeCameraStream = await navigator.mediaDevices.getUserMedia({
       video: {
         deviceId: { exact: selectedCamera.deviceId },
@@ -2505,7 +2537,6 @@ async function openLesionCamera(event) {
 }
 
 function openCameraCaptureModal(stream, cameraName) {
-  // Reuse an existing camera modal if present.
   let modal = $('lesionCameraModal');
 
   if (!modal) {
@@ -2788,7 +2819,8 @@ function buildPayload() {
   for (const [key, value] of Object.entries(raw)) {
     const trimmed = typeof value === 'string' ? value.trim() : value;
     if (value instanceof File) {
-      payload[key] = value && value.size > 0 ? value.name : null;
+      // Replaced with the storage path after upload in handleFormSubmit.
+      payload[key] = null;
     } else if (trimmed === '') {
       payload[key] = null;
     } else if (INT_FIELDS.includes(key)) {
@@ -2819,6 +2851,8 @@ async function handleFormSubmit(e) {
   submitBtn.textContent = 'Saving...';
 
   let assessmentSaved = false;
+  let uploadedPath = null;
+
   try {
     if (!supabaseClient) throw new Error('Supabase client is not initialized. Ensure config/config.js provides SUPABASE_URL and SUPABASE_ANON_KEY.');
     if (!selectedPatient) throw new Error('Please select a registered patient before saving the assessment.');
@@ -2837,20 +2871,35 @@ async function handleFormSubmit(e) {
     if (assessmentError) throw assessmentError;
     assessmentSaved = true;
 
+    // Upload lesion image to Supabase Storage (optional field)
+    const file = $('lesion_image').files[0];
+    if (file) {
+      submitBtn.textContent = 'Uploading image...';
+      uploadedPath = await uploadLesionImage(file, selectedPatient.patient_id, assessmentMeta.assessment_id);
+    }
+
     const payload = buildPayload();
+    payload.lesion_image = uploadedPath;   // storage path, or null if no image
+
+    submitBtn.textContent = 'Saving...';
     const { error: clinicalError } = await supabaseClient
       .from('oral_clinical_assessments')
       .insert([payload]);
-    if (clinicalError) {
-      await supabaseClient.from('assessments').delete().eq('assessment_id', assessmentMeta.assessment_id);
-      assessmentSaved = false;
-      throw clinicalError;
-    }
+    if (clinicalError) throw clinicalError;
 
     status.className = 'status ok';
     status.textContent = `Assessment ${assessmentMeta.assessment_no} saved successfully for ${selectedPatient.patient_name} (${selectedPatient.patient_id}).`;
   } catch (err) {
     console.error('Save failed:', err);
+
+    // Roll back partial writes
+    if (uploadedPath) {
+      try { await supabaseClient.storage.from(LESION_BUCKET).remove([uploadedPath]); } catch (_) {}
+    }
+    if (assessmentSaved) {
+      try { await supabaseClient.from('assessments').delete().eq('assessment_id', assessmentMeta.assessment_id); } catch (_) {}
+    }
+
     status.className = 'status error';
     status.textContent = `Save failed: ${err.message || err}`;
   } finally {
@@ -2858,7 +2907,9 @@ async function handleFormSubmit(e) {
     submitBtn.textContent = 'Save Assessment';
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
   }
-}document.querySelectorAll('select, input').forEach(el => {
+}
+
+document.querySelectorAll('select, input').forEach(el => {
   el.addEventListener('change', sync);
   el.addEventListener('input', evaluateRisk);
 });
