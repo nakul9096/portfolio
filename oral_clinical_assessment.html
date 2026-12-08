@@ -483,6 +483,18 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
+
+/* Camera picker dialog */
+.camera-picker { padding: 0 18px 4px; }
+.camera-picker label { display:block; margin-bottom:6px; color:#cbd5e1; font-size:12px; font-weight:600; }
+.camera-picker select { width:100%; }
+.camera-detect-msg { margin-top:8px; font-size:12px; color:#93c5fd; min-height:18px; }
+.camera-detect-msg.warn { color:#fbbf24; }
+.camera-detect-msg.ok { color:#6ee7b7; }
+.camera-video-wrap { position:relative; margin-top:12px; background:#02060d; }
+.camera-video-wrap .camera-video-loading { position:absolute; inset:0; display:none; align-items:center; justify-content:center; color:#8fa5c4; font-size:13px; background:rgba(2,6,23,.6); }
+.camera-video-wrap.loading .camera-video-loading { display:flex; }
+
 .actions { display: flex; justify-content: flex-end; gap: 12px; }
 
 .btn {
@@ -1292,7 +1304,7 @@ input:focus, select:focus, textarea:focus {
                   Remove
                 </button>
               </div>
-              <div class="camera-note">Use the rear camera when available for a clearer clinical image. The image is uploaded to secure storage when you save the assessment.</div>
+              <div class="camera-note">A connected USB / endoscopic camera is selected automatically; otherwise the laptop camera is used. You can pick any available camera in the dialog. The image is uploaded to secure storage when you save the assessment.</div>
             </div>
           </div>
           <div class="field">
@@ -2476,6 +2488,8 @@ async function resetFormState() {
    LESION CAMERA CAPTURE UI
 ========================================= */
 let activeCameraStream = null;
+let cameraList = [];
+let cameraStartToken = 0;
 
 function showToast(message, type) {
   const status = $('status');
@@ -2484,94 +2498,240 @@ function showToast(message, type) {
   status.textContent = message;
 }
 
+/* ---- Camera classification: endoscope/USB first, laptop camera last ---- */
+const CAM_ENDOSCOPE_RE = /endoscop|borescope|otoscope|inspection|dental|intraoral|oral/i;
+const CAM_BUILTIN_RE   = /integrated|built.?in|facetime|front|laptop|internal|obs|virtual|snap|droidcam|ir camera|infrared/i;
+const CAM_USB_RE       = /usb|external|uvc|webcam|hd camera|logitech|brio|c920|c922|elgato/i;
+
+function classifyCamera(label) {
+  const l = label || '';
+  if (CAM_ENDOSCOPE_RE.test(l)) return { rank: 0, tag: 'Endoscopic / USB' };
+  if (CAM_BUILTIN_RE.test(l))   return { rank: 3, tag: 'Laptop / built-in' };
+  if (CAM_USB_RE.test(l))       return { rank: 1, tag: 'USB / External' };
+  return { rank: 2, tag: '' };
+}
+
+async function refreshCameraList() {
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  cameraList = devices
+    .filter(d => d.kind === 'videoinput')
+    .map((d, i) => {
+      const label = d.label || `Camera ${i + 1}`;
+      const c = classifyCamera(label);
+      return { deviceId: d.deviceId, label, rank: c.rank, tag: c.tag };
+    })
+    .sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label));
+  return cameraList;
+}
+
+function populateCameraSelect(preferredId) {
+  const select = $('cameraSelect');
+  const msg = $('cameraDetectMsg');
+  select.innerHTML = '';
+
+  cameraList.forEach(cam => {
+    const opt = document.createElement('option');
+    opt.value = cam.deviceId;
+    opt.textContent = cam.tag ? `${cam.label}  —  ${cam.tag}` : cam.label;
+    select.appendChild(opt);
+  });
+
+  const hasPreferred = preferredId && cameraList.some(c => c.deviceId === preferredId);
+  if (hasPreferred) {
+    select.value = preferredId;
+  } else {
+    select.selectedIndex = 0; // best-ranked: endoscopic/USB first, laptop last
+  }
+
+  const best = cameraList.find(c => c.deviceId === select.value);
+  const usbFound = cameraList.some(c => c.rank <= 1);
+  if (usbFound && best && best.rank <= 1) {
+    msg.className = 'camera-detect-msg ok';
+    msg.textContent = `USB / endoscopic camera detected: ${best.label}`;
+  } else if (usbFound) {
+    msg.className = 'camera-detect-msg ok';
+    msg.textContent = 'USB / endoscopic camera available in the list.';
+  } else {
+    msg.className = 'camera-detect-msg warn';
+    msg.textContent = 'No USB / endoscopic camera found — using the laptop camera. Plug it in and press Refresh.';
+  }
+}
+
+async function startCameraStream(deviceId) {
+  const token = ++cameraStartToken;
+  const video = $('lesionCameraVideo');
+  const wrap = $('cameraVideoWrap');
+  if (wrap) wrap.classList.add('loading');
+  stopActiveStream();
+
+  let stream = null;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    });
+  } catch (err) {
+    try {
+      // Some endoscope cameras reject resolution hints — retry with defaults.
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { deviceId: { exact: deviceId } },
+        audio: false
+      });
+    } catch (err2) {
+      console.error('Camera start failed:', err2);
+      if (wrap) wrap.classList.remove('loading');
+      const msg = $('cameraDetectMsg');
+      if (msg) {
+        msg.className = 'camera-detect-msg warn';
+        msg.textContent = 'Could not start this camera (it may be in use by another app). Choose another camera.';
+      }
+      return;
+    }
+  }
+
+  // A newer selection happened while this one was starting
+  if (token !== cameraStartToken) {
+    stream.getTracks().forEach(t => t.stop());
+    return;
+  }
+
+  activeCameraStream = stream;
+  video.srcObject = stream;
+  if (wrap) wrap.classList.remove('loading');
+}
+
+function stopActiveStream() {
+  if (activeCameraStream) {
+    activeCameraStream.getTracks().forEach(track => track.stop());
+    activeCameraStream = null;
+  }
+  const video = $('lesionCameraVideo');
+  if (video) video.srcObject = null;
+}
+
+function ensureCameraModal() {
+  let modal = $('lesionCameraModal');
+  if (modal) return modal;
+
+  modal = document.createElement('div');
+  modal.id = 'lesionCameraModal';
+  modal.className = 'camera-capture-modal';
+  modal.innerHTML = `
+    <div class="camera-capture-card">
+      <div class="camera-capture-header">
+        <div>
+          <strong>Capture Lesion Image</strong>
+          <span id="activeCameraName">Select a camera</span>
+        </div>
+        <button type="button" class="camera-close-btn" onclick="closeLesionCamera()" aria-label="Close">×</button>
+      </div>
+      <div class="camera-picker">
+        <label for="cameraSelect">Available cameras</label>
+        <select id="cameraSelect"></select>
+        <div id="cameraDetectMsg" class="camera-detect-msg">Detecting cameras…</div>
+      </div>
+      <div class="camera-video-wrap" id="cameraVideoWrap">
+        <video id="lesionCameraVideo" autoplay playsinline muted></video>
+        <div class="camera-video-loading">Starting camera…</div>
+      </div>
+      <div class="camera-capture-actions">
+        <button type="button" class="btn primary" id="cameraCaptureBtn" onclick="takeLesionSnapshot()">Capture Image</button>
+        <button type="button" class="btn secondary" onclick="reloadCameraList()">Refresh cameras</button>
+        <button type="button" class="btn secondary" onclick="closeLesionCamera()">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  $('cameraSelect').addEventListener('change', e => {
+    const cam = cameraList.find(c => c.deviceId === e.target.value);
+    $('activeCameraName').textContent = cam ? cam.label : '';
+    startCameraStream(e.target.value);
+  });
+  return modal;
+}
+
+async function reloadCameraList() {
+  const select = $('cameraSelect');
+  const previous = select ? select.value : null;
+  try {
+    await refreshCameraList();
+  } catch (err) {
+    console.error('Camera enumeration failed:', err);
+    return;
+  }
+  if (!cameraList.length) {
+    $('cameraSelect').innerHTML = '';
+    const msg = $('cameraDetectMsg');
+    msg.className = 'camera-detect-msg warn';
+    msg.textContent = 'No camera found. Connect a camera and press Refresh.';
+    stopActiveStream();
+    return;
+  }
+  populateCameraSelect(previous);
+  const chosen = cameraList.find(c => c.deviceId === $('cameraSelect').value);
+  $('activeCameraName').textContent = chosen ? chosen.label : '';
+  // Restart only if the selection changed or nothing is streaming
+  if (!activeCameraStream || chosen.deviceId !== previous) {
+    startCameraStream($('cameraSelect').value);
+  }
+}
+
 async function openLesionCamera(event) {
   if (event) event.stopPropagation();
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showToast('Camera access is not supported by this browser.', 'error');
+    showToast('Camera access is not supported by this browser (HTTPS or localhost is required).', 'error');
     return;
   }
 
+  const modal = ensureCameraModal();
+  modal.classList.add('open');
+  $('cameraSelect').innerHTML = '';
+  $('activeCameraName').textContent = 'Detecting cameras…';
+  $('cameraDetectMsg').className = 'camera-detect-msg';
+  $('cameraDetectMsg').textContent = 'Detecting cameras…';
+
   try {
-    // Ask for permission and enumerate the actual cameras.
-    const initialStream = await navigator.mediaDevices.getUserMedia({
-      video: true,
-      audio: false
-    });
+    // Permission must be granted before device labels become visible.
+    const tmp = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    tmp.getTracks().forEach(t => t.stop());
 
-    initialStream.getTracks().forEach(track => track.stop());
+    await refreshCameraList();
 
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    const cameras = devices.filter(device => device.kind === 'videoinput');
-
-    if (!cameras.length) {
-      showToast('No camera connected. Please connect a camera and try again.', 'error');
+    if (!cameraList.length) {
+      $('cameraDetectMsg').className = 'camera-detect-msg warn';
+      $('cameraDetectMsg').textContent = 'No camera found. Connect a camera and press Refresh.';
+      $('activeCameraName').textContent = '';
       return;
     }
 
-    // Prefer an external/USB camera when one is available.
-    const usbCamera = cameras.find(device => {
-      const label = (device.label || '').toLowerCase();
-      return /usb|webcam|external|hd camera|logitech|brio|c920|c922|elgato/.test(label);
-    });
-
-    const selectedCamera = usbCamera || cameras.find(device => {
-      const label = (device.label || '').toLowerCase();
-      return !/integrated|built.?in|facetime|front camera/.test(label);
-    }) || cameras[0];
-
-    activeCameraStream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        deviceId: { exact: selectedCamera.deviceId },
-        width: { ideal: 1920 },
-        height: { ideal: 1080 }
-      },
-      audio: false
-    });
-
-    openCameraCaptureModal(activeCameraStream, selectedCamera.label || 'Camera');
+    populateCameraSelect(null);
+    const chosen = cameraList.find(c => c.deviceId === $('cameraSelect').value);
+    $('activeCameraName').textContent = chosen ? chosen.label : '';
+    await startCameraStream($('cameraSelect').value);
   } catch (error) {
     console.error('Camera access error:', error);
+    closeLesionCamera();
     showToast('Camera permission is required to capture the lesion image.', 'error');
   }
 }
 
-function openCameraCaptureModal(stream, cameraName) {
-  let modal = $('lesionCameraModal');
-
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'lesionCameraModal';
-    modal.className = 'camera-capture-modal';
-    modal.innerHTML = `
-      <div class="camera-capture-card">
-        <div class="camera-capture-header">
-          <div>
-            <strong>Capture Lesion Image</strong>
-            <span id="activeCameraName"></span>
-          </div>
-          <button type="button" class="camera-close-btn" onclick="closeLesionCamera()">×</button>
-        </div>
-        <video id="lesionCameraVideo" autoplay playsinline muted></video>
-        <div class="camera-capture-actions">
-          <button type="button" class="btn primary" onclick="takeLesionSnapshot()">Capture Image</button>
-          <button type="button" class="btn secondary" onclick="closeLesionCamera()">Cancel</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-  }
-
-  $('activeCameraName').textContent = cameraName ? ` · ${cameraName}` : '';
-  const video = $('lesionCameraVideo');
-  video.srcObject = stream;
-  modal.classList.add('open');
+// Auto-refresh the list when a USB camera is plugged in / removed while the dialog is open
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+  navigator.mediaDevices.addEventListener('devicechange', () => {
+    const modal = $('lesionCameraModal');
+    if (modal && modal.classList.contains('open')) reloadCameraList();
+  });
 }
 
 function takeLesionSnapshot() {
   const video = $('lesionCameraVideo');
   const input = $('lesion_image');
-  if (!video || !input || !video.videoWidth) return;
+  if (!video || !input || !video.videoWidth) {
+    showToast('Camera is not ready yet. Please wait a moment.', 'error');
+    return;
+  }
 
   const canvas = document.createElement('canvas');
   canvas.width = video.videoWidth;
@@ -2599,15 +2759,9 @@ function takeLesionSnapshot() {
 }
 
 function closeLesionCamera() {
+  cameraStartToken++;           // cancel any in-flight start
+  stopActiveStream();
   const modal = $('lesionCameraModal');
-  const video = $('lesionCameraVideo');
-
-  if (activeCameraStream) {
-    activeCameraStream.getTracks().forEach(track => track.stop());
-    activeCameraStream = null;
-  }
-
-  if (video) video.srcObject = null;
   if (modal) modal.classList.remove('open');
 }
 
