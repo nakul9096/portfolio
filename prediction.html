@@ -43,26 +43,106 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
+
+/* =========================================================
+   HEADER
+========================================================= */
 .top-nav {
-  max-width: 1280px; margin: 0 auto; padding: 18px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   border-bottom: 1px solid #1f293d;
 }
-.brand-area { display: flex; align-items: center; gap: 11px; }
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
 .brand-icon {
-  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-  background: rgba(37,99,235,.12); color: #60a5fa; border: 1px solid rgba(37,99,235,.25); border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.12);
+  color: #60a5fa;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 8px;
 }
-.brand-title { color: #f9fafb; font-size: 14px; font-weight: 700; }
-.brand-subtitle { color: #6b7280; font-size: 11px; margin-top: 1px; }
-.nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.brand-title {
+  color: #f9fafb;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-subtitle {
+  color: #6b7280;
+  font-size: 11px;
+  margin-top: 1px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
 .nav-link {
-  display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px;
-  color: #9ca3af; text-decoration: none; font-size: 12px; font-weight: 500;
-  border: 1px solid transparent; border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: all 0.15s ease;
 }
-.nav-link:hover { color: #f9fafb; background: #111827; border-color: #1f293d; }
-.nav-link.active { color: #fff; background: #1f293d; border-color: #2d3748; }
+.nav-link:hover {
+  color: #f9fafb;
+  background: #111827;
+  border-color: #1f293d;
+}
+.nav-link.active {
+  color: #ffffff;
+  background: #1f293d;
+  border-color: #2d3748;
+}
+.nav-link.active svg {
+  color: #60a5fa;
+}
+
+@media (max-width: 900px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 18px 14px;
+  }
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+  .nav-link {
+    justify-content: center;
+  }
+}
+
 .container { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
 .hero {
   background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 50%, #0f172a 100%);
@@ -76,7 +156,7 @@ body {
   padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-md);
 }
 .section-title {
-  display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
+  display: flex; align-items: center; gap: 12px; margin: 0 0 14px;
   font-size: 17px; font-weight: 700;
 }
 .section-title span {
@@ -85,6 +165,7 @@ body {
 }
 .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
 .search-row .field { flex: 1; min-width: 160px; }
+.search-wrap { position: relative; }
 label { font-size: 12px; font-weight: 600; color: #cbd5e1; display: block; margin-bottom: 6px; }
 input, select {
   width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md);
@@ -101,26 +182,33 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 .btn.secondary { background: #1e293b; color: #cbd5e1; border: 1px solid var(--border-color); }
 .btn.secondary:hover { border-color: #3b82f6; }
 .btn.ghost { background: transparent; color: #93c5fd; border: 1px solid rgba(96,165,250,.35); }
+.btn.ghost:hover { background: rgba(59,130,246,.1); }
+
 .patient-list {
-  margin-top: 12px; max-height: 300px; overflow: auto; border: 1px solid var(--border-color);
+  margin-top: 10px; max-height: 300px; overflow: auto; border: 1px solid var(--border-color);
   border-radius: 12px; background: #0b1220; display: none;
 }
 .patient-list.open { display: block; }
 .patient-option {
   width: 100%; border: 0; border-bottom: 1px solid rgba(148,163,184,.1); background: transparent;
-  color: #e2e8f0; padding: 12px 14px; text-align: left; cursor: pointer;
+  color: #e2e8f0; padding: 12px 14px; text-align: left; cursor: pointer; display: block;
 }
+.patient-option:last-child { border-bottom: 0; }
 .patient-option:hover, .patient-option.active { background: #172033; }
 .patient-option-top { display: flex; justify-content: space-between; gap: 10px; }
 .patient-option-name { font-weight: 700; font-size: 13px; }
 .patient-option-id { color: #60a5fa; font-size: 11px; font-weight: 700; }
 .patient-option-meta { margin-top: 3px; color: #64748b; font-size: 11px; }
+.patient-info-row {
+  padding: 12px 14px; color: #94a3b8; font-size: 12.5px;
+}
+
 .badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
   font-size: 12px; font-weight: 600;
 }
 .badge.ok { background: var(--success-bg); color: #6ee7b7; border: 1px solid #065f46; }
-.assessment-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.assessment-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .assessment-pill {
   border: 1px solid var(--border-color); background: #0f172a; color: #e2e8f0;
   border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
@@ -136,8 +224,7 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
   background: #111827; color: #94a3b8; font-size: 13.5px; word-break: break-word;
 }
 .readonly.empty { color: #475569; font-style: italic; }
-.hint { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
-.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
 .status {
   margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-md); display: none; font-size: 13px;
 }
@@ -150,8 +237,13 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
   background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3);
   color: #fcd34d; font-size: 12px; line-height: 1.5;
 }
-.api-config { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 8px; }
-.api-config .field { flex: 1; min-width: 220px; }
+.test-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.endpoint-pill {
+  font-size: 12.5px; color: #cbd5e1; background: #0f172a; border: 1px solid var(--border-color);
+  padding: 8px 12px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 .db-status {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px;
   font-size: 11px; font-weight: 650; border: 1px solid var(--border-color); background: #0f172a;
@@ -212,7 +304,6 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
-  .top-nav { flex-direction: column; align-items: flex-start; }
 }
 </style>
 </head>
@@ -221,8 +312,11 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 <header class="top-nav">
   <div class="brand-area">
     <div class="brand-icon">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 3v18"/><path d="M3 12h18"/><path d="M5 5l14 14"/><path d="M19 5L5 19"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3v18"/>
+        <path d="M3 12h18"/>
+        <path d="M5 5l14 14"/>
+        <path d="M19 5L5 19"/>
       </svg>
     </div>
     <div>
@@ -230,11 +324,71 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
       <div class="brand-subtitle">OSCC Risk Prediction</div>
     </div>
   </div>
+
   <nav class="nav-links">
-    <a href="patients.html" class="nav-link">View Patients</a>
-    <a href="registerpatients.html" class="nav-link">Register Patient</a>
-    <a href="oral_clinical_assessment.html" class="nav-link">Assessment</a>
-    <a href="prediction.html" class="nav-link active">Prediction</a>
+    <a href="patients.html" class="nav-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      View Patients
+    </a>
+
+    <a href="registerpatients.html" class="nav-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="16"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      Register Patient
+    </a>
+
+    <a href="analytics.html" class="nav-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      Analytics
+    </a>
+
+    <a href="oral_clinical_assessment.html" class="nav-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 11l3 3L22 4"/>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+      Assessment
+    </a>
+
+    <a href="prediction.html" class="nav-link active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20V10"/>
+        <path d="M18 20V4"/>
+        <path d="M6 20v-6"/>
+      </svg>
+      Risk prediction
+    </a>
+
+    <a href="https://nakuldhande.me/image_prediction.html" class="nav-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+      </svg>
+      Image prediction
+    </a>
+
+    <a href="nfc.html" class="nav-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="3" width="16" height="18" rx="2"/>
+        <line x1="8" y1="7" x2="16" y2="7"/>
+        <line x1="8" y1="11" x2="16" y2="11"/>
+        <line x1="8" y1="15" x2="13" y2="15"/>
+      </svg>
+      NFC Card
+    </a>
   </nav>
 </header>
 
@@ -242,7 +396,7 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 
   <div class="hero">
     <h1>OSCC Risk Prediction</h1>
-    <p>Search registered patients from Supabase → load assessment (read-only) → send JSON to <code>/getdata</code> → fetch result from <code>/fetchprediction</code></p>
+    <p>Patient risk scoring on <code>oscc.onrender.com</code></p>
   </div>
 
   <div id="configNotice" class="config-notice">
@@ -250,20 +404,15 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
     <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>. Demo search will still work without it.
   </div>
 
-  <!-- API base URL (prediction model server) -->
+  <!-- Endpoint test only -->
   <div class="card">
-    <h2 class="section-title"><span>0</span> Model API Endpoint</h2>
-    <p class="hint">Base URL of the Flask prediction API (no trailing slash). Leave empty to use the same origin.</p>
-    <div class="api-config">
-      <div class="field">
-        <label for="apiBase">API Base URL</label>
-        <input id="apiBase" type="url" placeholder="https://your-app.onrender.com" value="">
+    <h2 class="section-title"><span>0</span> Model Server</h2>
+    <div class="test-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="endpoint-pill">https://oscc.onrender.com</span>
+        <div id="dbStatus" class="db-status"><span class="dot"></span><span id="dbStatusText">Supabase: checking…</span></div>
       </div>
-      <button type="button" class="btn secondary" onclick="saveApiBase()">Save</button>
-      <button type="button" class="btn ghost" onclick="pingHealth()">Test /health</button>
-    </div>
-    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <div id="dbStatus" class="db-status"><span class="dot"></span><span id="dbStatusText">Supabase: checking…</span></div>
+      <button type="button" class="btn ghost" id="testApiBtn" onclick="testEndpoint()">Test Connection</button>
     </div>
     <div id="apiStatus" class="status"></div>
   </div>
@@ -271,32 +420,31 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
   <!-- Search -->
   <div class="card">
     <h2 class="section-title"><span>1</span> Search Registered Patient</h2>
-    <p class="hint">Search by name, patient ID, phone, or Aadhaar. Data is loaded from the <b>patients</b> and <b>oral_clinical_assessments</b> tables via Supabase.</p>
     <div class="search-row">
       <div class="field">
         <label for="searchBy">Search by</label>
         <select id="searchBy">
-          <option value="all">Name / ID / Phone / Aadhaar</option>
+          <option value="all">Name / ID / Phone</option>
           <option value="patient_name">Name</option>
           <option value="patient_id">Patient ID</option>
           <option value="phone">Phone</option>
-          <option value="aadhaar">Aadhaar</option>
         </select>
       </div>
       <div class="field" style="flex:2">
-        <label for="searchQuery">Query</label>
-        <input id="searchQuery" type="search" placeholder="Type name, patient ID, phone or Aadhaar…" autocomplete="off">
+        <label for="searchQuery">Patient Name, ID, or Phone</label>
+        <div class="search-wrap" id="searchContainer">
+          <input id="searchQuery" type="search" placeholder="Click or type to search patients…" autocomplete="off">
+          <div id="patientList" class="patient-list"></div>
+        </div>
       </div>
-      <button type="button" class="btn primary" onclick="runSearch()">Search</button>
+      <button type="button" class="btn primary" onclick="runSearch(true)">Search</button>
     </div>
-    <div id="patientList" class="patient-list"></div>
     <div id="selectedBadge" class="badge ok hidden" style="margin-top:12px"></div>
   </div>
 
   <!-- Assessment chooser (multiple) -->
   <div class="card hidden" id="assessmentChooserCard">
     <h2 class="section-title"><span>2</span> Select Assessment</h2>
-    <p class="hint">This patient has multiple assessments. Choose one to load the clinical record.</p>
     <div id="assessmentPills" class="assessment-pills"></div>
   </div>
 
@@ -304,7 +452,7 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
   <div class="card hidden" id="profileCard">
     <h2 class="section-title">
       <span>3</span> Patient Profile &amp; Clinical Data
-      <span style="font-size:11px;font-weight:500;color:#64748b;margin-left:auto">Read-only · auto-fetched</span>
+      <span style="font-size:11px;font-weight:500;color:#64748b;margin-left:auto">Read-only</span>
     </h2>
     <div id="profileMeta" style="margin-bottom:16px;font-size:12px;color:#94a3b8"></div>
     <div class="grid" id="fieldsGrid"></div>
@@ -344,10 +492,15 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 </div>
 
 <script>
+const API_BASE = "https://oscc.onrender.com";
+
 /* =========================================================
    SUPABASE INITIALIZATION FROM config/config.js
 ========================================================= */
 let supabaseClient = null;
+let cachedPatients = null;
+let isLoadingPatients = false;
+let searchSequence = 0;
 
 function initSupabase() {
   const config = window.CONFIG || {};
@@ -370,7 +523,7 @@ function initSupabase() {
   if (notice) notice.style.display = 'block';
   if (statusEl) {
     statusEl.className = 'db-status error';
-    statusText.textContent = 'Supabase: not configured (using demo fallback)';
+    statusText.textContent = 'Supabase: demo mode';
   }
   return false;
 }
@@ -380,7 +533,7 @@ function initSupabase() {
 ========================================================= */
 const DEMO_PATIENTS = [
   {
-    patient_id: "P-1001", patient_name: "Rahul Sharma", phone: "9876543210", aadhaar: "XXXX-XXXX-1234",
+    patient_id: "P-1001", patient_name: "Rahul Sharma", phone: "9876543210",
     age: 48, sex: "Male", occupation: "Farmer", residence: "Rural", marital_status: "Married",
     patient_location: "Nashik", religion: "Hindu",
     assessments: [
@@ -429,7 +582,7 @@ const DEMO_PATIENTS = [
     ]
   },
   {
-    patient_id: "P-1002", patient_name: "Priya Patil", phone: "9123456780", aadhaar: "XXXX-XXXX-5678",
+    patient_id: "P-1002", patient_name: "Priya Patil", phone: "9123456780",
     age: 36, sex: "Female", occupation: "Teacher", residence: "Urban", marital_status: "Married",
     patient_location: "Pune", religion: "Hindu",
     assessments: [{
@@ -455,7 +608,7 @@ const DEMO_PATIENTS = [
     }]
   },
   {
-    patient_id: "P-1003", patient_name: "Suresh Jadhav", phone: "9988776655", aadhaar: "XXXX-XXXX-9012",
+    patient_id: "P-1003", patient_name: "Suresh Jadhav", phone: "9988776655",
     age: 55, sex: "Male", occupation: "Labourer", residence: "Rural", marital_status: "Married",
     patient_location: "Amravati", religion: "Hindu",
     assessments: [{
@@ -486,7 +639,7 @@ const FIELD_GROUPS = [
   { title: "Demographics", keys: [
     ["patient_id","Patient ID"],["patient_name","Patient Name"],["age","Age"],["sex","Sex"],
     ["occupation","Occupation"],["residence","Residence"],["marital_status","Marital Status"],
-    ["patient_location","Location"],["phone","Phone"],["aadhaar","Aadhaar"]
+    ["patient_location","Location"],["phone","Phone"]
   ]},
   { title: "Habits", keys: [
     ["smoking","Smoking"],["cigarette_smoking","Cigarette"],["bidi_smoking","Bidi"],
@@ -527,32 +680,25 @@ let selectedPatient = null;
 let selectedAssessment = null;
 let currentSessionId = null;
 
-/* =========================================================
-   HELPERS
-========================================================= */
 function $(id) { return document.getElementById(id); }
 
-function getApiBase() {
-  const saved = localStorage.getItem("oscc_api_base");
-  if (saved) return saved.replace(/\/$/, "");
-  return window.location.origin;
-}
-
-function saveApiBase() {
-  const v = $("apiBase").value.trim().replace(/\/$/, "");
-  localStorage.setItem("oscc_api_base", v);
-  showStatus("apiStatus", "API base saved: " + (v || "(same origin)"), "ok");
-}
-
-async function pingHealth() {
-  const base = getApiBase();
-  showStatus("apiStatus", "Pinging " + base + "/health …", "info");
+async function testEndpoint() {
+  const btn = $("testApiBtn");
+  btn.disabled = true;
+  btn.textContent = "Testing…";
+  showStatus("apiStatus", "Testing connection to " + API_BASE + "/health …", "info");
   try {
-    const r = await fetch(base + "/health");
-    const j = await r.json();
-    showStatus("apiStatus", "OK — " + JSON.stringify(j), "ok");
+    const res = await fetch(API_BASE + "/health", { cache: "no-store" });
+    const text = await res.text();
+    let detail = text;
+    try { detail = JSON.stringify(JSON.parse(text)); } catch (_) {}
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${detail}`);
+    showStatus("apiStatus", "Connected · " + detail, "ok");
   } catch (e) {
-    showStatus("apiStatus", "Failed: " + e.message, "error");
+    showStatus("apiStatus", "Connection failed: " + e.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Test Connection";
   }
 }
 
@@ -570,99 +716,151 @@ function esc(v) {
 }
 
 /* =========================================================
-   SEARCH — Supabase first, demo fallback
+   STABLE PATIENT CACHE + SEARCH (fixes intermittent glitches)
 ========================================================= */
-async function runSearch() {
-  const q = $("searchQuery").value.trim();
-  const by = $("searchBy").value;
+async function fetchAllPatientsWithAssessments(forceRefresh = false) {
+  if (!supabaseClient) return DEMO_PATIENTS;
+  if (cachedPatients && !forceRefresh) return cachedPatients;
+  if (isLoadingPatients) {
+    // Wait for in-flight load instead of running duplicate queries
+    while (isLoadingPatients) {
+      await new Promise(r => setTimeout(r, 60));
+    }
+    if (cachedPatients) return cachedPatients;
+  }
 
-  if (supabaseClient) {
-    await liveSearch(q, by);
-  } else {
-    demoSearch(q, by);
+  isLoadingPatients = true;
+  try {
+    const { data: patientsData, error: pErr } = await supabaseClient
+      .from("patients")
+      .select("*")
+      .order("patient_id", { ascending: true });
+    if (pErr) throw pErr;
+
+    const patients = patientsData || [];
+    const patientIds = patients.map(p => p.patient_id).filter(Boolean);
+
+    let clinicalRows = [];
+    let metaRows = [];
+
+    if (patientIds.length) {
+      const [clinicalRes, metaRes] = await Promise.all([
+        supabaseClient
+          .from("oral_clinical_assessments")
+          .select("*")
+          .in("patient_id", patientIds),
+        supabaseClient
+          .from("assessments")
+          .select("*")
+          .in("patient_id", patientIds)
+      ]);
+      if (!clinicalRes.error && Array.isArray(clinicalRes.data)) {
+        clinicalRows = clinicalRes.data;
+      }
+      if (!metaRes.error && Array.isArray(metaRes.data)) {
+        metaRows = metaRes.data;
+      }
+    }
+
+    const clinicalByPatient = new Map();
+    for (const row of clinicalRows) {
+      const key = String(row.patient_id || "");
+      if (!clinicalByPatient.has(key)) clinicalByPatient.set(key, []);
+      clinicalByPatient.get(key).push(row);
+    }
+
+    const metaByPatient = new Map();
+    for (const row of metaRows) {
+      const key = String(row.patient_id || "");
+      if (!metaByPatient.has(key)) metaByPatient.set(key, []);
+      metaByPatient.get(key).push(row);
+    }
+
+    const enriched = patients.map(p => {
+      const key = String(p.patient_id || "");
+      const clin = clinicalByPatient.get(key) || [];
+      const meta = metaByPatient.get(key) || [];
+      const assessments = clin.length ? clin : meta;
+      assessments.sort((a, b) => {
+        const da = String(a.timestamp || a.created_at || a.date || "");
+        const db = String(b.timestamp || b.created_at || b.date || "");
+        return db.localeCompare(da);
+      });
+      return { ...p, assessments };
+    });
+
+    cachedPatients = enriched;
+    return enriched;
+  } finally {
+    isLoadingPatients = false;
   }
 }
 
-function demoSearch(q, by) {
-  const ql = q.toLowerCase();
-  const results = DEMO_PATIENTS.filter(p => {
-    const hay = {
-      patient_name: p.patient_name,
-      patient_id: p.patient_id,
-      phone: p.phone,
-      aadhaar: p.aadhaar,
-      all: [p.patient_name, p.patient_id, p.phone, p.aadhaar].join(" ")
-    };
-    const target = String(hay[by] || hay.all || "").toLowerCase();
-    return !ql || target.includes(ql);
-  });
-  renderPatientList(results);
+function getCleanSearchQuery(rawInput) {
+  let q = String(rawInput || "").trim();
+  // If input matches the selected display label "P-1001 — Name", extract the search term cleanly
+  if (selectedPatient && q === formatPatientLabel(selectedPatient)) {
+    return "";
+  }
+  const dashIdx = q.indexOf(" — ");
+  if (dashIdx > 0 && selectedPatient && q.startsWith(String(selectedPatient.patient_id || "") + " — ")) {
+    q = q.slice(0, dashIdx).trim();
+  }
+  return q;
 }
 
-async function liveSearch(q, by) {
+function formatPatientLabel(p) {
+  return `${p.patient_id || ""} — ${p.patient_name || ""}`.trim();
+}
+
+function filterPatients(patients, q, by) {
+  const ql = String(q || "").trim().toLowerCase();
+  if (!ql) return patients.slice(0, 40);
+
+  return patients.filter(p => {
+    const name = String(p.patient_name || "").toLowerCase();
+    const pid = String(p.patient_id || "").toLowerCase();
+    const phone = String(p.phone || "").toLowerCase();
+
+    if (by === "patient_name") return name.includes(ql);
+    if (by === "patient_id") return pid.includes(ql);
+    if (by === "phone") return phone.includes(ql);
+    return name.includes(ql) || pid.includes(ql) || phone.includes(ql);
+  });
+}
+
+async function runSearch(forceRefresh = false) {
+  const seq = ++searchSequence;
+  const by = $("searchBy").value;
+  const q = getCleanSearchQuery($("searchQuery").value);
   const list = $("patientList");
-  list.innerHTML = '<div class="patient-option">Loading from Supabase…</div>';
-  list.classList.add("open");
+
+  if (!cachedPatients || forceRefresh) {
+    list.innerHTML = '<div class="patient-info-row">Loading patients…</div>';
+    list.classList.add("open");
+  }
 
   try {
-    let query = supabaseClient.from("patients").select("*").limit(80);
-
-    if (q) {
-      if (by === "patient_id") query = query.ilike("patient_id", `%${q}%`);
-      else if (by === "patient_name") query = query.ilike("patient_name", `%${q}%`);
-      else if (by === "phone") query = query.ilike("phone", `%${q}%`);
-      else if (by === "aadhaar") query = query.or(`aadhaar.ilike.%${q}%,aadhar.ilike.%${q}%`);
-      else {
-        // broad search across common columns
-        query = query.or(
-          `patient_name.ilike.%${q}%,patient_id.ilike.%${q}%,phone.ilike.%${q}%,aadhaar.ilike.%${q}%`
-        );
-      }
-    }
-
-    const { data, error } = await query.order("patient_id", { ascending: true });
-    if (error) throw error;
-
-    const patients = [];
-    for (const p of (data || [])) {
-      // Prefer oral_clinical_assessments; also try assessments join by patient_id
-      let assessments = [];
-      const { data: clinical, error: cErr } = await supabaseClient
-        .from("oral_clinical_assessments")
-        .select("*")
-        .eq("patient_id", p.patient_id)
-        .order("created_at", { ascending: false });
-
-      if (!cErr && clinical && clinical.length) {
-        assessments = clinical;
-      } else {
-        // fallback: assessments table metadata only
-        const { data: meta } = await supabaseClient
-          .from("assessments")
-          .select("*")
-          .eq("patient_id", p.patient_id)
-          .order("timestamp", { ascending: false });
-        assessments = meta || [];
-      }
-
-      patients.push({ ...p, assessments });
-    }
-
-    renderPatientList(patients);
+    const allPatients = await fetchAllPatientsWithAssessments(forceRefresh);
+    if (seq !== searchSequence) return;
+    const matches = filterPatients(allPatients, q, by);
+    renderPatientList(matches);
   } catch (e) {
-    console.error(e);
-    list.innerHTML = `<div class="patient-option">Supabase error: ${esc(e.message)}. Falling back to demo…</div>`;
-    setTimeout(() => demoSearch(q, by), 800);
+    if (seq !== searchSequence) return;
+    console.error("Search error:", e);
+    const matches = filterPatients(DEMO_PATIENTS, q, by);
+    renderPatientList(matches);
   }
 }
 
 function renderPatientList(patients) {
   const list = $("patientList");
   if (!patients.length) {
-    list.innerHTML = '<div class="patient-option">No registered patient found.</div>';
+    list.innerHTML = '<div class="patient-info-row">No matching patient found.</div>';
     list.classList.add("open");
     return;
   }
+
   list.innerHTML = patients.map((p, i) => `
     <button type="button" class="patient-option" data-idx="${i}">
       <div class="patient-option-top">
@@ -670,14 +868,23 @@ function renderPatientList(patients) {
         <span class="patient-option-id">${esc(p.patient_id || "")}</span>
       </div>
       <div class="patient-option-meta">
-        ${esc(p.phone || p.aadhaar || "—")} · Age ${esc(p.age ?? "—")} · ${esc(p.sex || "—")}
+        ${esc(p.phone || "—")} · Age ${esc(p.age ?? "—")} · ${esc(p.sex || "—")}
         · ${(p.assessments || []).length} assessment(s)
       </div>
     </button>
   `).join("");
+
   list.classList.add("open");
+
   list.querySelectorAll(".patient-option[data-idx]").forEach(btn => {
-    btn.addEventListener("click", () => selectPatient(patients[Number(btn.dataset.idx)]));
+    btn.addEventListener("mousedown", (e) => {
+      // Prevent blur race conditions before click fires
+      e.preventDefault();
+    });
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      if (patients[idx]) selectPatient(patients[idx]);
+    });
   });
 }
 
@@ -686,7 +893,7 @@ function selectPatient(patient) {
   $("patientList").classList.remove("open");
   $("selectedBadge").classList.remove("hidden");
   $("selectedBadge").textContent = `✓ ${patient.patient_name || ""} (${patient.patient_id || ""})`;
-  $("searchQuery").value = `${patient.patient_id || ""} — ${patient.patient_name || ""}`;
+  $("searchQuery").value = formatPatientLabel(patient);
 
   const assessments = patient.assessments || [];
   if (assessments.length > 1) {
@@ -696,21 +903,25 @@ function selectPatient(patient) {
       const date = a.date || (a.created_at ? String(a.created_at).slice(0, 10) : "") || (a.timestamp ? String(a.timestamp).slice(0, 10) : "");
       return `<button type="button" class="assessment-pill" data-i="${i}">${esc(label)}${date ? " · " + esc(date) : ""}</button>`;
     }).join("");
-    $("assessmentPills").querySelectorAll(".assessment-pill").forEach(btn => {
+    const pills = $("assessmentPills").querySelectorAll(".assessment-pill");
+    pills.forEach(btn => {
       btn.addEventListener("click", () => {
-        $("assessmentPills").querySelectorAll(".assessment-pill").forEach(b => b.classList.remove("active"));
+        pills.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         loadAssessment(assessments[Number(btn.dataset.i)]);
       });
     });
-    $("assessmentPills").querySelector(".assessment-pill")?.click();
+    if (pills[0]) {
+      pills[0].classList.add("active");
+      loadAssessment(assessments[0]);
+    }
   } else if (assessments.length === 1) {
     $("assessmentChooserCard").classList.add("hidden");
     loadAssessment(assessments[0]);
   } else {
     $("assessmentChooserCard").classList.add("hidden");
     loadAssessment({});
-    showStatus("predictStatus", "Patient has no clinical assessments yet. Profile only.", "info");
+    showStatus("predictStatus", "No clinical assessments found for this patient. Profile loaded.", "info");
   }
 }
 
@@ -718,13 +929,10 @@ function loadAssessment(assessment) {
   selectedAssessment = assessment;
   const merged = { ...selectedPatient, ...assessment };
 
-  // Keep demographics from patient row (not overwritten by empty assessment fields)
   ["patient_id","patient_name","age","sex","occupation","residence","marital_status",
-   "patient_location","phone","aadhaar","aadhar","religion","address"].forEach(k => {
+   "patient_location","phone","religion","address"].forEach(k => {
     if (selectedPatient[k] != null && selectedPatient[k] !== "") merged[k] = selectedPatient[k];
   });
-  // Normalize aadhaar key
-  if (!merged.aadhaar && merged.aadhar) merged.aadhaar = merged.aadhar;
 
   $("profileCard").classList.remove("hidden");
   $("profileMeta").textContent =
@@ -749,7 +957,7 @@ function loadAssessment(assessment) {
 
   $("predictBtn").disabled = false;
   window._currentPayload = merged;
-  showStatus("predictStatus", "Assessment loaded (read-only). Click Predict to send full JSON to the model.", "info");
+  showStatus("predictStatus", "Assessment loaded.", "info");
 }
 
 function clearSelection() {
@@ -775,19 +983,16 @@ async function runPrediction() {
   const btn = $("predictBtn");
   btn.disabled = true;
   btn.textContent = "Sending…";
-  showStatus("predictStatus", "POST /getdata — sending full clinical JSON to model…", "info");
+  showStatus("predictStatus", "Sending clinical data to model…", "info");
 
-  const base = getApiBase();
   currentSessionId = "sess-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
 
-  // Strip UI-only / heavy fields that the model does not need
   const body = { ...payload };
   delete body.assessments;
   delete body.lesion_image;
-  if (body.lesion_image instanceof File) delete body.lesion_image;
 
   try {
-    const sendRes = await fetch(base + "/getdata?session_id=" + encodeURIComponent(currentSessionId), {
+    const sendRes = await fetch(API_BASE + "/getdata?session_id=" + encodeURIComponent(currentSessionId), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -798,15 +1003,10 @@ async function runPrediction() {
     const sendJson = await sendRes.json();
     if (!sendRes.ok) throw new Error(sendJson.error || "getdata failed");
 
-    showStatus(
-      "predictStatus",
-      `Model ran · band=${sendJson.band} · score=${sendJson.score_pct}% — fetching full result…`,
-      "info"
-    );
     btn.textContent = "Fetching…";
 
     const fetchRes = await fetch(
-      base + "/fetchprediction?session_id=" + encodeURIComponent(currentSessionId)
+      API_BASE + "/fetchprediction?session_id=" + encodeURIComponent(currentSessionId)
     );
     const pred = await fetchRes.json();
     if (!fetchRes.ok) throw new Error(pred.error || "fetchprediction failed");
@@ -814,7 +1014,7 @@ async function runPrediction() {
     showPredictionDialog(pred);
     showStatus(
       "predictStatus",
-      `Prediction ready · ${pred.band} · ${pred.score_pct}% (session ${pred.session_id})`,
+      `Prediction ready · ${pred.band} · ${pred.score_pct}%`,
       "ok"
     );
   } catch (e) {
@@ -854,22 +1054,48 @@ function closeModal() {
   $("resultModal").classList.remove("open");
 }
 
+let searchDebounceTimer = null;
+
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape") {
+    closeModal();
+    $("patientList").classList.remove("open");
+  }
 });
 $("resultModal").addEventListener("click", e => {
   if (e.target === $("resultModal")) closeModal();
 });
-$("searchQuery").addEventListener("keydown", e => {
-  if (e.key === "Enter") { e.preventDefault(); runSearch(); }
+
+$("searchQuery").addEventListener("focus", () => {
+  runSearch(false);
 });
 
-/* =========================================================
-   BOOT
-========================================================= */
+$("searchQuery").addEventListener("input", () => {
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(() => runSearch(false), 120);
+});
+
+$("searchQuery").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    clearTimeout(searchDebounceTimer);
+    runSearch(false);
+  }
+});
+
+$("searchBy").addEventListener("change", () => {
+  runSearch(false);
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#searchContainer") && !e.target.closest(".search-row")) {
+    $("patientList").classList.remove("open");
+  }
+});
+
 window.addEventListener("DOMContentLoaded", () => {
   initSupabase();
-  $("apiBase").value = localStorage.getItem("oscc_api_base") || getApiBase();
+  fetchAllPatientsWithAssessments(false).catch(() => {});
 });
 </script>
 
