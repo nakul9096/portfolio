@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesion Image Prediction · Oral Clinical Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- SUPABASE_URL + SUPABASE_ANON_KEY (same file the other pages use) -->
+<script src="config/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg: #0b0f19;
+  --card-bg: #151c2c;
+  --panel: #0f172a;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: rgba(59,130,246,.12);
+  --border-color: #26334d;
+  --danger: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-md: 0 10px 25px -5px rgba(0,0,0,.5);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+/* ---------- top nav (matches prediction.html) ---------- */
+.top-nav {
+  max-width: 1280px; margin: 0 auto; padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  border-bottom: 1px solid #1f293d;
+}
+.brand-area { display: flex; align-items: center; gap: 11px; }
+.brand-icon {
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  background: rgba(37,99,235,.12); color: #60a5fa; border: 1px solid rgba(37,99,235,.25); border-radius: 8px;
+}
+.brand-title { color: #f9fafb; font-size: 14px; font-weight: 700; }
+.brand-subtitle { color: #6b7280; font-size: 11px; margin-top: 1px; }
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-link {
+  display: inline-flex; align-items: center; padding: 8px 11px; color: #9ca3af; text-decoration: none;
+  font-size: 12px; font-weight: 500; border: 1px solid transparent; border-radius: 6px;
+}
+.nav-link:hover { color: #f9fafb; background: #111827; border-color: #1f293d; }
+.nav-link.active { color: #fff; background: #1f293d; border-color: #2d3748; }
+
+.container { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+.hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 50%, #0f172a 100%);
+  border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  padding: 26px 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.4); margin-bottom: 22px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.hero p { margin: 0; color: var(--text-muted); font-size: 14px; max-width: 70ch; }
+
+.card {
+  background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-md);
+}
+.section-title { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 17px; font-weight: 700; }
+.section-title .step {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--primary-light); color: var(--primary);
+  display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none;
+}
+.section-title .aside { margin-left: auto; font-size: 11px; font-weight: 500; color: #64748b; }
+.hint { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
+.hidden { display: none !important; }
+
+/* ---------- inputs ---------- */
+label { font-size: 12px; font-weight: 600; color: #cbd5e1; display: block; margin-bottom: 6px; }
+input, select {
+  width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  padding: 11px 14px; background: var(--panel); color: var(--text-main); font: inherit; font-size: 14px; outline: none;
+}
+input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96,165,250,.2); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.row .field { flex: 1; min-width: 180px; }
+
+.btn {
+  border: 0; border-radius: var(--radius-md); padding: 12px 22px; font: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background .2s, border-color .2s, opacity .2s; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn.secondary { background: #1e293b; color: #cbd5e1; border: 1px solid var(--border-color); }
+.btn.secondary:hover:not(:disabled) { border-color: #3b82f6; }
+.btn.ghost { background: transparent; color: #93c5fd; border: 1px solid rgba(96,165,250,.35); }
+.btn.save { background: #059669; color: #fff; }
+.btn.save:hover:not(:disabled) { background: #047857; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.block { width: 100%; padding: 14px 22px; font-size: 15px; }
+.spinner {
+  width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff; animation: spin .8s linear infinite; display: none;
+}
+.btn.busy .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-md); display: none; font-size: 13px; }
+.status.show { display: block; }
+.status.ok    { background: rgba(52,211,153,.1);  color: #6ee7b7; border: 1px solid #065f46; }
+.status.error { background: rgba(248,113,113,.1); color: #fca5a5; border: 1px solid #991b1b; }
+.status.info  { background: var(--primary-light);  color: #93c5fd; border: 1px solid #1e3a8a; }
+.notice {
+  display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; font-size: 12px; line-height: 1.55;
+  background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3); color: #fcd34d;
+}
+.notice.show { display: block; }
+.db-status {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; border: 1px solid var(--border-color); background: var(--panel);
+}
+.db-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+.db-status.connected { color: #9cb8ad; border-color: rgba(78,211,153,.2); }
+.db-status.connected .dot { background: #42d89b; box-shadow: 0 0 0 4px rgba(66,216,155,.12); }
+.db-status.error { color: #fca5a5; border-color: rgba(248,113,113,.25); }
+.db-status.error .dot { background: #f87171; }
+
+/* ---------- patient list ---------- */
+.patient-list {
+  margin-top: 12px; max-height: 300px; overflow: auto; border: 1px solid var(--border-color);
+  border-radius: 12px; background: #0b1220; display: none;
+}
+.patient-list.open { display: block; }
+.patient-option {
+  display: block; width: 100%; border: 0; border-bottom: 1px solid rgba(148,163,184,.1); background: transparent;
+  color: #e2e8f0; padding: 12px 14px; text-align: left; cursor: pointer; font: inherit;
+}
+.patient-option:last-child { border-bottom: 0; }
+button.patient-option:hover { background: #172033; }
+.patient-option-top { display: flex; justify-content: space-between; gap: 10px; }
+.patient-option-name { font-weight: 700; font-size: 13px; }
+.patient-option-id { color: #60a5fa; font-size: 11px; font-weight: 700; }
+.patient-option-meta { margin-top: 3px; color: #64748b; font-size: 11px; }
+.patient-empty { padding: 14px; color: #64748b; font-size: 13px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: rgba(52,211,153,.1); color: #6ee7b7; border: 1px solid #065f46;
+  margin-top: 12px;
+}
+
+/* ---------- assessment buttons ---------- */
+.asmt-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.asmt-btn {
+  text-align: left; min-width: 170px; padding: 12px 14px; border-radius: 12px; cursor: pointer; font: inherit;
+  background: var(--panel); border: 1px solid var(--border-color); color: #e2e8f0; transition: border-color .2s, background .2s;
+}
+.asmt-btn:hover { border-color: #3b82f6; }
+.asmt-btn.active { border-color: var(--primary); background: var(--primary-light); }
+.asmt-btn b { display: block; font-size: 14px; }
+.asmt-btn small { display: block; color: #64748b; font-size: 11px; margin-top: 1px; }
+.tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.tag { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-color); color: #94a3b8; }
+.tag.img { color: #93c5fd; border-color: rgba(96,165,250,.35); }
+.tag.saved { color: #6ee7b7; border-color: #065f46; }
+.tag.cancer { color: #fca5a5; border-color: #991b1b; }
+
+/* ---------- case view ---------- */
+.case-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.viewer {
+  position: relative; aspect-ratio: 4 / 3; background: #050a14; border: 1px solid var(--border-color);
+  border-radius: 14px; overflow: hidden; display: grid; place-items: center;
+}
+.viewer img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: none; }
+.viewer.ready img { display: block; }
+.viewer .corner { position: absolute; width: 22px; height: 22px; border: 2px solid rgba(96,165,250,.55); pointer-events: none; z-index: 2; }
+.corner.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+.corner.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; border-radius: 0 4px 0 0; }
+.corner.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; border-radius: 0 0 0 4px; }
+.corner.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
+.viewer-msg { color: #64748b; font-size: 13px; text-align: center; padding: 20px; max-width: 30ch; }
+.viewer.ready .viewer-msg { display: none; }
+.scanline {
+  position: absolute; left: 0; right: 0; height: 3px; top: 0; z-index: 3; display: none;
+  background: linear-gradient(90deg, transparent, #60a5fa, transparent); box-shadow: 0 0 18px 4px rgba(96,165,250,.45);
+}
+.viewer.scanning .scanline { display: block; animation: sweep 1.6s ease-in-out infinite alternate; }
+@keyframes sweep { from { top: 0; } to { top: calc(100% - 3px); } }
+.viewer-foot { display: flex; justify-content: space-between; gap: 10px; margin: 8px 2px 14px; font-size: 11px; color: #64748b; }
+.viewer-foot a { color: #93c5fd; text-decoration: none; }
+.viewer-foot a:hover { text-decoration: underline; }
+
+.info-block { margin-bottom: 18px; }
+.info-block h3 { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #60a5fa; letter-spacing: .02em; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.kv div { background: #111827; border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 11px; min-width: 0; }
+.kv span { display: block; font-size: 10.5px; color: #64748b; font-weight: 600; }
+.kv strong { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; word-break: break-word; }
+.kv strong.empty { color: #475569; font-weight: 500; }
+.kv .wide { grid-column: 1 / -1; }
+
+/* ---------- result ---------- */
+.result { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border-color); }
+.result-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; align-items: center; }
+.gauge { position: relative; width: 180px; height: 180px; margin: 0 auto; }
+.gauge svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.gauge .track { fill: none; stroke: #1e293b; stroke-width: 12; }
+.gauge .arc { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1), stroke .3s; }
+.gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gauge-center strong { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.gauge-center span { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+.verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.verdict-pill { padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: 14px; letter-spacing: .02em; }
+.verdict-pill.cancer { background: rgba(248,113,113,.1); color: #fca5a5; border: 1px solid #991b1b; }
+.verdict-pill.normal { background: rgba(52,211,153,.1); color: #6ee7b7; border: 1px solid #065f46; }
+.chip { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; border: 1px solid var(--border-color); }
+.chip.warn { color: #fcd34d; border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.08); }
+.bar-row { margin-bottom: 10px; }
+.bar-row .top { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; }
+.bar { height: 8px; border-radius: 99px; background: #1e293b; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.bar i.c { background: var(--danger); }
+.bar i.n { background: var(--success); }
+
+.record { margin-top: 22px; background: #0b1220; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+.record h3 { margin: 0; padding: 11px 14px; font-size: 12px; font-weight: 700; color: #94a3b8; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; gap: 10px; }
+.record h3 em { font-style: normal; font-weight: 600; }
+.record h3 em.saved { color: #6ee7b7; }
+.record dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.record dl div { padding: 10px 14px; border-right: 1px solid rgba(148,163,184,.08); border-bottom: 1px solid rgba(148,163,184,.08); }
+.record dt { font-size: 10.5px; color: #64748b; font-weight: 600; }
+.record dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; word-break: break-word; }
+.record dd.pending { color: #64748b; font-style: italic; font-weight: 500; }
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.disclaimer {
+  margin-top: 16px; padding: 11px 13px; border-radius: 10px; background: rgba(251,191,36,.08);
+  border: 1px solid rgba(251,191,36,.25); color: #fcd34d; font-size: 11px; line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .case-grid { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns: 1fr; }
+  .record dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .top-nav { flex-direction: column; align-items: flex-start; }
+  .card { padding: 20px 18px; }
+  .kv { grid-template-columns: 1fr; }
+  .record dl { grid-template-columns: 1fr; }
+  .asmt-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer.scanning .scanline { animation: none; top: 50%; }
+  .gauge .arc, .bar i { transition: none; }
+  .spinner { animation-duration: 2s; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand-area">
+    <div class="brand-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 3v18"/><path d="M3 12h18"/><path d="M5 5l14 14"/><path d="M19 5L5 19"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">Oral Clinical Registry</div>
+      <div class="brand-subtitle">Lesion Image Prediction</div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="patients.html" class="nav-link">View Patients</a>
+    <a href="registerpatients.html" class="nav-link">Register Patient</a>
+    <a href="oral_clinical_assessment.html" class="nav-link">Assessment</a>
+    <a href="prediction.html" class="nav-link">Risk Prediction</a>
+    <a href="image_prediction.html" class="nav-link active">Image Prediction</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>Lesion Image Prediction</h1>
+    <p>Pick a patient and an assessment, review the captured lesion photo, run the image model, and save the result against that assessment.</p>
+  </div>
+
+  <div id="configNotice" class="notice">
+    Supabase configuration missing or invalid. Populate <code>config/config.js</code> with your project's
+    <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>.
+  </div>
+  <div id="tableNotice" class="notice">
+    The table <code>oral_image_predictions</code> was not found. Run <code>schema.sql</code> in the Supabase SQL editor, then reload this page.
+    You can still run predictions, but saving will fail until the table exists.
+  </div>
+
+  <!-- 0 · API -->
+  <div class="card">
+    <h2 class="section-title"><span class="step">0</span> Image Model API</h2>
+    <p class="hint">Base URL of the Render service running <code>app.py</code> (no trailing slash).</p>
+    <div class="row">
+      <div class="field">
+        <label for="apiBase">API Base URL</label>
+        <input id="apiBase" type="url" placeholder="https://your-image-model.onrender.com" autocomplete="off">
+      </div>
+      <button type="button" class="btn secondary" id="saveApiBtn">Save</button>
+      <button type="button" class="btn ghost" id="pingBtn">Test /health</button>
+    </div>
+    <div style="margin-top:12px">
+      <div id="dbStatus" class="db-status"><span class="dot"></span><span id="dbStatusText">Supabase: checking…</span></div>
+    </div>
+    <div id="apiStatus" class="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- 1 · Search -->
+  <div class="card">
+    <h2 class="section-title"><span class="step">1</span> Search Registered Patient</h2>
+    <p class="hint">Search by name, patient ID, phone or Aadhaar number.</p>
+    <div class="row">
+      <div class="field" style="flex:0 1 230px">
+        <label for="searchBy">Search by</label>
+        <select id="searchBy">
+          <option value="all">Name / ID / Phone / Aadhaar</option>
+          <option value="patient_name">Name</option>
+          <option value="patient_id">Patient ID</option>
+          <option value="phone">Phone</option>
+          <option value="aadhar_number">Aadhaar</option>
+        </select>
+      </div>
+      <div class="field" style="flex:2">
+        <label for="searchQuery">Query</label>
+        <input id="searchQuery" type="search" placeholder="Type to search…" autocomplete="off">
+      </div>
+      <button type="button" class="btn primary" id="searchBtn">Search</button>
+    </div>
+    <div id="patientList" class="patient-list"></div>
+    <div id="selectedBadge" class="badge hidden"></div>
+  </div>
+
+  <!-- 2 · Assessment chooser -->
+  <div class="card hidden" id="chooserCard">
+    <h2 class="section-title"><span class="step">2</span> Select Assessment</h2>
+    <p class="hint">This patient has several assessments. Choose the one to analyse.</p>
+    <div id="asmtGrid" class="asmt-grid"></div>
+  </div>
+
+  <!-- 3 · Case -->
+  <div class="card hidden" id="caseCard">
+    <h2 class="section-title">
+      <span class="step" id="caseStep">3</span> <span id="caseTitle">Assessment</span>
+      <span class="aside">Read-only · loaded from Supabase</span>
+    </h2>
+
+    <div class="case-grid">
+      <div>
+        <div id="viewer" class="viewer">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="scanline"></div>
+          <div id="viewerMsg" class="viewer-msg">Loading lesion image…</div>
+          <img id="lesionImg" alt="Lesion photograph for the selected assessment">
+        </div>
+        <div class="viewer-foot">
+          <span id="imgCaption">—</span>
+          <a id="imgOpen" href="#" target="_blank" rel="noopener" class="hidden">Open full size</a>
+        </div>
+        <button type="button" class="btn primary block" id="predictBtn" disabled>
+          <span class="spinner"></span><span id="predictLabel">Analyze Lesion Image</span>
+        </button>
+        <div id="predictStatus" class="status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div id="infoPane"></div>
+    </div>
+
+    <!-- result -->
+    <div id="result" class="result hidden">
+      <div class="result-grid">
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <circle class="track" cx="80" cy="80" r="68"/>
+            <circle class="arc" id="gaugeArc" cx="80" cy="80" r="68" stroke-dasharray="427.26" stroke-dashoffset="427.26"/>
+          </svg>
+          <div class="gauge-center"><strong id="gaugeValue">—</strong><span>cancer probability</span></div>
+        </div>
+        <div>
+          <div class="verdict">
+            <span id="verdictPill" class="verdict-pill normal">—</span>
+            <span id="respChip" class="chip">Response 0</span>
+            <span id="lowConf" class="chip warn hidden">Near threshold · review manually</span>
+          </div>
+          <div class="bar-row"><div class="top"><span>Cancer</span><span id="cancerPct">—</span></div><div class="bar"><i id="cancerBar" class="c"></i></div></div>
+          <div class="bar-row"><div class="top"><span>Non-cancer</span><span id="normalPct">—</span></div><div class="bar"><i id="normalBar" class="n"></i></div></div>
+        </div>
+      </div>
+
+      <div class="record">
+        <h3><span>Record to be saved</span><em id="recordState">Not saved</em></h3>
+        <dl id="recordGrid"></dl>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn save" id="saveBtn">
+          <span class="spinner"></span><span id="saveLabel">Save Prediction</span>
+        </button>
+      </div>
+      <div id="saveStatus" class="status" role="status" aria-live="polite"></div>
+
+      <div class="disclaimer">
+        Decision-support output from an image classifier. It is not a diagnosis; clinical examination and biopsy / histopathology are required for confirmation.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   CONFIG
+========================================================= */
+const LESION_BUCKET = 'lesion-images';
+const PRED_TABLE    = 'oral_image_predictions';
+const API_KEY_LS    = 'oscc_image_api_base';
+const LOW_CONF_BAND = 0.15;           // |p - 0.5| below this → "review manually"
+const GAUGE_C       = 2 * Math.PI * 68;
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dash = v => (v === null || v === undefined || v === '') ? null : v;
+
+let sb = null;
+let tablesOk = true;
+let patients = [];
+let selPatient = null;
+let assessments = [];
+let selAsm = null;
+let current = null;      // { category, response, cancerProb, saved:boolean, savedAt }
+
+/* =========================================================
+   SUPABASE
+========================================================= */
+function initSupabase() {
+  const cfg = window.CONFIG || {};
+  const ok = window.supabase && cfg.SUPABASE_URL && String(cfg.SUPABASE_URL).startsWith('http')
+          && cfg.SUPABASE_ANON_KEY && cfg.SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
+  if (ok) sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  $('configNotice').classList.toggle('show', !ok);
+  $('dbStatus').className = 'db-status ' + (ok ? 'connected' : 'error');
+  $('dbStatusText').textContent = ok ? 'Supabase: connected' : 'Supabase: not configured';
+  return ok;
+}
+
+function showStatus(id, text, type) {
+  const el = $(id);
+  el.className = 'status show ' + type;
+  el.textContent = text;
+}
+function hideStatus(id) { $(id).className = 'status'; $(id).textContent = ''; }
+
+/* =========================================================
+   API BASE
+========================================================= */
+function getApiBase() {
+  const saved = localStorage.getItem(API_KEY_LS);
+  if (saved) return saved.replace(/\/$/, '');
+  return window.location.protocol.startsWith('http') ? window.location.origin : '';
+}
+$('saveApiBtn').addEventListener('click', () => {
+  const v = $('apiBase').value.trim().replace(/\/$/, '');
+  localStorage.setItem(API_KEY_LS, v);
+  showStatus('apiStatus', 'API base saved: ' + (v || '(same origin)'), 'ok');
+});
+$('pingBtn').addEventListener('click', async () => {
+  const base = getApiBase();
+  showStatus('apiStatus', 'Pinging ' + base + '/health … (a sleeping Render instance can take up to a minute)', 'info');
+  try {
+    const r = await fetch(base + '/health');
+    const j = await r.json();
+    showStatus('apiStatus', 'OK · ' + JSON.stringify(j), 'ok');
+  } catch (e) {
+    showStatus('apiStatus', 'Failed: ' + e.message, 'error');
+  }
+});
+
+/* =========================================================
+   SEARCH
+========================================================= */
+async function runSearch() {
+  const list = $('patientList');
+  if (!sb) { list.innerHTML = '<div class="patient-empty">Supabase is not configured.</div>'; list.classList.add('open'); return; }
+  const by = $('searchBy').value;
+  const t = $('searchQuery').value.replace(/[,()%*\\]/g, ' ').trim();
+
+  list.innerHTML = '<div class="patient-empty">Searching…</div>';
+  list.classList.add('open');
+  try {
+    let q = sb.from('patients')
+      .select('patient_id,patient_name,phone,aadhar_number,age,sex,religion,occupation,residence,marital_status,address')
+      .order('patient_id', { ascending: true }).limit(50);
+    if (t) {
+      q = by === 'all'
+        ? q.or(`patient_name.ilike.%${t}%,patient_id.ilike.%${t}%,phone.ilike.%${t}%,aadhar_number.ilike.%${t}%`)
+        : q.ilike(by, `%${t}%`);
+    }
+    const { data, error } = await q;
+    if (error) throw error;
+    patients = data || [];
+
+    const counts = {};
+    if (patients.length) {
+      const { data: rows } = await sb.from('oral_clinical_assessments')
+        .select('patient_id').in('patient_id', patients.map(p => p.patient_id)).limit(5000);
+      (rows || []).forEach(r => { counts[r.patient_id] = (counts[r.patient_id] || 0) + 1; });
+    }
+    renderPatientList(counts);
+  } catch (e) {
+    console.error(e);
+    list.innerHTML = `<div class="patient-empty">Search failed: ${esc(e.message || e)}</div>`;
+  }
+}
+
+function renderPatientList(counts) {
+  const list = $('patientList');
+  if (!patients.length) { list.innerHTML = '<div class="patient-empty">No registered patient found.</div>'; return; }
+  list.innerHTML = patients.map((p, i) => `
+    <button type="button" class="patient-option" data-i="${i}">
+      <div class="patient-option-top">
+        <span class="patient-option-name">${esc(p.patient_name || 'Unnamed')}</span>
+        <span class="patient-option-id">${esc(p.patient_id)}</span>
+      </div>
+      <div class="patient-option-meta">${esc(p.phone || '—')} · Age ${esc(p.age ?? '—')} · ${esc(p.sex || '—')} · ${counts[p.patient_id] || 0} assessment(s)</div>
+    </button>`).join('');
+  list.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => selectPatient(patients[+b.dataset.i])));
+}
+
+let searchTimer = null;
+$('searchBtn').addEventListener('click', runSearch);
+$('searchQuery').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runSearch(); } });
+$('searchQuery').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  if ($('searchQuery').value.trim().length >= 2) searchTimer = setTimeout(runSearch, 350);
+});
+
+/* =========================================================
+   PATIENT → ASSESSMENTS
+========================================================= */
+async function selectPatient(p) {
+  selPatient = p; selAsm = null; current = null; assessments = [];
+  $('patientList').classList.remove('open');
+  $('selectedBadge').classList.remove('hidden');
+  $('selectedBadge').textContent = `✓ ${p.patient_name || ''} (${p.patient_id})`;
+  $('searchQuery').value = `${p.patient_id} — ${p.patient_name || ''}`;
+  $('caseCard').classList.add('hidden');
+  $('chooserCard').classList.add('hidden');
+
+  try {
+    const [clin, meta, preds] = await Promise.all([
+      sb.from('oral_clinical_assessments').select('*').eq('patient_id', p.patient_id).order('created_at', { ascending: true }),
+      sb.from('assessments').select('assessment_no,assessment_id,date,timestamp').eq('patient_id', p.patient_id),
+      sb.from(PRED_TABLE).select('*').eq('patient_id', p.patient_id)
+    ]);
+    if (clin.error) throw clin.error;
+
+    tablesOk = !preds.error;
+    $('tableNotice').classList.toggle('show', !!preds.error && /does not exist|schema cache|42P01|PGRST205/i.test(JSON.stringify(preds.error)));
+
+    const metaMap = {}; (meta.data || []).forEach(m => { metaMap[m.assessment_id] = m; });
+    const predMap = {}; (preds.data || []).forEach(r => { predMap[r.assessment_id] = r; });
+
+    assessments = (clin.data || []).map((r, i) => {
+      const m = metaMap[r.opd_number] || {};
+      return {
+        ...r,
+        assessment_id: r.opd_number,
+        assessment_no: m.assessment_no || String(i + 1).padStart(2, '0'),
+        date: m.date || String(r.created_at || '').slice(0, 10),
+        pred: predMap[r.opd_number] || null
+      };
+    });
+    renderAssessments();
+  } catch (e) {
+    console.error(e);
+    $('chooserCard').classList.add('hidden');
+    $('caseCard').classList.add('hidden');
+    $('patientList').innerHTML = `<div class="patient-empty">Could not load assessments: ${esc(e.message || e)}</div>`;
+    $('patientList').classList.add('open');
+  }
+}
+
+function renderAssessments() {
+  if (!assessments.length) {
+    $('chooserCard').classList.remove('hidden');
+    $('asmtGrid').innerHTML = '<div class="patient-empty" style="padding:0">This patient has no clinical assessments yet.</div>';
+    return;
+  }
+  if (assessments.length === 1) {
+    $('chooserCard').classList.add('hidden');
+    loadAssessment(assessments[0]);
+    return;
+  }
+  $('chooserCard').classList.remove('hidden');
+  $('asmtGrid').innerHTML = assessments.map((a, i) => {
+    const hasImg = !!a.lesion_image;
+    const saved = a.pred;
+    return `
+    <button type="button" class="asmt-btn" data-i="${i}">
+      <b>Assessment ${esc(a.assessment_no)}</b>
+      <small>${esc(a.date || '—')}${a.lesion_location ? ' · ' + esc(a.lesion_location) : ''}</small>
+      <div class="tags">
+        <span class="tag ${hasImg ? 'img' : ''}">${hasImg ? 'Image' : 'No image'}</span>
+        ${saved ? `<span class="tag ${saved.image_prediction_response === 1 ? 'cancer' : 'saved'}">Saved · ${esc(saved.image_prediction_category || '—')}</span>` : ''}
+      </div>
+    </button>`;
+  }).join('');
+  $('asmtGrid').querySelectorAll('.asmt-btn').forEach(b => b.addEventListener('click', () => {
+    $('asmtGrid').querySelectorAll('.asmt-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    loadAssessment(assessments[+b.dataset.i]);
+  }));
+}
+
+/* =========================================================
+   CASE VIEW
+========================================================= */
+function kv(label, value, wide) {
+  const v = dash(value);
+  return `<div class="${wide ? 'wide' : ''}"><span>${esc(label)}</span><strong class="${v === null ? 'empty' : ''}">${v === null ? '—' : esc(v)}</strong></div>`;
+}
+
+function renderInfo(a) {
+  const p = selPatient;
+  const size = (a.lesion_length_mm != null && a.lesion_width_mm != null) ? `${a.lesion_length_mm} × ${a.lesion_width_mm} mm` : null;
+  $('infoPane').innerHTML = `
+    <div class="info-block"><h3>Patient</h3><div class="kv">
+      ${kv('Patient ID', p.patient_id)}${kv('Name', p.patient_name)}
+      ${kv('Age', p.age)}${kv('Sex', p.sex)}
+      ${kv('Occupation', p.occupation)}${kv('Residence', p.residence)}
+    </div></div>
+    <div class="info-block"><h3>Assessment</h3><div class="kv">
+      ${kv('Assessment no.', a.assessment_no)}${kv('Date', a.date)}
+      ${kv('Assessment ID', a.assessment_id, true)}
+      ${kv('Clinical risk level', a.risk_level)}${kv('Image captured', a.lesion_image ? 'Yes' : 'No')}
+    </div></div>
+    <div class="info-block"><h3>Lesion</h3><div class="kv">
+      ${kv('Location', a.lesion_location)}${kv('Colour', a.lesion_color)}
+      ${kv('Shape', a.lesion_shape)}${kv('Surface', a.lesion_surface_characteristics)}
+      ${kv('Texture', a.lesion_texture)}${kv('Extension', a.lesion_extension)}
+      ${kv('Size (L × W)', size)}${kv('Max diameter', a.lesion_maximum_diameter_mm != null ? a.lesion_maximum_diameter_mm + ' mm' : null)}
+    </div></div>`;
+}
+
+function setViewer(state, msg) {
+  const v = $('viewer');
+  v.classList.toggle('ready', state === 'ready');
+  v.classList.remove('scanning');
+  $('viewerMsg').textContent = msg || '';
+  if (state !== 'ready') { $('lesionImg').removeAttribute('src'); $('imgOpen').classList.add('hidden'); }
+}
+
+async function loadAssessment(a) {
+  selAsm = a; current = null;
+  $('caseCard').classList.remove('hidden');
+  $('caseStep').textContent = assessments.length > 1 ? '3' : '2';
+  $('caseTitle').textContent = `Assessment ${a.assessment_no} · ${selPatient.patient_name || ''}`;
+  $('imgCaption').textContent = a.lesion_image ? a.lesion_image.split('/').pop() : '—';
+  $('result').classList.add('hidden');
+  hideStatus('predictStatus'); hideStatus('saveStatus');
+  $('predictBtn').disabled = true;
+  $('predictLabel').textContent = a.pred ? 'Analyze Again' : 'Analyze Lesion Image';
+  renderInfo(a);
+
+  // previously saved prediction for this assessment
+  if (a.pred) {
+    const r = a.pred;
+    showResult({
+      category: r.image_prediction_category,
+      response: r.image_prediction_response,
+      cancerProb: r.image_cancer_probability,
+      saved: true, savedAt: r.updated_at || r.created_at
+    }, a.pred);
+  }
+
+  if (!a.lesion_image) { setViewer('none', 'No lesion image was uploaded for this assessment.'); return; }
+  setViewer('loading', 'Loading lesion image…');
+  const { data, error } = await sb.storage.from(LESION_BUCKET).createSignedUrl(a.lesion_image, 3600);
+  if (selAsm !== a) return;                       // user switched meanwhile
+  if (error || !data) { setViewer('error', 'Could not load the image: ' + (error?.message || 'unknown error')); return; }
+  const img = $('lesionImg');
+  img.onload = () => {
+    if (selAsm !== a) return;
+    setViewer('ready');
+    $('imgOpen').href = data.signedUrl;
+    $('imgOpen').classList.remove('hidden');
+    $('predictBtn').disabled = false;
+  };
+  img.onerror = () => setViewer('error', 'The image file could not be displayed.');
+  img.src = data.signedUrl;
+}
+
+/* =========================================================
+   PREDICT
+========================================================= */
+function setBusy(btn, labelEl, busy, text) {
+  btn.classList.toggle('busy', busy);
+  btn.disabled = busy;
+  labelEl.textContent = text;
+}
+
+$('predictBtn').addEventListener('click', async () => {
+  const a = selAsm;
+  if (!a || !a.lesion_image) return;
+  const btn = $('predictBtn');
+  setBusy(btn, $('predictLabel'), true, 'Analyzing…');
+  $('viewer').classList.add('scanning');
+  hideStatus('saveStatus');
+  showStatus('predictStatus', 'Fetching image and sending it to the model…', 'info');
+
+  const wake = setTimeout(() => showStatus('predictStatus',
+    'Still working — a free Render instance may be waking up. This can take up to a minute.', 'info'), 7000);
+  const ctrl = new AbortController();
+  const abort = setTimeout(() => ctrl.abort(), 120000);
+
+  try {
+    const dl = await sb.storage.from(LESION_BUCKET).download(a.lesion_image);
+    if (dl.error) throw new Error('Image download failed: ' + dl.error.message);
+
+    const fd = new FormData();
+    fd.append('image', dl.data, a.lesion_image.split('/').pop());
+
+    const res = await fetch(getApiBase() + '/predict_image', { method: 'POST', body: fd, signal: ctrl.signal });
+    let j = {};
+    try { j = await res.json(); } catch (_) {}
+    if (!res.ok) throw new Error(j.error || ('Model API returned ' + res.status));
+    if (selAsm !== a) return;
+
+    showResult({ category: j.category, response: j.response, cancerProb: j.cancer_probability, saved: false }, null);
+    showStatus('predictStatus', `Prediction ready · ${j.category} (${(j.cancer_probability * 100).toFixed(1)}% cancer probability)`, 'ok');
+  } catch (e) {
+    const msg = e.name === 'AbortError' ? 'The model API did not respond in time.' : e.message;
+    showStatus('predictStatus', 'Error: ' + msg, 'error');
+  } finally {
+    clearTimeout(wake); clearTimeout(abort);
+    $('viewer').classList.remove('scanning');
+    setBusy(btn, $('predictLabel'), false, selAsm && selAsm.pred || current ? 'Analyze Again' : 'Analyze Lesion Image');
+  }
+});
+
+/* =========================================================
+   RESULT + SAVE
+========================================================= */
+function showResult(r, savedRow) {
+  current = r;
+  const isCancer = r.response === 1;
+  const p = r.cancerProb;                                  // 0..1 or null
+  const color = isCancer ? 'var(--danger)' : 'var(--success)';
+
+  $('result').classList.remove('hidden');
+  $('verdictPill').textContent = isCancer ? 'CANCER' : 'NON-CANCER';
+  $('verdictPill').className = 'verdict-pill ' + (isCancer ? 'cancer' : 'normal');
+  $('respChip').textContent = 'Response ' + r.response;
+  $('lowConf').classList.toggle('hidden', p == null || Math.abs(p - 0.5) >= LOW_CONF_BAND);
+
+  const pct = p == null ? null : p * 100;
+  $('gaugeValue').textContent = pct == null ? '—' : pct.toFixed(1) + '%';
+  $('gaugeValue').style.color = color;
+  $('cancerPct').textContent = pct == null ? '—' : pct.toFixed(1) + '%';
+  $('normalPct').textContent = pct == null ? '—' : (100 - pct).toFixed(1) + '%';
+
+  const arc = $('gaugeArc');
+  arc.style.stroke = color;
+  arc.style.strokeDashoffset = GAUGE_C;                    // restart the animation
+  $('cancerBar').style.width = '0'; $('normalBar').style.width = '0';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    arc.style.strokeDashoffset = GAUGE_C * (1 - (p ?? 0));
+    $('cancerBar').style.width = (pct ?? 0) + '%';
+    $('normalBar').style.width = (pct == null ? 0 : 100 - pct) + '%';
+  }));
+
+  const risk = savedRow ? savedRow.risk_probability : (selAsm.pred ? selAsm.pred.risk_probability : null);
+  const rows = [
+    ['Patient ID', selPatient.patient_id],
+    ['Patient name', selPatient.patient_name],
+    ['Assessment no.', selAsm.assessment_no],
+    ['Image prediction category', r.category],
+    ['Image prediction response', r.response],
+    ['Risk probability', risk == null ? null : risk]
+  ];
+  $('recordGrid').innerHTML = rows.map(([k, v]) =>
+    `<div><dt>${esc(k)}</dt><dd class="${v === null ? 'pending' : ''}">${v === null ? 'Pending · risk model' : esc(v)}</dd></div>`).join('');
+
+  const rs = $('recordState');
+  if (r.saved) {
+    rs.textContent = 'Saved' + (r.savedAt ? ' · ' + new Date(r.savedAt).toLocaleString('en-IN') : '');
+    rs.className = 'saved';
+  } else { rs.textContent = 'Not saved yet'; rs.className = ''; }
+
+  const sb_ = $('saveBtn');
+  sb_.disabled = r.saved;
+  $('saveLabel').textContent = r.saved ? 'Saved ✓' : (selAsm.pred ? 'Update Saved Prediction' : 'Save Prediction');
+}
+
+$('saveBtn').addEventListener('click', async () => {
+  if (!current || current.saved || !selAsm) return;
+  const a = selAsm, c = current;
+  setBusy($('saveBtn'), $('saveLabel'), true, 'Saving…');
+  try {
+    // risk_probability is intentionally NOT sent, so re-saving never wipes a value
+    // that the risk model has already written for this assessment.
+    const row = {
+      patient_id: selPatient.patient_id,
+      patient_name: selPatient.patient_name,
+      assessment_no: a.assessment_no,
+      assessment_id: a.assessment_id,
+      image_prediction_category: c.category,
+      image_prediction_response: c.response,
+      image_cancer_probability: c.cancerProb
+    };
+    const { data, error } = await sb.from(PRED_TABLE)
+      .upsert(row, { onConflict: 'assessment_id' }).select().single();
+    if (error) throw error;
+
+    a.pred = data;
+    showResult({ category: data.image_prediction_category, response: data.image_prediction_response,
+                 cancerProb: data.image_cancer_probability, saved: true, savedAt: data.updated_at || data.created_at }, data);
+    showStatus('saveStatus', `Saved for ${selPatient.patient_name} · Assessment ${a.assessment_no}.`, 'ok');
+    $('predictLabel').textContent = 'Analyze Again';
+    const i = assessments.indexOf(a);
+    if (assessments.length > 1 && i >= 0) renderAssessmentsKeepActive(i);
+  } catch (e) {
+    console.error(e);
+    const missing = /does not exist|schema cache|42P01|PGRST205/i.test(JSON.stringify(e));
+    showStatus('saveStatus', missing
+      ? 'Table oral_image_predictions not found — run schema.sql in Supabase first.'
+      : 'Save failed: ' + (e.message || e), 'error');
+    setBusy($('saveBtn'), $('saveLabel'), false, 'Save Prediction');
+  }
+});
+
+function renderAssessmentsKeepActive(i) {
+  renderAssessments();
+  const btn = $('asmtGrid').querySelectorAll('.asmt-btn')[i];
+  if (btn) btn.classList.add('active');
+}
+
+/* =========================================================
+   BOOT
+========================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  initSupabase();
+  $('apiBase').value = localStorage.getItem(API_KEY_LS) || '';
+});
+</script>
+</body>
+</html>
