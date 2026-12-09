@@ -1793,15 +1793,6 @@ function renderPatients() {
 
   filtered.forEach(p => {
 
-    const risk =
-      computeRiskLevel(p);
-
-    const riskClass =
-      risk.includes('MODERATE')
-        ? 'status-moderate'
-        : 'status-low';
-
-
     const card =
       document.createElement('div');
 
@@ -1818,10 +1809,6 @@ function renderPatients() {
             ${escapeHtml(
               p.opd_number || 'OPD-N/A'
             )}
-          </span>
-
-          <span class="status-badge ${riskClass}">
-            ${escapeHtml(risk)}
           </span>
 
         </div>
@@ -2543,4 +2530,3 @@ window.addEventListener(
 
 </body>
 </html>
-```[cite: 2]
