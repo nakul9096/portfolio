@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oral Assessment</title>
+<title>Oral Assessment - Oral Clinical Registry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,6 +45,119 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top-nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid #1f293d;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.12);
+  color: #60a5fa;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 8px;
+}
+
+.brand-title {
+  color: #f9fafb;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  color: #6b7280;
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.nav-link:hover {
+  color: #f9fafb;
+  background: #111827;
+  border-color: #1f293d;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background: #1f293d;
+  border-color: #2d3748;
+}
+
+.nav-link.active svg {
+  color: #60a5fa;
+}
+
+@media (max-width: 900px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 18px 14px;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .nav-link {
+    justify-content: center;
+  }
+}
+
 .container {
   max-width: 1140px;
   margin: 40px auto;
@@ -68,21 +181,6 @@ body {
 
 .hero h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; }
 .hero p { margin: 0; color: var(--text-muted); font-size: 15px; }
-
-.risk-indicator-badge {
-  background: #0f172a;
-  border: 1px solid var(--border-color);
-  padding: 16px 24px;
-  border-radius: var(--radius-md);
-  text-align: right;
-  min-width: 240px;
-}
-
-.risk-level {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--success);
-}
 
 .card {
   background: var(--card-bg);
@@ -596,85 +694,6 @@ input:focus, select:focus, textarea:focus {
   .camera-capture-actions .btn { width: 100%; }
 }
 
-
-/* Oral Assessment header & footer */
-.oa-header {
-  position: relative;
-  z-index: 100;
-  width: 100%;
-  border-bottom: 1px solid rgba(80, 150, 255, 0.18);
-  background: rgba(7, 17, 32, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.oa-header-inner {
-  width: min(1400px, calc(100% - 40px));
-  min-height: 72px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.oa-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.oa-brand-mark {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(84, 158, 255, 0.35);
-  border-radius: 12px;
-  background: linear-gradient(145deg, rgba(39, 111, 211, 0.28), rgba(15, 45, 84, 0.5));
-  color: #8fc4ff;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.oa-brand-title {
-  color: #f4f8ff;
-  font-size: 18px;
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.2px;
-}
-
-.oa-brand-subtitle {
-  margin-top: 3px;
-  color: #7f96b5;
-  font-size: 11px;
-  line-height: 1.2;
-}
-
-.oa-header-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid rgba(78, 211, 153, 0.16);
-  border-radius: 999px;
-  background: rgba(31, 170, 112, 0.07);
-  color: #9cb8ad;
-  font-size: 11px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.oa-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #42d89b;
-  box-shadow: 0 0 0 4px rgba(66, 216, 155, 0.08);
-}
-
 .oa-footer {
   margin-top: 48px;
   border-top: 1px solid rgba(80, 150, 255, 0.14);
@@ -711,41 +730,14 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media (max-width: 640px) {
-  .oa-header-inner,
   .oa-footer-inner {
     width: min(100% - 24px, 1400px);
-  }
-
-  .oa-header-inner {
-    min-height: 64px;
-  }
-
-  .oa-brand-mark {
-    width: 38px;
-    height: 38px;
-  }
-
-  .oa-brand-title {
-    font-size: 16px;
-  }
-
-  .oa-brand-subtitle {
-    font-size: 10px;
-  }
-
-  .oa-header-status {
-    padding: 7px 9px;
-    font-size: 10px;
-  }
-
-  .oa-footer-inner {
     padding: 12px 0;
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
   }
 }
-
 
 /* Registered patient selector + assessment metadata */
 .assessment-meta { margin-bottom: 24px; padding: 18px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: #0f172a; }
@@ -776,33 +768,286 @@ input:focus, select:focus, textarea:focus {
 .db-note { margin:0 0 16px; padding:10px 12px; border-left:3px solid var(--primary); background:var(--primary-light); color:#93c5fd; border-radius:6px; font-size:11px; }
 @media(max-width:850px){ .assessment-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media(max-width:560px){ .assessment-meta-grid{grid-template-columns:1fr;} }
-
-
-.top-nav{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #1f293d;}
-.brand-area{display:flex;align-items:center;gap:11px;flex-shrink:0}.brand-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,.12);color:#60a5fa;border:1px solid rgba(37,99,235,.25);border-radius:8px}.brand-title{color:#f9fafb;font-size:14px;font-weight:700}.brand-subtitle{color:#6b7280;font-size:11px;margin-top:1px}.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}.nav-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;color:#9ca3af;text-decoration:none;font-size:12px;font-weight:500;border:1px solid transparent;border-radius:6px;transition:all .15s ease}.nav-link:hover{color:#f9fafb;background:#111827;border-color:#1f293d}.nav-link.active{color:#fff;background:#1f293d;border-color:#2d3748}
-@media(max-width:900px){.top-nav{flex-direction:column;align-items:flex-start}.nav-links{width:100%;justify-content:flex-start}}
-@media(max-width:600px){.nav-links{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.nav-link{justify-content:center}}
 </style>
 </head>
 
 <body>
 
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
 <header class="top-nav">
+
   <div class="brand-area">
+
     <div class="brand-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 3v18"/><path d="M3 12h18"/><path d="M5 5l14 14"/><path d="M19 5L5 19"/>
+
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M12 3v18"/>
+        <path d="M3 12h18"/>
+        <path d="M5 5l14 14"/>
+        <path d="M19 5L5 19"/>
+
       </svg>
+
     </div>
-    <div><div class="brand-title">Oral Clinical Registry</div><div class="brand-subtitle">Assessment Dashboard</div></div>
+
+    <div>
+
+      <div class="brand-title">
+        Oral Clinical Registry
+      </div>
+
+      <div class="brand-subtitle">
+        Assessment Dashboard
+      </div>
+
+    </div>
+
   </div>
+
+
   <nav class="nav-links">
-    <a href="patients.html" class="nav-link">View Patients</a>
-    <a href="registerpatients.html" class="nav-link">Register Patient</a>
-    <a href="analytics.html" class="nav-link">Analytics</a>
-    <a href="oral_clinical_assessment.html" class="nav-link active">Assessment</a>
-    <a href="nfc.html" class="nav-link">NFC Card</a>
+
+    <!-- VIEW PATIENTS -->
+
+    <a
+      href="patients.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+
+        <circle
+          cx="9"
+          cy="7"
+          r="4"/>
+
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+
+      </svg>
+
+      View Patients
+
+    </a>
+
+
+    <!-- REGISTER PATIENT -->
+
+    <a
+      href="registerpatients.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <circle
+          cx="12"
+          cy="12"
+          r="10"/>
+
+        <line
+          x1="12"
+          y1="8"
+          x2="12"
+          y2="16"/>
+
+        <line
+          x1="8"
+          y1="12"
+          x2="16"
+          y2="12"/>
+
+      </svg>
+
+      Register Patient
+
+    </a>
+
+
+    <!-- ANALYTICS -->
+
+    <a
+      href="analytics.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <line
+          x1="18"
+          y1="20"
+          x2="18"
+          y2="10"/>
+
+        <line
+          x1="12"
+          y1="20"
+          x2="12"
+          y2="4"/>
+
+        <line
+          x1="6"
+          y1="20"
+          x2="6"
+          y2="14"/>
+
+      </svg>
+
+      Analytics
+
+    </a>
+
+
+    <!-- ASSESSMENT -->
+
+    <a
+      href="oral_clinical_assessment.html"
+      class="nav-link active">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M9 11l3 3L22 4"/>
+
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+
+      </svg>
+
+      Assessment
+
+    </a>
+
+
+    <!-- RISK PREDICTION -->
+
+    <a
+      href="https://nakuldhande.me/prediction.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M12 20V10"/>
+        <path d="M18 20V4"/>
+        <path d="M6 20v-6"/>
+
+      </svg>
+
+      Risk prediction
+
+    </a>
+
+
+    <!-- IMAGE PREDICTION -->
+
+    <a
+      href="https://nakuldhande.me/image_prediction.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+
+      </svg>
+
+      Image prediction
+
+    </a>
+
+
+    <!-- NFC CARD -->
+
+    <a
+      href="nfc.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <rect
+          x="4"
+          y="3"
+          width="16"
+          height="18"
+          rx="2"/>
+
+        <line
+          x1="8"
+          y1="7"
+          x2="16"
+          y2="7"/>
+
+        <line
+          x1="8"
+          y1="11"
+          x2="16"
+          y2="11"/>
+
+        <line
+          x1="8"
+          y1="15"
+          x2="13"
+          y2="15"/>
+
+      </svg>
+
+      NFC Card
+
+    </a>
+
   </nav>
+
 </header>
 
 
@@ -821,11 +1066,6 @@ input:focus, select:focus, textarea:focus {
       <span id="masterDictationLabel">Voice Assistant</span>
       <span class="voice-btn-status" id="masterVoiceStatus">Ready</span>
     </button>
-    <div class="risk-indicator-badge">
-      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Real-Time Malignancy Risk</div>
-      <div id="riskLevelDisplay" class="risk-level">LOW RISK</div>
-      <div id="osmfStageDisplay" style="font-size: 12px; color: var(--text-muted);">OSMF Stage: Normal</div>
-    </div>
   </div>
 </div>
 
@@ -850,7 +1090,7 @@ input:focus, select:focus, textarea:focus {
       <button id="voiceListenBtn" class="voice-listen-btn" type="button" onclick="toggleConversationalListening()">Start Listening</button>
       <button class="voice-clear-btn" type="button" onclick="clearVoiceAssistant()">Clear</button>
     </div>
-    <div class="voice-assistant-note">You can fill several fields in one sentence. Example: “Patient name is Rahul, age 42, sex male, smoking no, lesion shape irregular, lesion length 12 millimeters.” Review values before submitting the clinical record.</div>
+    <div class="voice-assistant-note">You can fill several fields in one sentence. Example: “Patient name is Rahul, age 42, sex male, lesion shape irregular, lesion length 12 millimeters.” Review values before submitting the clinical record.</div>
   </div>
 </div>
 
@@ -904,7 +1144,7 @@ input:focus, select:focus, textarea:focus {
     <label for="smoking">Smoking? <b class="required">*</b></label>
     <select id="smoking" name="smoking" required>
       <option value="">Select</option>
-      <option value="Yes">Yes</option>
+      <option value="Yes" selected>Yes</option>
       <option value="No">No</option>
     </select>
   </div>
@@ -956,7 +1196,7 @@ input:focus, select:focus, textarea:focus {
     <label for="chewing">Any Chewing Habits? <b class="required">*</b></label>
     <select id="chewing" name="any_chewing_habits" required>
       <option value="">Select</option>
-      <option value="Yes">Yes</option>
+      <option value="Yes" selected>Yes</option>
       <option value="No">No</option>
     </select>
   </div>
@@ -1038,7 +1278,7 @@ input:focus, select:focus, textarea:focus {
     <label for="alcohol">Alcohol? <b class="required">*</b></label>
     <select id="alcohol" name="alcohol" required>
       <option value="">Select</option>
-      <option value="Yes">Yes</option>
+      <option value="Yes" selected>Yes</option>
       <option value="No">No</option>
     </select>
   </div>
@@ -1163,7 +1403,7 @@ input:focus, select:focus, textarea:focus {
       <label for="swelling">Swelling <b class="required">*</b></label>
       <select id="swelling" name="swelling" required>
         <option value="">Select</option>
-        <option value="Yes">Yes</option>
+        <option value="Yes" selected>Yes</option>
         <option value="No">No</option>
       </select>
     </div>
@@ -1388,7 +1628,7 @@ input:focus, select:focus, textarea:focus {
       <label for="ln_pal">Regional Lymph Node Palpability</label>
       <select id="ln_pal" name="regional_lymph_node_palpability">
         <option value="">Select</option>
-        <option value="Yes">Yes</option>
+        <option value="Yes" selected>Yes</option>
         <option value="No">No</option>
       </select>
     </div>
@@ -1719,7 +1959,6 @@ function normalizeSpokenFieldValue(field, value) {
   let v = cleanVoiceValue(value);
   let n = normalizeVoiceText(v);
 
-  // Correct common speech-recognition substitutions.
   if (field && (field.id === 'sex' || field.name === 'sex' || /sex|gender/i.test(getFieldLabel(field)))) {
     if (/^(mail|male|man|boy)$/i.test(n)) return 'Male';
     if (/^(female|femail|woman|girl)$/i.test(n)) return 'Female';
@@ -1742,7 +1981,6 @@ function setFieldFromVoice(field, rawValue) {
     options.forEach(opt => {
       let s = optionSimilarity(opt.text, value) + optionSimilarity(opt.value, value);
 
-      // Strong exact normalization for values such as Male/Female.
       if (normalizeVoiceText(opt.text) === normalizeVoiceText(value)) s += 100;
       if (normalizeVoiceText(opt.value) === normalizeVoiceText(value)) s += 100;
 
@@ -1763,7 +2001,6 @@ function setFieldFromVoice(field, rawValue) {
   }
 
   if (field.type === 'number') {
-    // Understand both "28" and spoken number phrases where possible.
     const numberMatch = value.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
     if (!numberMatch) return null;
     field.value = numberMatch[0];
@@ -1785,14 +2022,6 @@ function splitVoiceStatements(transcript) {
     .filter(Boolean);
 }
 
-/*
- * Conversational parser:
- * "patient ID 01 patient name is Rahul OPD number is 654 age is 28
- *  sex male religion is Hindu occupation is student"
- *
- * Each field marker is located independently. The value for a field ends
- * exactly where the NEXT field marker begins.
- */
 function parseVoiceFieldStatements(transcript) {
   const fields = getVoiceFieldElements();
   const source = String(transcript || '').trim();
@@ -1813,7 +2042,6 @@ function parseVoiceFieldStatements(transcript) {
 
   if (!markerRegexParts.length) return [];
 
-  // Require a field boundary or a natural field-start word.
   const markerPattern =
     '(?:^|(?<=[,;:.!?\\s]))(?:the\\s+)?(' +
     markerRegexParts.join('|') +
@@ -1827,7 +2055,6 @@ function parseVoiceFieldStatements(transcript) {
     const aliasText = match[1];
     const normalizedAlias = normalizeVoiceText(aliasText);
 
-    // Find the best exact alias/field for this marker.
     let candidate = null;
     for (const entry of aliasEntries) {
       if (normalizeVoiceText(entry.alias) === normalizedAlias) {
@@ -1838,7 +2065,6 @@ function parseVoiceFieldStatements(transcript) {
 
     if (!candidate) continue;
 
-    // Avoid duplicate shorter aliases inside a longer field phrase.
     if (markers.some(m =>
       m.field.id === candidate.field.id &&
       Math.abs(m.markerStart - match.index) < candidate.alias.length + 3
@@ -1851,7 +2077,6 @@ function parseVoiceFieldStatements(transcript) {
     });
   }
 
-  // Sort in spoken order.
   markers.sort((a, b) => a.markerStart - b.markerStart);
 
   const matches = [];
@@ -1876,7 +2101,6 @@ function parseVoiceFieldStatements(transcript) {
     }
   }
 
-  // Fallback for comma-separated short statements.
   if (!matches.length) {
     splitVoiceStatements(source).forEach(statement => {
       const field = findFieldFromVoicePhrase(statement);
@@ -1897,7 +2121,6 @@ function parseVoiceFieldStatements(transcript) {
     });
   }
 
-  // Keep the first valid occurrence of each field in the utterance.
   return matches.filter((m, i, arr) =>
     arr.findIndex(x => x.field.id === m.field.id) === i
   );
@@ -2376,6 +2599,7 @@ function toggleTooth(toothNumber, btn) {
 function updateJawGauge(distanceMm) {
   const group = $('lowerJawGroup');
   const label = $('gaugeLabel');
+  if (!group || !label) return;
   if (!distanceMm || isNaN(distanceMm) || distanceMm <= 0) {
     group.style.transform = 'rotate(0deg)';
     label.textContent = 'Enter inter-incisal distance';
@@ -2415,26 +2639,30 @@ function evaluateRisk() {
   if ($('regional_lymph_node_mobility').value === 'Fixed') score += 3;
 
   const display = $('riskLevelDisplay');
-  if (score >= 7) {
-    display.textContent = 'HIGH / SUSPICIOUS';
-    display.style.color = 'var(--danger)';
-  } else if (score >= 4) {
-    display.textContent = 'MODERATE RISK';
-    display.style.color = 'var(--warning)';
-  } else {
-    display.textContent = 'LOW RISK';
-    display.style.color = 'var(--success)';
+  if (display) {
+    if (score >= 7) {
+      display.textContent = 'HIGH / SUSPICIOUS';
+      display.style.color = 'var(--danger)';
+    } else if (score >= 4) {
+      display.textContent = 'MODERATE RISK';
+      display.style.color = 'var(--warning)';
+    } else {
+      display.textContent = 'LOW RISK';
+      display.style.color = 'var(--success)';
+    }
   }
 
   const dist = parseFloat($('inter_incisal_distance_mm').value);
   const osmfDisplay = $('osmfStageDisplay');
-  if (!isNaN(dist) && dist > 0) {
-    if (dist < 15) osmfDisplay.textContent = 'OSMF Grade IV (< 15mm)';
-    else if (dist < 25) osmfDisplay.textContent = 'OSMF Grade III (15-25mm)';
-    else if (dist < 35) osmfDisplay.textContent = 'OSMF Grade II (25-35mm)';
-    else osmfDisplay.textContent = 'OSMF Grade I / Normal (> 35mm)';
-  } else {
-    osmfDisplay.textContent = 'OSMF Stage: Normal';
+  if (osmfDisplay) {
+    if (!isNaN(dist) && dist > 0) {
+      if (dist < 15) osmfDisplay.textContent = 'OSMF Grade IV (< 15mm)';
+      else if (dist < 25) osmfDisplay.textContent = 'OSMF Grade III (15-25mm)';
+      else if (dist < 35) osmfDisplay.textContent = 'OSMF Grade II (25-35mm)';
+      else osmfDisplay.textContent = 'OSMF Grade I / Normal (> 35mm)';
+    } else {
+      osmfDisplay.textContent = 'OSMF Stage: Normal';
+    }
   }
 
   updateJawGauge(dist);
@@ -2466,7 +2694,7 @@ function toggle(id, show) {
 
 async function resetFormState() {
   stopAutoDictation();
-  removeLesionImage();                       // clear captured image + preview
+  removeLesionImage();
   activeTeeth.clear();
   document.querySelectorAll('.tooth-btn').forEach(btn => btn.classList.remove('selected'));
   $('pointerPin').classList.add('hidden');
@@ -2481,7 +2709,14 @@ async function resetFormState() {
   $('opd_number_view').textContent = '—';
   $('patientList').classList.remove('open');
   await initializeAssessment();
-  setTimeout(sync, 10);
+  setTimeout(() => {
+    $('smoking').value = 'Yes';
+    $('chewing').value = 'Yes';
+    $('alcohol').value = 'Yes';
+    $('swelling').value = 'Yes';
+    $('ln_pal').value = 'Yes';
+    sync();
+  }, 10);
 }
 
 /* =========================================
@@ -2498,7 +2733,6 @@ function showToast(message, type) {
   status.textContent = message;
 }
 
-/* ---- Camera classification: endoscope/USB first, laptop camera last ---- */
 const CAM_ENDOSCOPE_RE = /endoscop|borescope|otoscope|inspection|dental|intraoral|oral/i;
 const CAM_BUILTIN_RE   = /integrated|built.?in|facetime|front|laptop|internal|obs|virtual|snap|droidcam|ir camera|infrared/i;
 const CAM_USB_RE       = /usb|external|uvc|webcam|hd camera|logitech|brio|c920|c922|elgato/i;
@@ -2540,7 +2774,7 @@ function populateCameraSelect(preferredId) {
   if (hasPreferred) {
     select.value = preferredId;
   } else {
-    select.selectedIndex = 0; // best-ranked: endoscopic/USB first, laptop last
+    select.selectedIndex = 0;
   }
 
   const best = cameraList.find(c => c.deviceId === select.value);
@@ -2572,7 +2806,6 @@ async function startCameraStream(deviceId) {
     });
   } catch (err) {
     try {
-      // Some endoscope cameras reject resolution hints — retry with defaults.
       stream = await navigator.mediaDevices.getUserMedia({
         video: { deviceId: { exact: deviceId } },
         audio: false
@@ -2589,7 +2822,6 @@ async function startCameraStream(deviceId) {
     }
   }
 
-  // A newer selection happened while this one was starting
   if (token !== cameraStartToken) {
     stream.getTracks().forEach(t => t.stop());
     return;
@@ -2671,7 +2903,6 @@ async function reloadCameraList() {
   populateCameraSelect(previous);
   const chosen = cameraList.find(c => c.deviceId === $('cameraSelect').value);
   $('activeCameraName').textContent = chosen ? chosen.label : '';
-  // Restart only if the selection changed or nothing is streaming
   if (!activeCameraStream || chosen.deviceId !== previous) {
     startCameraStream($('cameraSelect').value);
   }
@@ -2693,7 +2924,6 @@ async function openLesionCamera(event) {
   $('cameraDetectMsg').textContent = 'Detecting cameras…';
 
   try {
-    // Permission must be granted before device labels become visible.
     const tmp = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
     tmp.getTracks().forEach(t => t.stop());
 
@@ -2717,7 +2947,6 @@ async function openLesionCamera(event) {
   }
 }
 
-// Auto-refresh the list when a USB camera is plugged in / removed while the dialog is open
 if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
   navigator.mediaDevices.addEventListener('devicechange', () => {
     const modal = $('lesionCameraModal');
@@ -2759,7 +2988,7 @@ function takeLesionSnapshot() {
 }
 
 function closeLesionCamera() {
-  cameraStartToken++;           // cancel any in-flight start
+  cameraStartToken++;
   stopActiveStream();
   const modal = $('lesionCameraModal');
   if (modal) modal.classList.remove('open');
@@ -2973,7 +3202,6 @@ function buildPayload() {
   for (const [key, value] of Object.entries(raw)) {
     const trimmed = typeof value === 'string' ? value.trim() : value;
     if (value instanceof File) {
-      // Replaced with the storage path after upload in handleFormSubmit.
       payload[key] = null;
     } else if (trimmed === '') {
       payload[key] = null;
@@ -2988,9 +3216,8 @@ function buildPayload() {
     }
   }
 
-  // Calculate and store real-time computed outputs
-  payload.risk_level = $('riskLevelDisplay').textContent;
-  payload.osmf_stage = $('osmfStageDisplay').textContent;
+  payload.risk_level = $('riskLevelDisplay') ? $('riskLevelDisplay').textContent : null;
+  payload.osmf_stage = $('osmfStageDisplay') ? $('osmfStageDisplay').textContent : null;
 
   return payload;
 }
@@ -3025,7 +3252,6 @@ async function handleFormSubmit(e) {
     if (assessmentError) throw assessmentError;
     assessmentSaved = true;
 
-    // Upload lesion image to Supabase Storage (optional field)
     const file = $('lesion_image').files[0];
     if (file) {
       submitBtn.textContent = 'Uploading image...';
@@ -3033,7 +3259,7 @@ async function handleFormSubmit(e) {
     }
 
     const payload = buildPayload();
-    payload.lesion_image = uploadedPath;   // storage path, or null if no image
+    payload.lesion_image = uploadedPath;
 
     submitBtn.textContent = 'Saving...';
     const { error: clinicalError } = await supabaseClient
@@ -3046,7 +3272,6 @@ async function handleFormSubmit(e) {
   } catch (err) {
     console.error('Save failed:', err);
 
-    // Roll back partial writes
     if (uploadedPath) {
       try { await supabaseClient.storage.from(LESION_BUCKET).remove([uploadedPath]); } catch (_) {}
     }
