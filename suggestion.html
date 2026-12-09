@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oral Clinical Registry · Combined Risk & Biopsy Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="config/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-2: #0b1220;
+  --border: #1f293d;
+  --border-light: #2d3748;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.14);
+  --accent: #60a5fa;
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.35);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.38);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+.top-nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 8px;
+}
+
+.brand-title {
+  color: #f9fafb;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  color: #6b7280;
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.nav-link:hover {
+  color: #f9fafb;
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background: var(--border);
+  border-color: var(--border-light);
+}
+
+.nav-link.active svg {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 14px;
+  }
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+  .nav-link {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   LAYOUT & CARDS
+========================================================= */
+.container {
+  max-width: 1180px;
+  margin: 28px auto 64px;
+  padding: 0 20px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #111827 55%, #0b1220 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 30px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.db-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.db-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.db-pill.ok {
+  color: #6ee7b7;
+  border-color: var(--success-border);
+}
+
+.db-pill.ok .dot {
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+.db-pill.warn {
+  color: #fcd34d;
+  border-color: var(--warning-border);
+}
+
+.db-pill.warn .dot {
+  background: var(--warning);
+}
+
+.config-notice {
+  display: none;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: #fde68a;
+  font-size: 12.5px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 16px;
+}
+
+.step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   PATIENT SEARCH & SELECTION
+========================================================= */
+.search-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.field {
+  flex: 1;
+  min-width: 170px;
+}
+
+.field.grow-2 {
+  flex: 2.2;
+  min-width: 240px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+
+.search-wrap {
+  position: relative;
+}
+
+.patient-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 290px;
+  overflow-y: auto;
+  background: #080d18;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  display: none;
+}
+
+.patient-list.open {
+  display: block;
+}
+
+.patient-option {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  background: transparent;
+  color: var(--text);
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+}
+
+.patient-option:last-child {
+  border-bottom: 0;
+}
+
+.patient-option:hover {
+  background: #141e33;
+}
+
+.patient-option-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.patient-option-name {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #ffffff;
+}
+
+.patient-option-id {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.patient-option-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.patient-empty {
+  padding: 13px 15px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.selected-summary {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.selected-patient-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.selected-patient-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.assessment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.assessment-pill {
+  border: 1px solid var(--border-light);
+  background: var(--surface-2);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.15s ease;
+}
+
+.assessment-pill.active,
+.assessment-pill:hover {
+  border-color: var(--accent);
+  background: var(--primary-soft);
+  color: #93c5fd;
+}
+
+/* =========================================================
+   SCORES & COMBINED PROBABILITY GRID
+========================================================= */
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.score-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.score-box.combined {
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.16), rgba(11, 18, 32, 0.96));
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.score-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.score-num {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.score-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #1a2438;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.35s ease, background 0.25s ease;
+}
+
+.manual-override-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  align-items: end;
+}
+
+.override-note {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   BIOPSY RECOMMENDATION BANNER
+========================================================= */
+.decision-banner {
+  border-radius: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.decision-banner.biopsy-yes {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.decision-banner.biopsy-borderline {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+.decision-banner.biopsy-no {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.decision-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.biopsy-yes .decision-tag {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.biopsy-borderline .decision-tag {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.biopsy-no .decision-tag {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.decision-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.decision-desc {
+  font-size: 13px;
+  color: #e2e8f0;
+  max-width: 720px;
+}
+
+.criteria-list {
+  margin-top: 10px;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.criteria-list li {
+  margin-bottom: 4px;
+}
+
+/* =========================================================
+   BUTTONS & STATUS
+========================================================= */
+.btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-success {
+  background: #059669;
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #047857;
+}
+
+.btn-secondary {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid var(--border-light);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #273549;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.status-msg {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  display: none;
+}
+
+.status-msg.show {
+  display: block;
+}
+
+.status-msg.info {
+  background: var(--primary-soft);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.status-msg.ok {
+  background: var(--success-bg);
+  color: #6ee7b7;
+  border: 1px solid var(--success-border);
+}
+
+.status-msg.err {
+  background: var(--danger-bg);
+  color: #fca5a5;
+  border: 1px solid var(--danger-border);
+}
+
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.mini-stat-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mini-stat-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-top: 4px;
+}
+
+.disclaimer {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #fcd34d;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 860px) {
+  .score-grid,
+  .manual-override-row {
+    grid-template-columns: 1fr;
+  }
+  .clinical-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .clinical-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand-area">
+    <div class="brand-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3v18"/>
+        <path d="M3 12h18"/>
+        <path d="M5 5l14 14"/>
+        <path d="M19 5L5 19"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">Oral Clinical Registry</div>
+      <div class="brand-subtitle">Combined Risk & Biopsy Decision</div>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <a href="patients.html" class="nav-link">View Patients</a>
+    <a href="registerpatients.html" class="nav-link">Register Patient</a>
+    <a href="analytics.html" class="nav-link">Analytics</a>
+    <a href="oral_clinical_assessment.html" class="nav-link">Assessment</a>
+    <a href="prediction.html" class="nav-link">Risk prediction</a>
+    <a href="image_prediction.html" class="nav-link">Image prediction</a>
+    <a href="nfc.html" class="nav-link">NFC Card</a>
+    <a href="biopsy_decision.html" class="nav-link active">Biopsy Decision</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Combined OSCC Probability &amp; Biopsy Suggestion</h1>
+      <p>Select a patient first to load stored image and clinical risk scores and compute a combined biopsy recommendation.</p>
+    </div>
+    <div id="dbStatusPill" class="db-pill">
+      <span class="dot"></span>
+      <span id="dbStatusText">Checking Supabase…</span>
+    </div>
+  </section>
+
+  <div id="configNotice" class="config-notice">
+    <code>config/config.js</code> is missing or unconfigured. Running with sample local records so you can test the combined scoring flow immediately.
+  </div>
+
+  <!-- STEP 1: SELECT PATIENT FIRST -->
+  <section class="card">
+    <h2 class="section-title"><span class="step-badge">1</span> Select Patient</h2>
+
+    <div class="search-row">
+      <div class="field">
+        <label for="searchBy">Search Filter</label>
+        <select id="searchBy">
+          <option value="all">Name / ID / Phone</option>
+          <option value="patient_name">Patient Name</option>
+          <option value="patient_id">Patient ID</option>
+          <option value="phone">Phone Number</option>
+        </select>
+      </div>
+
+      <div class="field grow-2">
+        <label for="patientSearchInput">Search Registered Patient</label>
+        <div class="search-wrap" id="searchWrap">
+          <input id="patientSearchInput" type="search" placeholder="Click or type patient name, ID, or phone…" autocomplete="off">
+          <div id="patientDropdown" class="patient-list"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="patientQuickSelect">Or Choose From List</label>
+        <select id="patientQuickSelect">
+          <option value="">— Select Patient —</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="selectedPatientBanner" class="selected-summary hidden">
+      <div>
+        <div id="selPatientTitle" class="selected-patient-name"></div>
+        <div id="selPatientMeta" class="selected-patient-meta"></div>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="resetPatientSelection()">Change Patient</button>
+    </div>
+
+    <div id="assessmentSelectorWrap" class="hidden" style="margin-top: 14px;">
+      <label>Select Assessment Record</label>
+      <div id="assessmentPills" class="assessment-pills"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2: COMBINED PROBABILITY & BIOPSY SUGGESTION -->
+  <section id="decisionCard" class="card hidden">
+    <h2 class="section-title"><span class="step-badge">2</span> Stored Scores &amp; Biopsy Recommendation</h2>
+
+    <div id="clinicalSnapshot" class="clinical-grid" style="margin-bottom: 20px;"></div>
+
+    <div class="score-grid">
+      <div class="score-box">
+        <div>
+          <div class="score-label">Stored Image Probability</div>
+          <div id="imageScoreVal" class="score-num">—</div>
+          <div id="imageScoreSource" class="score-sub">Awaiting stored image score</div>
+        </div>
+        <div class="progress-track">
+          <div id="imageBar" class="progress-fill" style="background: #38bdf8;"></div>
+        </div>
+      </div>
+
+      <div class="score-box">
+        <div>
+          <div class="score-label">Stored Risk Prediction Score</div>
+          <div id="riskScoreVal" class="score-num">—</div>
+          <div id="riskScoreSource" class="score-sub">Awaiting stored risk score</div>
+        </div>
+        <div class="progress-track">
+          <div id="riskBar" class="progress-fill" style="background: #a78bfa;"></div>
+        </div>
+      </div>
+
+      <div class="score-box combined">
+        <div>
+          <div class="score-label">Combined OSCC Probability</div>
+          <div id="combinedScoreVal" class="score-num">—</div>
+          <div id="combinedFormulaText" class="score-sub">Weighted fusion of image &amp; risk scores</div>
+        </div>
+        <div class="progress-track">
+          <div id="combinedBar" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-override-row">
+      <div class="field">
+        <label for="imageWeightInput">Image Weight (%)</label>
+        <input id="imageWeightInput" type="number" min="0" max="100" step="5" value="50">
+      </div>
+
+      <div class="field">
+        <label for="biopsyThresholdInput">Biopsy Threshold (%)</label>
+        <input id="biopsyThresholdInput" type="number" min="5" max="95" step="1" value="50">
+      </div>
+
+      <div class="field">
+        <label for="manualScoreInput">Score Input Override (Optional 0–100%)</label>
+        <input id="manualScoreInput" type="number" min="0" max="100" step="0.1" placeholder="Leave blank to use stored scores">
+      </div>
+
+      <div class="override-note">
+        <span id="riskWeightLabel">Clinical Risk Weight: 50% · Combined = (Image × 50%) + (Risk × 50%)</span>
+        <button type="button" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="clearOverrides()">Reset Weights &amp; Override</button>
+      </div>
+    </div>
+
+    <div id="decisionBanner" class="decision-banner biopsy-no">
+      <div>
+        <div id="decisionTag" class="decision-tag">Evaluation Pending</div>
+        <div id="decisionTitle" class="decision-title">Select a patient to evaluate</div>
+        <div id="decisionDesc" class="decision-desc"></div>
+        <ul id="decisionCriteria" class="criteria-list"></ul>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="btn btn-secondary" onclick="recalculateAndRender()">Recalculate</button>
+      <button type="button" id="saveDecisionBtn" class="btn btn-success" onclick="saveCombinedDecision()">Save Combined Result</button>
+    </div>
+
+    <div id="statusBox" class="status-msg"></div>
+
+    <div class="disclaimer">
+      <strong>Clinical Decision Support Notice:</strong> Combined probability and biopsy suggestions are assistive screening estimates derived from stored model outputs and clinical indicators. Histopathological examination / biopsy remains the definitive diagnostic standard.
+    </div>
+  </section>
+</main>
+
+<script>
+const PREDICTION_TABLE = "oral_image_predictions";
+const IMAGE_PRED_TABLE = "image_predictions";
+
+let supabaseClient = null;
+let allPatients = [];
+let selectedPatient = null;
+let selectedAssessment = null;
+let loadedScores = {
+  imageProb: null,
+  imageSource: "Not found in stored records",
+  riskProb: null,
+  riskSource: "Not found in stored records"
+};
+
+const DEMO_DATA = [
+  {
+    patient_id: "P-1001",
+    patient_name: "Rahul Sharma",
+    phone: "9876543210",
+    age: 48,
+    sex: "Male",
+    residence: "Rural",
+    assessments: [
+      {
+        assessment_id: "ASMT-20251201-1001",
+        assessment_no: "01",
+        date: "2025-12-01",
+        lesion_location: "Left Buccal Mucosa",
+        lesion_texture: "Indurated",
+        ulcer_greater_than_2_weeks: "Yes",
+        tobacco_chewing: "Yes",
+        smoking: "Yes",
+        stored_image_probability: 0.78,
+        stored_risk_probability: 0.71
+      }
+    ]
+  },
+  {
+    patient_id: "P-1002",
+    patient_name: "Priya Patil",
+    phone: "9123456780",
+    age: 36,
+    sex: "Female",
+    residence: "Urban",
+    assessments: [
+      {
+        assessment_id: "ASMT-20251120-1002",
+        assessment_no: "01",
+        date: "2025-11-20",
+        lesion_location: "None",
+        lesion_texture: "Normal",
+        ulcer_greater_than_2_weeks: "No",
+        tobacco_chewing: "No",
+        smoking: "No",
+        stored_image_probability: 0.14,
+        stored_risk_probability: 0.19
+      }
+    ]
+  },
+  {
+    patient_id: "P-1003",
+    patient_name: "Suresh Jadhav",
+    phone: "9988776655",
+    age: 55,
+    sex: "Male",
+    residence: "Rural",
+    assessments: [
+      {
+        assessment_id: "ASMT-20251205-1003",
+        assessment_no: "01",
+        date: "2025-12-05",
+        lesion_location: "Tongue",
+        lesion_texture: "Indurated",
+        ulcer_greater_than_2_weeks: "Yes",
+        tobacco_chewing: "Yes",
+        smoking: "Yes",
+        stored_image_probability: 0.62,
+        stored_risk_probability: 0.44
+      }
+    ]
+  }
+];
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function escapeHtml(val) {
+  return String(val ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function showStatus(msg, type = "info") {
+  const el = $("statusBox");
+  el.textContent = msg;
+  el.className = `status-msg show ${type}`;
+}
+
+function hideStatus() {
+  const el = $("statusBox");
+  el.className = "status-msg";
+  el.textContent = "";
+}
+
+function normalizeProb(raw) {
+  if (raw === null || raw === undefined || raw === "") return null;
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return null;
+  return num > 1 ? Math.min(1, Math.max(0, num / 100)) : Math.min(1, Math.max(0, num));
+}
+
+function initSupabase() {
+  const cfg = window.CONFIG || {};
+  const pill = $("dbStatusPill");
+  const text = $("dbStatusText");
+
+  if (window.supabase && cfg.SUPABASE_URL && cfg.SUPABASE_URL.startsWith("http") && cfg.SUPABASE_ANON_KEY && cfg.SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY") {
+    supabaseClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    pill.className = "db-pill ok";
+    text.textContent = "Supabase Connected";
+    $("configNotice").style.display = "none";
+    return true;
+  }
+
+  pill.className = "db-pill warn";
+  text.textContent = "Demo Mode (No Config)";
+  $("configNotice").style.display = "block";
+  return false;
+}
+
+async function loadPatients() {
+  if (!supabaseClient) {
+    allPatients = DEMO_DATA;
+    populateQuickSelect(allPatients);
+    return;
+  }
+
+  try {
+    const [patientsRes, clinicalRes, metaRes] = await Promise.all([
+      supabaseClient.from("patients").select("*").order("patient_id", { ascending: true }),
+      supabaseClient.from("oral_clinical_assessments").select("*"),
+      supabaseClient.from("assessments").select("*")
+    ]);
+
+    const patients = (!patientsRes.error && Array.isArray(patientsRes.data)) ? patientsRes.data : [];
+    const clinical = (!clinicalRes.error && Array.isArray(clinicalRes.data)) ? clinicalRes.data : [];
+    const meta = (!metaRes.error && Array.isArray(metaRes.data)) ? metaRes.data : [];
+
+    const byPatient = new Map();
+    for (const row of [...clinical, ...meta]) {
+      const pid = String(row.patient_id || "");
+      if (!pid) continue;
+      if (!byPatient.has(pid)) byPatient.set(pid, []);
+      byPatient.get(pid).push(row);
+    }
+
+    allPatients = patients.map(p => {
+      const pid = String(p.patient_id || "");
+      const list = byPatient.get(pid) || [];
+      list.sort((a, b) => String(b.created_at || b.date || "").localeCompare(String(a.created_at || a.date || "")));
+      return {
+        ...p,
+        assessments: list.length ? list : [{
+          assessment_id: `DEFAULT-${pid}`,
+          assessment_no: "01",
+          date: p.created_at ? String(p.created_at).slice(0, 10) : "—"
+        }]
+      };
+    });
+
+    if (!allPatients.length) {
+      allPatients = DEMO_DATA;
+    }
+
+    populateQuickSelect(allPatients);
+  } catch (err) {
+    console.error("Error loading patients:", err);
+    allPatients = DEMO_DATA;
+    populateQuickSelect(allPatients);
+  }
+}
+
+function populateQuickSelect(list) {
+  const sel = $("patientQuickSelect");
+  sel.innerHTML = '<option value="">— Select Patient —</option>';
+  list.forEach((p, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = `${p.patient_id || ""} — ${p.patient_name || "Unnamed"}`;
+    sel.appendChild(opt);
+  });
+}
+
+function filterPatients(query, filterBy) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return allPatients.slice(0, 30);
+
+  return allPatients.filter(p => {
+    const name = String(p.patient_name || "").toLowerCase();
+    const id = String(p.patient_id || "").toLowerCase();
+    const phone = String(p.phone || "").toLowerCase();
+
+    if (filterBy === "patient_name") return name.includes(q);
+    if (filterBy === "patient_id") return id.includes(q);
+    if (filterBy === "phone") return phone.includes(q);
+    return name.includes(q) || id.includes(q) || phone.includes(q);
+  });
+}
+
+function renderDropdown(matches) {
+  const drop = $("patientDropdown");
+  if (!matches.length) {
+    drop.innerHTML = '<div class="patient-empty">No matching patients found.</div>';
+    drop.classList.add("open");
+    return;
+  }
+
+  drop.innerHTML = matches.map(p => {
+    const realIdx = allPatients.indexOf(p);
+    return `
+      <button type="button" class="patient-option" data-idx="${realIdx}">
+        <div class="patient-option-top">
+          <span class="patient-option-name">${escapeHtml(p.patient_name || "Unnamed")}</span>
+          <span class="patient-option-id">${escapeHtml(p.patient_id || "")}</span>
+        </div>
+        <div class="patient-option-meta">
+          Phone: ${escapeHtml(p.phone || "—")} · Age: ${escapeHtml(p.age ?? "—")} · Sex: ${escapeHtml(p.sex || "—")}
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  drop.classList.add("open");
+
+  drop.querySelectorAll(".patient-option").forEach(btn => {
+    btn.addEventListener("mousedown", e => e.preventDefault());
+    btn.addEventListener("click", () => {
+      const p = allPatients[Number(btn.dataset.idx)];
+      if (p) selectPatient(p);
+    });
+  });
+}
+
+async function selectPatient(patient) {
+  selectedPatient = patient;
+  $("patientDropdown").classList.remove("open");
+  $("patientSearchInput").value = `${patient.patient_id || ""} — ${patient.patient_name || ""}`.trim();
+
+  const idx = allPatients.indexOf(patient);
+  if (idx >= 0) $("patientQuickSelect").value = String(idx);
+
+  $("selectedPatientBanner").classList.remove("hidden");
+  $("selPatientTitle").textContent = `${patient.patient_name || "Unnamed Patient"} (${patient.patient_id || "—"})`;
+  $("selPatientMeta").textContent = `Phone: ${patient.phone || "—"} · Age: ${patient.age ?? "—"} · Sex: ${patient.sex || "—"} · Residence: ${patient.residence || "—"}`;
+
+  const assessments = patient.assessments && patient.assessments.length ? patient.assessments : [{}];
+  if (assessments.length > 1) {
+    $("assessmentSelectorWrap").classList.remove("hidden");
+    $("assessmentPills").innerHTML = assessments.map((a, i) => {
+      const idText = a.assessment_id || a.assessment_no || `Assessment ${i + 1}`;
+      const dateText = a.date || (a.created_at ? String(a.created_at).slice(0, 10) : "");
+      return `<button type="button" class="assessment-pill ${i === 0 ? "active" : ""}" data-aidx="${i}">${escapeHtml(idText)}${dateText ? " · " + escapeHtml(dateText) : ""}</button>`;
+    }).join("");
+
+    $("assessmentPills").querySelectorAll(".assessment-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        $("assessmentPills").querySelectorAll(".assessment-pill").forEach(x => x.classList.remove("active"));
+        pill.classList.add("active");
+        chooseAssessment(assessments[Number(pill.dataset.aidx)]);
+      });
+    });
+  } else {
+    $("assessmentSelectorWrap").classList.add("hidden");
+  }
+
+  await chooseAssessment(assessments[0]);
+}
+
+function resetPatientSelection() {
+  selectedPatient = null;
+  selectedAssessment = null;
+  $("selectedPatientBanner").classList.add("hidden");
+  $("assessmentSelectorWrap").classList.add("hidden");
+  $("decisionCard").classList.add("hidden");
+  $("patientSearchInput").value = "";
+  $("patientQuickSelect").value = "";
+  hideStatus();
+}
+
+async function chooseAssessment(assessment) {
+  selectedAssessment = assessment || {};
+  $("decisionCard").classList.remove("hidden");
+  hideStatus();
+
+  const merged = { ...selectedPatient, ...selectedAssessment };
+  $("clinicalSnapshot").innerHTML = `
+    <div class="mini-stat">
+      <div class="mini-stat-label">Assessment ID</div>
+      <div class="mini-stat-val">${escapeHtml(merged.assessment_id || merged.assessment_no || "—")}</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-label">Lesion Site</div>
+      <div class="mini-stat-val">${escapeHtml(merged.lesion_location || "Not recorded")}</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-label">Ulcer &gt; 2 Weeks</div>
+      <div class="mini-stat-val">${escapeHtml(merged.ulcer_greater_than_2_weeks || "Not recorded")}</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-label">Tobacco / Smoking</div>
+      <div class="mini-stat-val">${escapeHtml((merged.tobacco_chewing === "Yes" || merged.smoking === "Yes") ? "Yes" : (merged.tobacco_chewing || merged.smoking || "Not recorded"))}</div>
+    </div>
+  `;
+
+  await loadStoredScores(selectedPatient, selectedAssessment);
+  recalculateAndRender();
+}
+
+async function loadStoredScores(patient, assessment) {
+  loadedScores = {
+    imageProb: normalizeProb(assessment.stored_image_probability ?? assessment.image_probability),
+    imageSource: assessment.stored_image_probability != null ? "Assessment record" : "Not found in stored records",
+    riskProb: normalizeProb(assessment.stored_risk_probability ?? assessment.risk_probability),
+    riskSource: assessment.stored_risk_probability != null ? "Assessment record" : "Not found in stored records"
+  };
+
+  if (!supabaseClient || !patient?.patient_id) {
+    if (loadedScores.imageProb !== null) loadedScores.imageSource = "Local demo record";
+    if (loadedScores.riskProb !== null) loadedScores.riskSource = "Local demo record";
+    return;
+  }
+
+  try {
+    const { data: predRows } = await supabaseClient
+      .from(PREDICTION_TABLE)
+      .select("*")
+      .eq("patient_id", patient.patient_id);
+
+    if (Array.isArray(predRows) && predRows.length) {
+      const targetId = assessment.assessment_id || assessment.opd_number || assessment.assessment_no;
+      const matched = targetId
+        ? (predRows.find(r => String(r.assessment_id || "") === String(targetId)) || predRows[0])
+        : predRows[0];
+
+      const riskCandidate = normalizeProb(
+        matched.risk_probability ?? matched.risk_score ?? matched.clinical_risk_probability
+      );
+      if (riskCandidate !== null) {
+        loadedScores.riskProb = riskCandidate;
+        loadedScores.riskSource = `${PREDICTION_TABLE} (${matched.assessment_id || "latest"})`;
+      }
+
+      const imgCandidate = normalizeProb(
+        matched.image_probability ?? matched.oscc_probability ?? matched.lesion_probability ?? matched.probability ?? matched.confidence
+      );
+      if (imgCandidate !== null) {
+        loadedScores.imageProb = imgCandidate;
+        loadedScores.imageSource = `${PREDICTION_TABLE} (${matched.assessment_id || "latest"})`;
+      }
+    }
+
+    if (loadedScores.imageProb === null) {
+      const { data: imgRows, error: imgErr } = await supabaseClient
+        .from(IMAGE_PRED_TABLE)
+        .select("*")
+        .eq("patient_id", patient.patient_id);
+
+      if (!imgErr && Array.isArray(imgRows) && imgRows.length) {
+        const targetId = assessment.assessment_id || assessment.opd_number || assessment.assessment_no;
+        const matchedImg = targetId
+          ? (imgRows.find(r => String(r.assessment_id || "") === String(targetId)) || imgRows[0])
+          : imgRows[0];
+
+        const prob = normalizeProb(
+          matchedImg.image_probability ?? matchedImg.oscc_probability ?? matchedImg.probability ?? matchedImg.risk_probability ?? matchedImg.confidence
+        );
+        if (prob !== null) {
+          loadedScores.imageProb = prob;
+          loadedScores.imageSource = `${IMAGE_PRED_TABLE} (${matchedImg.assessment_id || "latest"})`;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("Score lookup note:", err);
+  }
+}
+
+function clearOverrides() {
+  $("imageWeightInput").value = "50";
+  $("biopsyThresholdInput").value = "50";
+  $("manualScoreInput").value = "";
+  recalculateAndRender();
+}
+
+function recalculateAndRender() {
+  if (!selectedPatient) return;
+
+  let imgWeightPct = Number($("imageWeightInput").value);
+  if (!Number.isFinite(imgWeightPct)) imgWeightPct = 50;
+  imgWeightPct = Math.min(100, Math.max(0, imgWeightPct));
+  const riskWeightPct = 100 - imgWeightPct;
+
+  let thresholdPct = Number($("biopsyThresholdInput").value);
+  if (!Number.isFinite(thresholdPct)) thresholdPct = 50;
+  thresholdPct = Math.min(95, Math.max(5, thresholdPct));
+
+  const manualRaw = $("manualScoreInput").value.trim();
+  const manualProb = manualRaw === "" ? null : normalizeProb(manualRaw);
+
+  const imgProb = loadedScores.imageProb;
+  const riskProb = loadedScores.riskProb;
+
+  $("imageScoreVal").textContent = imgProb !== null ? `${(imgProb * 100).toFixed(1)}%` : "Missing";
+  $("imageScoreSource").textContent = loadedScores.imageSource;
+  $("imageBar").style.width = imgProb !== null ? `${(imgProb * 100).toFixed(1)}%` : "0%";
+
+  $("riskScoreVal").textContent = riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "Missing";
+  $("riskScoreSource").textContent = loadedScores.riskSource;
+  $("riskBar").style.width = riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "0%";
+
+  $("riskWeightLabel").textContent =
+    `Clinical Risk Weight: ${riskWeightPct}% · Combined = (Image × ${imgWeightPct}%) + (Risk × ${riskWeightPct}%)`;
+
+  let combinedProb = null;
+  let formulaNote = "";
+
+  if (manualProb !== null) {
+    combinedProb = manualProb;
+    formulaNote = "Using manual score override";
+  } else if (imgProb !== null && riskProb !== null) {
+    combinedProb = (imgProb * (imgWeightPct / 100)) + (riskProb * (riskWeightPct / 100));
+    formulaNote = `(${(imgProb * 100).toFixed(1)}% × ${imgWeightPct}%) + (${(riskProb * 100).toFixed(1)}% × ${riskWeightPct}%)`;
+  } else if (imgProb !== null) {
+    combinedProb = imgProb;
+    formulaNote = "Based on stored image probability (risk score not stored)";
+  } else if (riskProb !== null) {
+    combinedProb = riskProb;
+    formulaNote = "Based on stored risk score (image score not stored)";
+  }
+
+  $("combinedFormulaText").textContent = formulaNote || "No stored scores available for this patient";
+
+  const banner = $("decisionBanner");
+  const tag = $("decisionTag");
+  const title = $("decisionTitle");
+  const desc = $("decisionDesc");
+  const criteriaList = $("decisionCriteria");
+
+  banner.classList.remove("biopsy-yes", "biopsy-borderline", "biopsy-no");
+
+  if (combinedProb === null) {
+    $("combinedScoreVal").textContent = "—";
+    $("combinedBar").style.width = "0%";
+    banner.classList.add("biopsy-borderline");
+    tag.textContent = "Insufficient Data";
+    title.textContent = "No Stored Prediction Score Found";
+    desc.textContent = "Run Image Prediction or Risk Prediction for this patient first, or enter a manual probability above to generate a biopsy suggestion.";
+    criteriaList.innerHTML = "<li>Missing both stored image probability and clinical risk score.</li>";
+    window._latestDecision = null;
+    return;
+  }
+
+  const combinedPct = combinedProb * 100;
+  $("combinedScoreVal").textContent = `${combinedPct.toFixed(1)}%`;
+  $("combinedBar").style.width = `${combinedPct.toFixed(1)}%`;
+
+  const merged = { ...selectedPatient, ...selectedAssessment };
+  const hasChronicUlcer = String(merged.ulcer_greater_than_2_weeks || "").toLowerCase() === "yes";
+  const hasInduration = String(merged.lesion_texture || "").toLowerCase().includes("indurat");
+  const hasHabit = String(merged.tobacco_chewing || "").toLowerCase() === "yes" || String(merged.smoking || "").toLowerCase() === "yes";
+
+  const borderlineLow = Math.max(10, thresholdPct - 10);
+  const suggestBiopsy = combinedPct >= thresholdPct || (combinedPct >= borderlineLow && (hasChronicUlcer || hasInduration));
+  const isBorderline = !suggestBiopsy && combinedPct >= borderlineLow;
+
+  const reasons = [
+    `Combined probability (${combinedPct.toFixed(1)}%) vs. biopsy threshold (${thresholdPct.toFixed(0)}%)`,
+    `Chronic ulcer > 2 weeks: ${hasChronicUlcer ? "Present (elevates concern)" : "Not flagged"}`,
+    `Indurated lesion texture: ${hasInduration ? "Present (elevates concern)" : "Not flagged"}`,
+    `Tobacco / smoking history: ${hasHabit ? "Present" : "Not flagged"}`
+  ];
+
+  criteriaList.innerHTML = reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
+
+  if (suggestBiopsy) {
+    banner.classList.add("biopsy-yes");
+    tag.textContent = "Biopsy Suggested";
+    title.textContent = "Recommend Oral Biopsy / Specialist Referral";
+    desc.textContent = `Combined OSCC probability is ${combinedPct.toFixed(1)}%, meeting or exceeding the biopsy threshold (${thresholdPct.toFixed(0)}%) or presenting high-concern clinical signs.`;
+  } else if (isBorderline) {
+    banner.classList.add("biopsy-borderline");
+    tag.textContent = "Borderline · Close Follow-Up";
+    title.textContent = "Short-Interval Review — Consider Biopsy if Persistent";
+    desc.textContent = `Combined probability is ${combinedPct.toFixed(1)}%, slightly below the ${thresholdPct.toFixed(0)}% threshold. Re-evaluate within 14 days and proceed to biopsy if the lesion persists or worsens.`;
+  } else {
+    banner.classList.add("biopsy-no");
+    tag.textContent = "Biopsy Not Immediately Indicated";
+    title.textContent = "Routine Monitoring / Preventive Guidance";
+    desc.textContent = `Combined probability is ${combinedPct.toFixed(1)}%, below the ${thresholdPct.toFixed(0)}% biopsy threshold without high-risk clinical flags. Continue routine follow-up and risk-factor cessation support.`;
+  }
+
+  window._latestDecision = {
+    patient_id: selectedPatient.patient_id,
+    patient_name: selectedPatient.patient_name || null,
+    assessment_id: selectedAssessment.assessment_id || selectedAssessment.opd_number || selectedAssessment.assessment_no || null,
+    assessment_no: String(selectedAssessment.assessment_no || selectedAssessment.assessment_id || "01"),
+    image_probability: imgProb,
+    risk_probability: riskProb,
+    combined_probability: Number(combinedProb.toFixed(4)),
+    biopsy_suggested: suggestBiopsy
+  };
+}
+
+async function saveCombinedDecision() {
+  const rec = window._latestDecision;
+  if (!rec) {
+    showStatus("Select a patient with a valid probability before saving.", "err");
+    return;
+  }
+
+  if (!supabaseClient) {
+    showStatus(`Combined probability ${(rec.combined_probability * 100).toFixed(1)}% (${rec.biopsy_suggested ? "Biopsy Suggested" : "No Biopsy"}) evaluated in demo mode.`, "ok");
+    return;
+  }
+
+  const btn = $("saveDecisionBtn");
+  btn.disabled = true;
+  btn.textContent = "Saving…";
+  showStatus("Saving combined probability & biopsy decision…", "info");
+
+  try {
+    if (rec.assessment_id) {
+      const payload = {
+        patient_id: rec.patient_id,
+        patient_name: rec.patient_name,
+        assessment_id: rec.assessment_id,
+        assessment_no: rec.assessment_no,
+        combined_probability: rec.combined_probability,
+        biopsy_suggested: rec.biopsy_suggested
+      };
+      if (rec.risk_probability !== null) {
+        payload.risk_probability = rec.risk_probability;
+      }
+
+      const { error } = await supabaseClient
+        .from(PREDICTION_TABLE)
+        .upsert(payload, { onConflict: "assessment_id" });
+
+      if (error) throw error;
+    }
+
+    showStatus(
+      `Saved combined probability (${(rec.combined_probability * 100).toFixed(1)}%) — ${rec.biopsy_suggested ? "Biopsy Suggested" : "Biopsy Not Immediately Indicated"} for ${rec.patient_name || rec.patient_id}.`,
+      "ok"
+    );
+  } catch (err) {
+    console.error("Save error:", err);
+    showStatus(`Could not save to ${PREDICTION_TABLE}: ${err.message || err}. Combined score is still displayed above.`, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save Combined Result";
+  }
+}
+
+$("patientSearchInput").addEventListener("focus", () => {
+  renderDropdown(filterPatients($("patientSearchInput").value, $("searchBy").value));
+});
+
+$("patientSearchInput").addEventListener("input", () => {
+  renderDropdown(filterPatients($("patientSearchInput").value, $("searchBy").value));
+});
+
+$("searchBy").addEventListener("change", () => {
+  renderDropdown(filterPatients($("patientSearchInput").value, $("searchBy").value));
+});
+
+$("patientQuickSelect").addEventListener("change", e => {
+  const idx = Number(e.target.value);
+  if (Number.isInteger(idx) && allPatients[idx]) {
+    selectPatient(allPatients[idx]);
+  }
+});
+
+$("imageWeightInput").addEventListener("input", recalculateAndRender);
+$("biopsyThresholdInput").addEventListener("input", recalculateAndRender);
+$("manualScoreInput").addEventListener("input", recalculateAndRender);
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#searchWrap")) {
+    $("patientDropdown").classList.remove("open");
+  }
+});
+
+window.addEventListener("DOMContentLoaded", async () => {
+  initSupabase();
+  await loadPatients();
+});
+</script>
+</body>
+</html>
