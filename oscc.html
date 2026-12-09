@@ -6,15 +6,12 @@
 
 <title>NAKUL DHANDE - OSCC DASHBOARD</title>
 
-<!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- Inter Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- App Configuration -->
 <script src="config/config.js"></script>
 
 <script>
@@ -56,10 +53,6 @@ body {
   font-size: 14px;
   min-height: 100vh;
 }
-
-/* =========================================================
-   STANDARDIZED HEADER
-========================================================= */
 
 .top-nav {
   max-width: 1280px;
@@ -152,10 +145,6 @@ body {
   color: #60a5fa;
 }
 
-/* =========================================================
-   MAIN CONTAINER
-========================================================= */
-
 .container {
   width: 100%;
   max-width: 1280px;
@@ -164,10 +153,6 @@ body {
 
   padding: 32px 24px 48px;
 }
-
-/* =========================================================
-   PAGE HEADER
-========================================================= */
 
 .page-header {
   display: flex;
@@ -206,10 +191,6 @@ body {
   align-items: center;
   gap: 8px;
 }
-
-/* =========================================================
-   KPI CARDS
-========================================================= */
 
 .kpi-grid {
   display: grid;
@@ -272,10 +253,6 @@ body {
 
   font-size: 11px;
 }
-
-/* =========================================================
-   CONTROLS
-========================================================= */
 
 .controls-card {
   display: flex;
@@ -364,10 +341,6 @@ body {
   border-color: #2563eb;
 }
 
-/* =========================================================
-   TABLE
-========================================================= */
-
 .table-card {
   overflow: hidden;
 
@@ -440,10 +413,6 @@ tbody td strong {
   font-weight: 600;
 }
 
-/* =========================================================
-   SKELETON LOADING
-========================================================= */
-
 .skeleton {
   position: relative;
 
@@ -511,10 +480,6 @@ tbody td strong {
   border-radius: 6px;
 }
 
-/* =========================================================
-   BADGES
-========================================================= */
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -546,10 +511,6 @@ tbody td strong {
   color: #34d399;
   border: 1px solid rgba(52, 211, 153, 0.20);
 }
-
-/* =========================================================
-   BUTTONS
-========================================================= */
 
 .btn {
   display: inline-flex;
@@ -610,10 +571,6 @@ tbody td strong {
 
   font-size: 12px;
 }
-
-/* =========================================================
-   MEDICAL GUIDANCE
-========================================================= */
 
 .medical-guidance {
   margin-top: 10px;
@@ -730,10 +687,6 @@ tbody td strong {
   font-weight: 600;
 }
 
-/* =========================================================
-   MODAL
-========================================================= */
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -832,10 +785,6 @@ tbody td strong {
   word-break: break-word;
 }
 
-/* =========================================================
-   FOOTER
-========================================================= */
-
 .app-footer {
   background: #111827;
 
@@ -894,10 +843,6 @@ tbody td strong {
 .footer-medical strong {
   color: #9ca3af;
 }
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 
 @media (max-width: 1100px) {
 
@@ -1015,10 +960,6 @@ tbody td strong {
 
 <body>
 
-<!-- =========================================================
-     STANDARDIZED HEADER
-========================================================= -->
-
 <header class="top-nav">
 
   <div class="brand-area">
@@ -1059,8 +1000,6 @@ tbody td strong {
 
   <nav class="nav-links">
 
-    <!-- VIEW PATIENTS -->
-
     <a href="patients.html" class="nav-link">
 
       <svg
@@ -1082,9 +1021,6 @@ tbody td strong {
 
     </a>
 
-
-    <!-- REGISTER PATIENT -->
-
     <a href="registerpatients.html" class="nav-link">
 
       <svg
@@ -1104,9 +1040,6 @@ tbody td strong {
       Register Patient
 
     </a>
-
-
-    <!-- ANALYTICS -->
 
     <a href="analytics.html" class="nav-link">
 
@@ -1128,9 +1061,6 @@ tbody td strong {
 
     </a>
 
-
-    <!-- ASSESSMENT -->
-
     <a href="oral_clinical_assessment.html" class="nav-link">
 
       <svg
@@ -1150,8 +1080,45 @@ tbody td strong {
 
     </a>
 
+    <a href="https://nakuldhande.me/prediction.html" class="nav-link">
 
-    <!-- NFC CARD -->
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M12 20V10"/>
+        <path d="M18 20V4"/>
+        <path d="M6 20v-6"/>
+
+      </svg>
+
+      Risk prediction
+
+    </a>
+
+    <a href="https://nakuldhande.me/image_prediction.html" class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+
+      </svg>
+
+      Image prediction
+
+    </a>
 
     <a href="nfc.html" class="nav-link">
 
@@ -1178,14 +1145,7 @@ tbody td strong {
 
 </header>
 
-
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
-
 <div class="container">
-
-  <!-- PAGE HEADER -->
 
   <header class="page-header">
 
@@ -1225,10 +1185,6 @@ tbody td strong {
 
   </header>
 
-
-  <!-- =======================================================
-       KPI OVERVIEW
-  ======================================================== -->
 
   <section class="kpi-grid">
 
@@ -1318,10 +1274,6 @@ tbody td strong {
   </section>
 
 
-  <!-- =======================================================
-       CONTROLS
-  ======================================================== -->
-
   <section class="controls-card">
 
     <div class="search-box">
@@ -1363,10 +1315,6 @@ tbody td strong {
 
   </section>
 
-
-  <!-- =======================================================
-       DATA TABLE
-  ======================================================== -->
 
   <section class="table-card">
 
@@ -1534,10 +1482,6 @@ tbody td strong {
   </section>
 
 
-  <!-- =======================================================
-       CLINICAL & MEDICAL GUIDANCE
-  ======================================================== -->
-
   <section class="medical-guidance">
 
     <div class="medical-icon">
@@ -1596,10 +1540,6 @@ tbody td strong {
 </div>
 
 
-<!-- =========================================================
-     PATIENT DETAIL MODAL
-========================================================= -->
-
 <div
   class="modal-overlay"
   id="detailModal">
@@ -1633,10 +1573,6 @@ tbody td strong {
 
 </div>
 
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
 
 <footer class="app-footer">
 
@@ -1715,10 +1651,6 @@ tbody td strong {
 </footer>
 
 
-<!-- =========================================================
-     JAVASCRIPT
-========================================================= -->
-
 <script>
 
 let rawRecords = [];
@@ -1738,10 +1670,6 @@ function getAppConfig() {
 
 }
 
-
-/* =========================================================
-   FETCH RECORDS
-========================================================= */
 
 async function fetchRecords() {
 
@@ -1900,10 +1828,6 @@ async function fetchRecords() {
 }
 
 
-/* =========================================================
-   METRICS
-========================================================= */
-
 function updateMetrics(data) {
 
   document.getElementById('mTotal').textContent =
@@ -1957,10 +1881,6 @@ function updateMetrics(data) {
 
 }
 
-
-/* =========================================================
-   RENDER TABLE
-========================================================= */
 
 function renderTable(data) {
 
@@ -2106,10 +2026,6 @@ function renderTable(data) {
 }
 
 
-/* =========================================================
-   FILTERS
-========================================================= */
-
 function applyFilters() {
 
   const query =
@@ -2218,10 +2134,6 @@ function applyFilters() {
 
 }
 
-
-/* =========================================================
-   VIEW PATIENT DETAILS
-========================================================= */
 
 function viewDetails(index) {
 
@@ -2380,10 +2292,6 @@ function viewDetails(index) {
 }
 
 
-/* =========================================================
-   CLOSE MODAL
-========================================================= */
-
 function closeModal() {
 
   document.getElementById(
@@ -2392,10 +2300,6 @@ function closeModal() {
 
 }
 
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
 
 function escapeHtml(str) {
 
@@ -2411,10 +2315,6 @@ function escapeHtml(str) {
 
 }
 
-
-/* =========================================================
-   MODAL OUTSIDE CLICK + ESC
-========================================================= */
 
 document.getElementById('detailModal')
   .addEventListener('click', function(e) {
@@ -2435,10 +2335,6 @@ document.addEventListener('keydown', function(e) {
 });
 
 
-/* =========================================================
-   INITIAL LOAD
-========================================================= */
-
 document.addEventListener(
   'DOMContentLoaded',
   fetchRecords
@@ -2448,3 +2344,4 @@ document.addEventListener(
 
 </body>
 </html>
+```[cite: 1]
