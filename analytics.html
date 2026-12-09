@@ -10,20 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<!-- Central Config -->
 <script src="config/config.js"></script>
 
 <style>
-
-/* =========================================================
-   ROOT
-========================================================= */
 
 :root {
   --bg: #090d16;
@@ -48,10 +41,6 @@
   --success: #34d399;
 }
 
-
-/* =========================================================
-   GLOBAL
-========================================================= */
 
 * {
   box-sizing: border-box;
@@ -103,11 +92,6 @@ body::before {
     );
 }
 
-
-/* =========================================================
-   TOP NAVIGATION
-   SAME STYLE AS PATIENTS.HTML
-========================================================= */
 
 .top-nav {
   max-width: 1280px;
@@ -241,10 +225,6 @@ body::before {
 }
 
 
-/* =========================================================
-   MAIN CONTAINER
-========================================================= */
-
 .container {
   max-width: 1280px;
 
@@ -255,10 +235,6 @@ body::before {
   position: relative;
 }
 
-
-/* =========================================================
-   PAGE HEADER
-========================================================= */
 
 .page-header {
   display: flex;
@@ -336,10 +312,6 @@ body::before {
 }
 
 
-/* =========================================================
-   SECTION HEADINGS
-========================================================= */
-
 .section-heading {
   display: flex;
 
@@ -371,10 +343,6 @@ body::before {
   flex: 1;
 }
 
-
-/* =========================================================
-   SKELETON
-========================================================= */
 
 .skeleton {
   background:
@@ -408,8 +376,6 @@ body::before {
 }
 
 
-/* KPI SKELETON */
-
 .kpi-skeleton {
   min-height: 128px;
 
@@ -421,16 +387,12 @@ body::before {
 }
 
 
-/* CHART SKELETON */
-
 .chart-skeleton {
   height: 275px;
 
   border-radius: 6px;
 }
 
-
-/* LIST SKELETON */
 
 .list-skeleton {
   height: 275px;
@@ -449,10 +411,6 @@ body::before {
   border-radius: 6px;
 }
 
-
-/* =========================================================
-   KPI CARDS
-========================================================= */
 
 .kpi-grid {
   display: grid;
@@ -577,10 +535,6 @@ body::before {
 }
 
 
-/* =========================================================
-   CHARTS
-========================================================= */
-
 .charts-grid {
   display: grid;
 
@@ -655,10 +609,6 @@ body::before {
   width: 100%;
 }
 
-
-/* =========================================================
-   LISTS
-========================================================= */
 
 .stats-list {
   display: flex;
@@ -765,10 +715,6 @@ body::before {
 }
 
 
-/* =========================================================
-   FOOTER
-========================================================= */
-
 .app-footer {
   background: var(--surface);
 
@@ -807,10 +753,6 @@ body::before {
   font-size: 11px;
 }
 
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 
 @media(max-width: 1100px) {
 
@@ -917,10 +859,6 @@ body::before {
 }
 
 
-/* =========================================================
-   ERROR
-========================================================= */
-
 .error-message {
   grid-column: 1 / -1;
 
@@ -945,10 +883,6 @@ body::before {
 
 <body>
 
-
-<!-- =========================================================
-     SAME HEADER AS PATIENTS.HTML
-========================================================= -->
 
 <header class="top-nav">
 
@@ -995,9 +929,6 @@ body::before {
 
   <nav class="nav-links">
 
-
-    <!-- VIEW PATIENTS -->
-
     <a
       href="patients.html"
       class="nav-link"
@@ -1036,8 +967,6 @@ body::before {
 
     </a>
 
-
-    <!-- REGISTER PATIENT -->
 
     <a
       href="registerpatients.html"
@@ -1079,8 +1008,6 @@ body::before {
 
     </a>
 
-
-    <!-- ANALYTICS -->
 
     <a
       href="analytics.html"
@@ -1124,8 +1051,6 @@ body::before {
     </a>
 
 
-    <!-- ASSESSMENT -->
-
     <a
       href="oral_clinical_assessment.html"
       class="nav-link"
@@ -1153,7 +1078,55 @@ body::before {
     </a>
 
 
-    <!-- NFC CARD -->
+    <a
+      href="https://nakuldhande.me/prediction.html"
+      class="nav-link"
+    >
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+
+        <path d="M12 20V10"/>
+        <path d="M18 20V4"/>
+        <path d="M6 20v-6"/>
+
+      </svg>
+
+      Risk prediction
+
+    </a>
+
+
+    <a
+      href="https://nakuldhande.me/image_prediction.html"
+      class="nav-link"
+    >
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+
+      </svg>
+
+      Image prediction
+
+    </a>
+
 
     <a
       href="nfc.html"
@@ -1209,14 +1182,8 @@ body::before {
 </header>
 
 
-<!-- =========================================================
-     MAIN
-========================================================= -->
-
 <main class="container">
 
-
-  <!-- PAGE HEADER -->
 
   <header class="page-header">
 
@@ -1234,8 +1201,6 @@ body::before {
     </div>
 
 
-    <!-- SKELETON BADGE -->
-
     <div
       id="totalPatientsBadge"
       class="header-badge skeleton"
@@ -1251,10 +1216,6 @@ body::before {
   </header>
 
 
-  <!-- =======================================================
-       KPI
-  ======================================================= -->
-
   <div class="section-heading">
     Key Clinical Indicators
   </div>
@@ -1265,8 +1226,6 @@ body::before {
     id="kpiGrid"
   >
 
-    <!-- SKELETON KPI -->
-
     <div class="kpi-skeleton skeleton"></div>
 
     <div class="kpi-skeleton skeleton"></div>
@@ -1285,10 +1244,6 @@ body::before {
 
   </div>
 
-
-  <!-- =======================================================
-       DEMOGRAPHIC & HABITS
-  ======================================================= -->
 
   <div class="section-heading">
     Demographic &amp; Habits Breakdown
@@ -1297,8 +1252,6 @@ body::before {
 
   <div class="charts-grid">
 
-
-    <!-- GENDER -->
 
     <div
       class="chart-card"
@@ -1341,8 +1294,6 @@ body::before {
 
     </div>
 
-
-    <!-- HABITS -->
 
     <div
       class="chart-card"
@@ -1388,10 +1339,6 @@ body::before {
   </div>
 
 
-  <!-- =======================================================
-       CLINICAL FINDINGS
-  ======================================================= -->
-
   <div class="section-heading">
     Clinical Findings &amp; Systemic Risk
   </div>
@@ -1399,8 +1346,6 @@ body::before {
 
   <div class="charts-grid">
 
-
-    <!-- LESION LOCATIONS -->
 
     <div class="chart-card">
 
@@ -1446,8 +1391,6 @@ body::before {
 
     </div>
 
-
-    <!-- SYSTEMIC -->
 
     <div class="chart-card">
 
@@ -1498,10 +1441,6 @@ body::before {
 </main>
 
 
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
 <footer class="app-footer">
 
   <div class="footer-content">
@@ -1522,20 +1461,12 @@ body::before {
 
 <script>
 
-/* =========================================================
-   GLOBAL
-========================================================= */
-
 let supabaseClient = null;
 
 let sexChartInstance = null;
 
 let habitsChartInstance = null;
 
-
-/* =========================================================
-   SUPABASE
-========================================================= */
 
 function initSupabase() {
 
@@ -1556,10 +1487,6 @@ function initSupabase() {
 }
 
 
-/* =========================================================
-   PERCENTAGE
-========================================================= */
-
 function calcPercent(count, total) {
 
   if (!total || total === 0) {
@@ -1572,10 +1499,6 @@ function calcPercent(count, total) {
 
 }
 
-
-/* =========================================================
-   REMOVE SKELETON
-========================================================= */
 
 function removeSkeletons() {
 
@@ -1609,10 +1532,6 @@ function removeSkeletons() {
 
 }
 
-
-/* =========================================================
-   CHART OPTIONS
-========================================================= */
 
 const chartOptions = {
 
@@ -1671,10 +1590,6 @@ const chartOptions = {
 
 };
 
-
-/* =========================================================
-   LOAD ANALYTICS
-========================================================= */
 
 async function loadAnalyticsData() {
 
@@ -1783,10 +1698,6 @@ async function loadAnalyticsData() {
     }
 
 
-    /* =====================================================
-       VARIABLES
-    ===================================================== */
-
     let maleCount = 0;
 
     let femaleCount = 0;
@@ -1808,8 +1719,6 @@ async function loadAnalyticsData() {
     let lymphNodePalpableCount = 0;
 
 
-    /* CHEWING */
-
     const chewingTypes = {
 
       'Tobacco Chewing': 0,
@@ -1829,8 +1738,6 @@ async function loadAnalyticsData() {
     };
 
 
-    /* SYSTEMIC */
-
     const systemic = {
 
       'Diabetes Mellitus': 0,
@@ -1846,19 +1753,11 @@ async function loadAnalyticsData() {
     };
 
 
-    /* LESION LOCATIONS */
-
     const lesionLocations = {};
 
 
-    /* =====================================================
-       PROCESS RECORDS
-    ===================================================== */
-
     records.forEach(r => {
 
-
-      /* GENDER */
 
       const sex =
         (r.sex || '').toLowerCase();
@@ -1882,8 +1781,6 @@ async function loadAnalyticsData() {
 
       }
 
-
-      /* HABITS */
 
       if (
         (r.smoking || '').toLowerCase()
@@ -1916,8 +1813,6 @@ async function loadAnalyticsData() {
       }
 
 
-      /* CHEWING TYPES */
-
       if (
         (r.tobacco_chewing || '')
           .toLowerCase()
@@ -1932,7 +1827,8 @@ async function loadAnalyticsData() {
 
 
       if (
-        (r.gutkha || '').toLowerCase()
+        (r.gutkha || '')
+          .toLowerCase()
         === 'yes'
       ) {
 
@@ -1942,7 +1838,8 @@ async function loadAnalyticsData() {
 
 
       if (
-        (r.khaini || '').toLowerCase()
+        (r.khaini || '')
+          .toLowerCase()
         === 'yes'
       ) {
 
@@ -1952,7 +1849,8 @@ async function loadAnalyticsData() {
 
 
       if (
-        (r.snuff || '').toLowerCase()
+        (r.snuff || '')
+          .toLowerCase()
         === 'yes'
       ) {
 
@@ -1962,7 +1860,8 @@ async function loadAnalyticsData() {
 
 
       if (
-        (r.mawa || '').toLowerCase()
+        (r.mawa || '')
+          .toLowerCase()
         === 'yes'
       ) {
 
@@ -1993,8 +1892,6 @@ async function loadAnalyticsData() {
       }
 
 
-      /* ULCER */
-
       if (
 
         (
@@ -2014,8 +1911,6 @@ async function loadAnalyticsData() {
       }
 
 
-      /* SWELLING */
-
       if (
         (r.swelling || '').toLowerCase()
         === 'yes'
@@ -2025,8 +1920,6 @@ async function loadAnalyticsData() {
 
       }
 
-
-      /* LYMPH NODES */
 
       const lymph =
         (
@@ -2044,8 +1937,6 @@ async function loadAnalyticsData() {
 
       }
 
-
-      /* SYSTEMIC */
 
       if (
         (r.diabetes_mellitus || '')
@@ -2112,8 +2003,6 @@ async function loadAnalyticsData() {
       }
 
 
-      /* LESION LOCATION */
-
       if (
         r.lesion_location &&
         r.lesion_location.trim() !== ''
@@ -2134,16 +2023,8 @@ async function loadAnalyticsData() {
     });
 
 
-    /* =====================================================
-       REMOVE SKELETON
-    ===================================================== */
-
     removeSkeletons();
 
-
-    /* =====================================================
-       KPI CARDS
-    ===================================================== */
 
     const kpiCandidates = [
 
@@ -2256,10 +2137,6 @@ async function loadAnalyticsData() {
 
     });
 
-
-    /* =====================================================
-       GENDER CHART
-    ===================================================== */
 
     const sexLabels = [];
 
@@ -2395,10 +2272,6 @@ async function loadAnalyticsData() {
 
     }
 
-
-    /* =====================================================
-       HABITS CHART
-    ===================================================== */
 
     const habitLabels = [];
 
@@ -2546,10 +2419,6 @@ async function loadAnalyticsData() {
     }
 
 
-    /* =====================================================
-       LESION LOCATIONS
-    ===================================================== */
-
     const lesionListContainer =
       document.getElementById(
         'lesionLocationsList'
@@ -2642,10 +2511,6 @@ async function loadAnalyticsData() {
 
     }
 
-
-    /* =====================================================
-       SYSTEMIC CONDITIONS
-    ===================================================== */
 
     const systemicContainer =
       document.getElementById(
@@ -2758,10 +2623,6 @@ async function loadAnalyticsData() {
 }
 
 
-/* =========================================================
-   ERROR HANDLER
-========================================================= */
-
 function showError(message) {
 
   removeSkeletons();
@@ -2787,10 +2648,6 @@ function showError(message) {
 
 }
 
-
-/* =========================================================
-   START
-========================================================= */
 
 window.addEventListener(
   'DOMContentLoaded',
