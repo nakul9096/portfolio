@@ -695,4 +695,1861 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap
+  gap: 8px;
+  color: #9ca3af;
+  text-align: center;
+  font-size: 12px;
+}
+
+.footer-credits {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.footer-credits a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color .15s ease, text-decoration .15s ease;
+}
+
+.footer-credits a:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.footer-medical {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.footer-medical strong {
+  color: #9ca3af;
+}
+
+
+@media (max-width: 900px) {
+
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .top-nav {
+    padding: 18px 14px;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .nav-link {
+    justify-content: center;
+  }
+
+  .container {
+    padding: 28px 14px 45px;
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+
+  .aadhar-row {
+    flex-direction: column;
+  }
+
+  .check-btn {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: auto;
+  }
+
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .register-btn {
+    width: 100%;
+  }
+
+  .medical-guidance {
+    align-items: flex-start;
+    padding: 18px;
+    flex-direction: column;
+  }
+
+  .medical-badge {
+    align-self: flex-start;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="top-nav">
+
+  <div class="brand-area">
+
+    <div class="brand-icon">
+
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M12 3v18"/>
+        <path d="M3 12h18"/>
+        <path d="M5 5l14 14"/>
+        <path d="M19 5L5 19"/>
+
+      </svg>
+
+    </div>
+
+    <div>
+
+      <div class="brand-title">
+        Oral Clinical Registry
+      </div>
+
+      <div class="brand-subtitle">
+        Assessment Dashboard
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <nav class="nav-links">
+
+    <a
+      href="patients.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+
+        <circle
+          cx="9"
+          cy="7"
+          r="4"/>
+
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+
+      </svg>
+
+      View Patients
+
+    </a>
+
+
+    <a
+      href="registerpatients.html"
+      class="nav-link active">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <circle
+          cx="12"
+          cy="12"
+          r="10"/>
+
+        <line
+          x1="12"
+          y1="8"
+          x2="12"
+          y2="16"/>
+
+        <line
+          x1="8"
+          y1="12"
+          x2="16"
+          y2="12"/>
+
+      </svg>
+
+      Register Patient
+
+    </a>
+
+
+    <a
+      href="analytics.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <line
+          x1="18"
+          y1="20"
+          x2="18"
+          y2="10"/>
+
+        <line
+          x1="12"
+          y1="20"
+          x2="12"
+          y2="4"/>
+
+        <line
+          x1="6"
+          y1="20"
+          x2="6"
+          y2="14"/>
+
+      </svg>
+
+      Analytics
+
+    </a>
+
+
+    <a
+      href="oral_clinical_assessment.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M9 11l3 3L22 4"/>
+
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+
+      </svg>
+
+      Assessment
+
+    </a>
+
+
+    <a
+      href="https://nakuldhande.me/prediction.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path d="M12 20V10"/>
+        <path d="M18 20V4"/>
+        <path d="M6 20v-6"/>
+
+      </svg>
+
+      Risk prediction
+
+    </a>
+
+
+    <a
+      href="https://nakuldhande.me/image_prediction.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+
+      </svg>
+
+      Image prediction
+
+    </a>
+
+
+    <a
+      href="nfc.html"
+      class="nav-link">
+
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <rect
+          x="4"
+          y="3"
+          width="16"
+          height="18"
+          rx="2"/>
+
+        <line
+          x1="8"
+          y1="7"
+          x2="16"
+          y2="7"/>
+
+        <line
+          x1="8"
+          y1="11"
+          x2="16"
+          y2="11"/>
+
+        <line
+          x1="8"
+          y1="15"
+          x2="13"
+          y2="15"/>
+
+      </svg>
+
+      NFC Card
+
+    </a>
+
+  </nav>
+
+</header>
+
+
+<div class="container">
+
+  <header class="page-header">
+
+    <h1>
+      Register Patient
+    </h1>
+
+    <p>
+      Create a new patient record in the clinical registry
+    </p>
+
+  </header>
+
+
+  <section class="form-card">
+
+    <h2 class="form-section-title">
+      Patient Registration
+    </h2>
+
+    <p class="form-section-subtitle">
+      Verify the patient's Aadhar number before creating a new registry record.
+    </p>
+
+
+    <div class="aadhar-section">
+
+      <label class="aadhar-label">
+
+        Aadhar Number
+
+        <span class="required">*</span>
+
+      </label>
+
+
+      <div class="aadhar-row">
+
+        <div class="aadhar-input-wrapper">
+
+          <input
+            type="text"
+            id="aadharNumber"
+            class="form-input"
+            maxlength="12"
+            inputmode="numeric"
+            placeholder="Enter 12-digit Aadhar number"
+            autocomplete="off">
+
+          <div
+            id="successTick"
+            class="success-tick">
+
+            ✓
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          id="checkBtn"
+          class="check-btn"
+          onclick="checkAadhar()">
+
+          Check
+
+        </button>
+
+      </div>
+
+
+      <div
+        id="statusMessage"
+        class="status-message">
+
+      </div>
+
+    </div>
+
+
+    <form
+      id="registrationForm"
+      class="registration-form"
+      onsubmit="registerPatient(event)">
+
+
+      <div class="form-grid">
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Patient Name
+
+            <span class="required">*</span>
+
+          </label>
+
+          <input
+            type="text"
+            id="patientName"
+            class="form-input"
+            placeholder="Enter patient's full name"
+            required
+            disabled>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Phone Number
+
+            <span class="required">*</span>
+
+          </label>
+
+          <input
+            type="tel"
+            id="phone"
+            class="form-input"
+            maxlength="10"
+            inputmode="numeric"
+            placeholder="Enter 10-digit phone number"
+            required
+            disabled>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Age
+
+            <span class="required">*</span>
+
+          </label>
+
+          <input
+            type="number"
+            id="age"
+            class="form-input"
+            min="1"
+            max="120"
+            step="1"
+            placeholder="Enter patient's age"
+            required
+            disabled>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Sex
+
+            <span class="required">*</span>
+
+          </label>
+
+          <select
+            id="sex"
+            class="form-select"
+            required
+            disabled>
+
+            <option value="">Select sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Religion
+
+            <span class="optional">(Optional)</span>
+
+          </label>
+
+          <select
+            id="religion"
+            class="form-select"
+            disabled>
+
+            <option value="">Select religion</option>
+            <option value="Hindu">Hindu</option>
+            <option value="Muslim">Muslim</option>
+            <option value="Christian">Christian</option>
+            <option value="Sikh">Sikh</option>
+            <option value="Buddhist">Buddhist</option>
+            <option value="Jain">Jain</option>
+            <option value="Other">Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Occupation
+
+            <span class="optional">(Optional)</span>
+
+          </label>
+
+          <input
+            type="text"
+            id="occupation"
+            class="form-input"
+            placeholder="Enter occupation"
+            disabled>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Residence
+
+            <span class="required">*</span>
+
+          </label>
+
+          <select
+            id="residence"
+            class="form-select"
+            required
+            disabled>
+
+            <option value="">Select residence</option>
+            <option value="Urban">Urban</option>
+            <option value="Rural">Rural</option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Marital Status
+
+            <span class="required">*</span>
+
+          </label>
+
+          <select
+            id="maritalStatus"
+            class="form-select"
+            required
+            disabled>
+
+            <option value="">Select marital status</option>
+            <option value="Unmarried">Unmarried</option>
+            <option value="Married">Married</option>
+            <option value="Widowed">Widowed</option>
+            <option value="Divorced">Divorced</option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Email
+
+            <span class="optional">(Optional)</span>
+
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            class="form-input"
+            placeholder="Enter email address"
+            disabled>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Guardian Name
+
+            <span class="optional">(Optional)</span>
+
+          </label>
+
+          <input
+            type="text"
+            id="guardianName"
+            class="form-input"
+            placeholder="Parent / guardian name"
+            disabled>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label">
+
+            Guardian / Parent Phone
+
+            <span class="optional">(Optional)</span>
+
+          </label>
+
+          <input
+            type="tel"
+            id="guardianPhone"
+            class="form-input"
+            maxlength="10"
+            inputmode="numeric"
+            placeholder="Parent / guardian phone"
+            disabled>
+
+        </div>
+
+
+        <div class="form-group full">
+
+          <label class="form-label">
+
+            Address
+
+            <span class="required">*</span>
+
+          </label>
+
+          <textarea
+            id="address"
+            class="form-textarea"
+            placeholder="Enter complete residential address"
+            required
+            disabled></textarea>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          id="registerBtn"
+          class="register-btn"
+          disabled>
+
+          Register Patient
+
+        </button>
+
+      </div>
+
+
+    </form>
+
+  </section>
+
+
+  <section class="medical-guidance">
+
+    <div class="medical-icon">
+
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8">
+
+        <path d="M6 3v5a6 6 0 0 0 12 0V3"/>
+        <path d="M9 3v4"/>
+        <path d="M15 3v4"/>
+        <path d="M12 14v7"/>
+        <path d="M8 21h8"/>
+
+      </svg>
+
+    </div>
+
+
+    <div class="medical-content">
+
+      <div class="medical-label">
+        Clinical &amp; Medical Guidance
+      </div>
+
+      <h3 class="medical-name">
+        Dr. Monal Kukde (Selokar)
+      </h3>
+
+      <div class="medical-role">
+        Professor &amp; HOD, Department of Dentistry · Datta Meghe Medical College (DMMC)
+      </div>
+
+      <div class="medical-description">
+        Provides clinical and academic guidance for medically appropriate oral
+        examination terminology, lesion description, OSCC-related clinical context,
+        and interpretation of oral findings used throughout the assessment workflow.
+      </div>
+
+    </div>
+
+
+    <div class="medical-badge">
+      MEDICAL GUIDANCE
+    </div>
+
+  </section>
+
+</div>
+
+
+<div
+  id="successModal"
+  class="modal-overlay">
+
+
+  <div class="success-dialog">
+
+
+    <div class="success-icon">
+
+      ✓
+
+    </div>
+
+
+    <h2>
+      Patient Registered Successfully
+    </h2>
+
+
+    <p>
+      The patient has been added to the clinical registry.
+    </p>
+
+
+    <div class="patient-id-box">
+
+      <div class="patient-id-label">
+        Patient ID
+      </div>
+
+      <div
+        id="generatedPatientId"
+        class="patient-id">
+
+        --
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="ok-btn"
+      onclick="closeSuccessDialog()">
+
+      OK / Close
+
+    </button>
+
+
+  </div>
+
+</div>
+
+
+<footer class="app-footer">
+
+  <div class="footer-content">
+
+    <div>
+      Copyright © 2026 Nakul Dhande. All Rights Reserved.
+    </div>
+
+
+    <div class="footer-credits">
+
+      Developed in collaboration with
+
+      <a
+        href="https://in.linkedin.com/in/shantanu-marathe"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Shantanu Marathe
+
+      </a>,
+
+      <a
+        href="https://in.linkedin.com/in/hardik-kunte-758192347"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Hardik Kunte
+
+      </a>,
+
+      <a
+        href="https://in.linkedin.com/in/chinmay-ashtankar"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Chinmay Ashtankar
+
+      </a>
+
+    </div>
+
+
+    <div class="footer-credits">
+
+      Project Lead:
+
+      <a
+        href="https://linkedin.com/in/nakuldhande"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Nakul Dhande
+
+      </a>
+
+    </div>
+
+
+    <div class="footer-medical">
+
+      Medical &amp; Clinical Guidance:
+
+      <strong>
+        Dr. Monal Kukde (Selokar)
+      </strong>
+
+      — Professor &amp; HOD, Department of Dentistry, DMMC
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+
+function getAppConfig() {
+
+  if (typeof CONFIG !== 'undefined')
+    return CONFIG;
+
+  if (typeof window.CONFIG !== 'undefined')
+    return window.CONFIG;
+
+  throw new Error(
+    'CONFIG object missing in config/config.js'
+  );
+
+}
+
+
+const aadharInput =
+  document.getElementById('aadharNumber');
+
+const checkBtn =
+  document.getElementById('checkBtn');
+
+const successTick =
+  document.getElementById('successTick');
+
+const statusMessage =
+  document.getElementById('statusMessage');
+
+const registrationForm =
+  document.getElementById('registrationForm');
+
+const registerBtn =
+  document.getElementById('registerBtn');
+
+
+aadharInput.addEventListener(
+  'input',
+  function() {
+
+    this.value =
+      this.value
+        .replace(/\D/g, '')
+        .slice(0, 12);
+
+    resetVerification();
+
+  }
+);
+
+
+document
+  .getElementById('phone')
+  .addEventListener('input', function() {
+
+    this.value =
+      this.value
+        .replace(/\D/g, '')
+        .slice(0, 10);
+
+  });
+
+
+document
+  .getElementById('age')
+  .addEventListener('input', function() {
+
+    this.value =
+      this.value
+        .replace(/\D/g, '')
+        .slice(0, 3);
+
+    const age = parseInt(this.value, 10);
+
+    if (this.value && (age < 1 || age > 120)) {
+      this.setCustomValidity('Age must be between 1 and 120 years.');
+    } else {
+      this.setCustomValidity('');
+    }
+
+  });
+
+
+document
+  .getElementById('guardianPhone')
+  .addEventListener('input', function() {
+
+    this.value =
+      this.value
+        .replace(/\D/g, '')
+        .slice(0, 10);
+
+  });
+
+
+function resetVerification() {
+
+  successTick.style.display = 'none';
+
+  aadharInput.classList.remove(
+    'valid',
+    'invalid'
+  );
+
+  statusMessage.className =
+    'status-message';
+
+  statusMessage.textContent = '';
+
+  checkBtn.classList.remove('hidden');
+
+  disableRegistrationForm();
+
+}
+
+
+function disableRegistrationForm() {
+
+  registrationForm.classList.remove('enabled');
+
+  const fields =
+    registrationForm.querySelectorAll(
+      'input, select, textarea'
+    );
+
+  fields.forEach(field => {
+
+    field.disabled = true;
+
+  });
+
+  registerBtn.disabled = true;
+
+}
+
+
+function enableRegistrationForm() {
+
+  registrationForm.classList.add(
+    'enabled'
+  );
+
+  const fields =
+    registrationForm.querySelectorAll(
+      'input, select, textarea'
+    );
+
+  fields.forEach(field => {
+
+    field.disabled = false;
+
+  });
+
+  registerBtn.disabled = false;
+
+}
+
+
+function showStatus(
+  message,
+  type
+) {
+
+  statusMessage.className =
+    `status-message ${type}`;
+
+  statusMessage.textContent =
+    message;
+
+}
+
+
+async function checkAadhar() {
+
+  const aadhar =
+    aadharInput.value.trim();
+
+
+  if (aadhar.length !== 12) {
+
+    aadharInput.classList.add(
+      'invalid'
+    );
+
+    showStatus(
+      'Please enter a valid 12-digit Aadhar number.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  checkBtn.disabled = true;
+  checkBtn.innerHTML = '';
+
+  const spinner =
+    document.createElement('div');
+
+  spinner.className =
+    'spinner';
+
+  checkBtn.appendChild(spinner);
+
+
+  try {
+
+    const cfg =
+      getAppConfig();
+
+
+    const response =
+      await fetch(
+
+        `${cfg.SUPABASE_URL}/rest/v1/patients?select=patient_id&aadhar_number=eq.${encodeURIComponent(aadhar)}`,
+
+        {
+
+          method: 'GET',
+
+          headers: {
+
+            'apikey':
+              cfg.SUPABASE_ANON_KEY,
+
+            'Authorization':
+              `Bearer ${cfg.SUPABASE_ANON_KEY}`,
+
+            'Content-Type':
+              'application/json'
+
+          }
+
+        }
+
+      );
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        `HTTP Error: ${response.status}`
+      );
+
+    }
+
+
+    const records =
+      await response.json();
+
+
+    if (records.length > 0) {
+
+      aadharInput.classList.add(
+        'invalid'
+      );
+
+      showStatus(
+        `This patient is already registered with Patient ID ${records[0].patient_id}.`,
+        'error'
+      );
+
+
+      disableRegistrationForm();
+
+
+      checkBtn.classList.remove(
+        'hidden'
+      );
+
+      checkBtn.disabled = false;
+
+      checkBtn.textContent =
+        'Check';
+
+
+      return;
+
+    }
+
+
+    aadharInput.classList.remove(
+      'invalid'
+    );
+
+    aadharInput.classList.add(
+      'valid'
+    );
+
+
+    successTick.style.display =
+      'flex';
+
+
+    showStatus(
+      'Aadhar verified. Patient is not registered. You can continue with registration.',
+      'success'
+    );
+
+
+    checkBtn.classList.add(
+      'hidden'
+    );
+
+
+    enableRegistrationForm();
+
+
+    document
+      .getElementById('patientName')
+      .focus();
+
+
+  } catch (error) {
+
+    console.error(
+      'Aadhar verification error:',
+      error
+    );
+
+    showStatus(
+      `Unable to check Aadhar: ${error.message}`,
+      'error'
+    );
+
+    checkBtn.disabled = false;
+
+    checkBtn.textContent =
+      'Check';
+
+  }
+
+}
+
+
+async function generateNextPatientId(cfg) {
+
+  const response =
+    await fetch(
+
+      `${cfg.SUPABASE_URL}/rest/v1/patients?select=patient_id`,
+
+      {
+
+        method: 'GET',
+
+        headers: {
+
+          'apikey':
+            cfg.SUPABASE_ANON_KEY,
+
+          'Authorization':
+            `Bearer ${cfg.SUPABASE_ANON_KEY}`,
+
+          'Content-Type':
+            'application/json'
+
+        }
+
+      }
+
+    );
+
+
+  if (!response.ok) {
+
+    throw new Error(
+      `Unable to retrieve existing patient IDs. HTTP Error: ${response.status}`
+    );
+
+  }
+
+
+  const records =
+    await response.json();
+
+
+  let highestNumber = 0;
+
+
+  records.forEach(record => {
+
+    if (
+      !record.patient_id ||
+      typeof record.patient_id !== 'string'
+    ) {
+      return;
+    }
+
+
+    const match =
+      record.patient_id
+        .trim()
+        .match(/^P(\d+)$/i);
+
+
+    if (!match) {
+      return;
+    }
+
+
+    const number =
+      parseInt(
+        match[1],
+        10
+      );
+
+
+    if (
+      !isNaN(number) &&
+      number > highestNumber
+    ) {
+
+      highestNumber =
+        number;
+
+    }
+
+  });
+
+
+  const nextNumber =
+    highestNumber + 1;
+
+
+  return `P${String(nextNumber).padStart(2, '0')}`;
+
+}
+
+
+async function registerPatient(event) {
+
+  event.preventDefault();
+
+
+  const aadhar =
+    aadharInput.value.trim();
+
+  const patientName =
+    document
+      .getElementById('patientName')
+      .value
+      .trim();
+
+  const phone =
+    document
+      .getElementById('phone')
+      .value
+      .trim();
+
+  const age =
+    document
+      .getElementById('age')
+      .value
+      .trim();
+
+  const sex =
+    document
+      .getElementById('sex')
+      .value;
+
+  const religion =
+    document
+      .getElementById('religion')
+      .value;
+
+  const occupation =
+    document
+      .getElementById('occupation')
+      .value
+      .trim();
+
+  const residence =
+    document
+      .getElementById('residence')
+      .value;
+
+  const maritalStatus =
+    document
+      .getElementById('maritalStatus')
+      .value;
+
+  const email =
+    document
+      .getElementById('email')
+      .value
+      .trim();
+
+  const guardianName =
+    document
+      .getElementById('guardianName')
+      .value
+      .trim();
+
+  const guardianPhone =
+    document
+      .getElementById('guardianPhone')
+      .value
+      .trim();
+
+  const address =
+    document
+      .getElementById('address')
+      .value
+      .trim();
+
+
+  if (aadhar.length !== 12) {
+
+    showStatus(
+      'Please verify the Aadhar number first.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (!patientName) {
+
+    showStatus(
+      'Patient name is required.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (!/^\d{10}$/.test(phone)) {
+
+    showStatus(
+      'Please enter a valid 10-digit phone number.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  const ageNumber = parseInt(age, 10);
+
+  if (!age || isNaN(ageNumber) || ageNumber < 1 || ageNumber > 120) {
+
+    showStatus(
+      'Please enter a valid age between 1 and 120 years.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (!sex) {
+
+    showStatus(
+      'Please select the patient sex.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (!residence) {
+
+    showStatus(
+      'Please select the patient residence.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (!maritalStatus) {
+
+    showStatus(
+      'Please select the marital status.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (!address) {
+
+    showStatus(
+      'Patient address is required.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (
+    guardianPhone &&
+    !/^\d{10}$/.test(guardianPhone)
+  ) {
+
+    showStatus(
+      'Please enter a valid guardian phone number.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  registerBtn.disabled = true;
+  registerBtn.innerHTML = '';
+
+  const spinner =
+    document.createElement('div');
+
+  spinner.className =
+    'spinner';
+
+  registerBtn.appendChild(spinner);
+
+
+  try {
+
+    const cfg =
+      getAppConfig();
+
+
+    const patientId =
+      await generateNextPatientId(cfg);
+
+
+    const patientData = {
+
+      patient_id:
+        patientId,
+
+      aadhar_number:
+        aadhar,
+
+      patient_name:
+        patientName,
+
+      phone:
+        phone,
+
+      age:
+        ageNumber,
+
+      email:
+        email || null,
+
+      guardian_name:
+        guardianName || null,
+
+      guardian_phone:
+        guardianPhone || null,
+
+      address:
+        address,
+
+      sex:
+        sex,
+
+      religion:
+        religion || null,
+
+      occupation:
+        occupation || null,
+
+      residence:
+        residence,
+
+      marital_status:
+        maritalStatus
+
+    };
+
+
+    const response =
+      await fetch(
+
+        `${cfg.SUPABASE_URL}/rest/v1/patients`,
+
+        {
+
+          method: 'POST',
+
+          headers: {
+
+            'apikey':
+              cfg.SUPABASE_ANON_KEY,
+
+            'Authorization':
+              `Bearer ${cfg.SUPABASE_ANON_KEY}`,
+
+            'Content-Type':
+              'application/json',
+
+            'Prefer':
+              'return=representation'
+
+          },
+
+          body:
+            JSON.stringify(
+              patientData
+            )
+
+        }
+
+      );
+
+
+    if (!response.ok) {
+
+      const errorText =
+        await response.text();
+
+      throw new Error(
+        errorText ||
+        `HTTP Error: ${response.status}`
+      );
+
+    }
+
+
+    document
+      .getElementById(
+        'generatedPatientId'
+      )
+      .textContent =
+      patientId;
+
+
+    document
+      .getElementById(
+        'successModal'
+      )
+      .classList.add('show');
+
+
+  } catch (error) {
+
+    console.error(
+      'Registration error:',
+      error
+    );
+
+
+    showStatus(
+      `Registration failed: ${error.message}`,
+      'error'
+    );
+
+
+    registerBtn.disabled =
+      false;
+
+    registerBtn.textContent =
+      'Register Patient';
+
+  }
+
+}
+
+
+function closeSuccessDialog() {
+
+  document
+    .getElementById(
+      'successModal'
+    )
+    .classList.remove('show');
+
+
+  aadharInput.value = '';
+
+  document
+    .getElementById('patientName')
+    .value = '';
+
+  document
+    .getElementById('phone')
+    .value = '';
+
+  document
+    .getElementById('age')
+    .value = '';
+
+  document
+    .getElementById('sex')
+    .value = '';
+
+  document
+    .getElementById('religion')
+    .value = '';
+
+  document
+    .getElementById('occupation')
+    .value = '';
+
+  document
+    .getElementById('residence')
+    .value = '';
+
+  document
+    .getElementById('maritalStatus')
+    .value = '';
+
+  document
+    .getElementById('email')
+    .value = '';
+
+  document
+    .getElementById('guardianName')
+    .value = '';
+
+  document
+    .getElementById('guardianPhone')
+    .value = '';
+
+  document
+    .getElementById('address')
+    .value = '';
+
+
+  successTick.style.display =
+    'none';
+
+
+  aadharInput.classList.remove(
+    'valid',
+    'invalid'
+  );
+
+
+  statusMessage.className =
+    'status-message';
+
+  statusMessage.textContent =
+    '';
+
+
+  checkBtn.classList.remove(
+    'hidden'
+  );
+
+  checkBtn.disabled =
+    false;
+
+  checkBtn.textContent =
+    'Check';
+
+
+  registerBtn.disabled =
+    true;
+
+  registerBtn.textContent =
+    'Register Patient';
+
+
+  disableRegistrationForm();
+
+}
+
+
+document
+  .getElementById('successModal')
+  .addEventListener(
+    'click',
+    function(event) {
+
+      if (
+        event.target === this
+      ) {
+
+        closeSuccessDialog();
+
+      }
+
+    }
+  );
+
+
+</script>
+
+</body>
+
+</html>
