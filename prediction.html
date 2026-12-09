@@ -177,12 +177,15 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
   cursor: pointer; transition: all .2s ease; white-space: nowrap;
 }
 .btn.primary { background: var(--primary); color: #fff; }
-.btn.primary:hover { background: var(--primary-hover); }
+.btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
 .btn.primary:disabled { opacity: .55; cursor: not-allowed; }
 .btn.secondary { background: #1e293b; color: #cbd5e1; border: 1px solid var(--border-color); }
-.btn.secondary:hover { border-color: #3b82f6; }
+.btn.secondary:hover:not(:disabled) { border-color: #3b82f6; }
 .btn.ghost { background: transparent; color: #93c5fd; border: 1px solid rgba(96,165,250,.35); }
-.btn.ghost:hover { background: rgba(59,130,246,.1); }
+.btn.ghost:hover:not(:disabled) { background: rgba(59,130,246,.1); }
+.btn.save { background: #059669; color: #fff; }
+.btn.save:hover:not(:disabled) { background: #047857; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
 
 .patient-list {
   margin-top: 10px; max-height: 300px; overflow: auto; border: 1px solid var(--border-color);
@@ -293,6 +296,13 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 }
 .driver-row .up { color: #f87171; }
 .driver-row .down { color: #34d399; }
+.modal-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .disclaimer {
   margin-top: 16px; padding: 11px 13px; border-radius: 10px; background: rgba(251,191,36,.08);
   border: 1px solid rgba(251,191,36,.25); color: #fcd34d; font-size: 11px; line-height: 1.5;
@@ -458,6 +468,7 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
     <div class="grid" id="fieldsGrid"></div>
     <div class="actions">
       <button type="button" class="btn secondary" onclick="clearSelection()">Clear</button>
+      <button type="button" class="btn save hidden" id="storePredictionBtn" onclick="storePrediction()">Store Prediction</button>
       <button type="button" class="btn primary" id="predictBtn" onclick="runPrediction()" disabled>Predict OSCC Risk</button>
     </div>
     <div id="predictStatus" class="status"></div>
@@ -484,7 +495,8 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
       <div class="disclaimer" id="resultDisclaimer">
         Decision-support prototype trained on SYNTHETIC data. Not a diagnosis. Biopsy/histopathology is required for confirmation.
       </div>
-      <div style="margin-top:14px;text-align:right">
+      <div class="modal-actions">
+        <button type="button" class="btn save" id="modalStoreBtn" onclick="storePrediction()">Store Prediction</button>
         <button type="button" class="btn secondary" onclick="closeModal()">Close</button>
       </div>
     </div>
@@ -493,6 +505,7 @@ input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96
 
 <script>
 const API_BASE = "https://oscc.onrender.com";
+const PRED_TABLE = "oral_image_predictions";
 
 /* =========================================================
    SUPABASE INITIALIZATION FROM config/config.js
@@ -679,6 +692,8 @@ const FIELD_GROUPS = [
 let selectedPatient = null;
 let selectedAssessment = null;
 let currentSessionId = null;
+let lastPrediction = null;
+let isStoringPrediction = false;
 
 function $(id) { return document.getElementById(id); }
 
@@ -722,7 +737,6 @@ async function fetchAllPatientsWithAssessments(forceRefresh = false) {
   if (!supabaseClient) return DEMO_PATIENTS;
   if (cachedPatients && !forceRefresh) return cachedPatients;
   if (isLoadingPatients) {
-    // Wait for in-flight load instead of running duplicate queries
     while (isLoadingPatients) {
       await new Promise(r => setTimeout(r, 60));
     }
@@ -798,7 +812,6 @@ async function fetchAllPatientsWithAssessments(forceRefresh = false) {
 
 function getCleanSearchQuery(rawInput) {
   let q = String(rawInput || "").trim();
-  // If input matches the selected display label "P-1001 — Name", extract the search term cleanly
   if (selectedPatient && q === formatPatientLabel(selectedPatient)) {
     return "";
   }
@@ -878,7 +891,6 @@ function renderPatientList(patients) {
 
   list.querySelectorAll(".patient-option[data-idx]").forEach(btn => {
     btn.addEventListener("mousedown", (e) => {
-      // Prevent blur race conditions before click fires
       e.preventDefault();
     });
     btn.addEventListener("click", () => {
@@ -925,8 +937,29 @@ function selectPatient(patient) {
   }
 }
 
+function setStoreButtonsState(hasPred, stored) {
+  const mainBtn = $("storePredictionBtn");
+  const modalBtn = $("modalStoreBtn");
+  if (!hasPred) {
+    mainBtn.classList.add("hidden");
+    modalBtn.classList.add("hidden");
+    return;
+  }
+  mainBtn.classList.remove("hidden");
+  modalBtn.classList.remove("hidden");
+  const label = isStoringPrediction ? "Storing…" : (stored ? "Stored ✓" : "Store Prediction");
+  const disabled = isStoringPrediction || stored;
+  mainBtn.textContent = label;
+  mainBtn.disabled = disabled;
+  modalBtn.textContent = label;
+  modalBtn.disabled = disabled;
+}
+
 function loadAssessment(assessment) {
   selectedAssessment = assessment;
+  lastPrediction = null;
+  setStoreButtonsState(false, false);
+
   const merged = { ...selectedPatient, ...assessment };
 
   ["patient_id","patient_name","age","sex","occupation","residence","marital_status",
@@ -936,7 +969,7 @@ function loadAssessment(assessment) {
 
   $("profileCard").classList.remove("hidden");
   $("profileMeta").textContent =
-    `Assessment: ${merged.assessment_id || merged.assessment_no || "—"} · Date: ${merged.date || (merged.created_at ? String(merged.created_at).slice(0,10) : "—")}`;
+    `Assessment: ${merged.assessment_id || merged.assessment_no || merged.opd_number || "—"} · Date: ${merged.date || (merged.created_at ? String(merged.created_at).slice(0,10) : "—")}`;
 
   const grid = $("fieldsGrid");
   grid.innerHTML = "";
@@ -963,7 +996,9 @@ function loadAssessment(assessment) {
 function clearSelection() {
   selectedPatient = null;
   selectedAssessment = null;
+  lastPrediction = null;
   window._currentPayload = null;
+  setStoreButtonsState(false, false);
   $("selectedBadge").classList.add("hidden");
   $("assessmentChooserCard").classList.add("hidden");
   $("profileCard").classList.add("hidden");
@@ -1011,7 +1046,12 @@ async function runPrediction() {
     const pred = await fetchRes.json();
     if (!fetchRes.ok) throw new Error(pred.error || "fetchprediction failed");
 
-    showPredictionDialog(pred);
+    lastPrediction = {
+      ...pred,
+      stored: false
+    };
+    setStoreButtonsState(true, false);
+    showPredictionDialog(lastPrediction);
     showStatus(
       "predictStatus",
       `Prediction ready · ${pred.band} · ${pred.score_pct}%`,
@@ -1023,6 +1063,63 @@ async function runPrediction() {
     btn.disabled = false;
     btn.textContent = "Predict OSCC Risk";
   }
+}
+
+async function storePrediction() {
+  if (!lastPrediction || lastPrediction.stored || isStoringPrediction) return;
+  if (!supabaseClient) {
+    showStatus("predictStatus", "Supabase is not configured. Cannot store prediction.", "error");
+    return;
+  }
+
+  const p = selectedPatient || window._currentPayload || {};
+  const a = selectedAssessment || window._currentPayload || {};
+  const assessmentId = a.assessment_id || a.opd_number || a.assessment_no || null;
+
+  if (!p.patient_id || !assessmentId) {
+    showStatus("predictStatus", "Missing patient ID or assessment ID for storing prediction.", "error");
+    return;
+  }
+
+  isStoringPrediction = true;
+  setStoreButtonsState(true, false);
+  showStatus("predictStatus", "Storing risk prediction…", "info");
+
+  const numericScore = lastPrediction.score != null
+    ? Number(lastPrediction.score)
+    : (lastPrediction.score_pct != null ? Number(lastPrediction.score_pct) / 100 : null);
+
+  try {
+    const row = {
+      patient_id: p.patient_id,
+      patient_name: p.patient_name || null,
+      assessment_id: assessmentId,
+      assessment_no: a.assessment_no || null,
+      risk_probability: numericScore
+    };
+
+    const { error } = await supabaseClient
+      .from(PRED_TABLE)
+      .upsert(row, { onConflict: "assessment_id" });
+    if (error) throw error;
+
+    lastPrediction.stored = true;
+    setStoreButtonsState(true, true);
+    showStatus(
+      "predictStatus",
+      `Risk prediction stored for ${p.patient_name || p.patient_id} (${assessmentId}).`,
+      "ok"
+    );
+  } catch (e) {
+    console.error("Store prediction error:", e);
+    isStoringPrediction = false;
+    setStoreButtonsState(true, false);
+    showStatus("predictStatus", "Store failed: " + (e.message || e), "error");
+    return;
+  }
+
+  isStoringPrediction = false;
+  setStoreButtonsState(true, true);
 }
 
 function showPredictionDialog(pred) {
@@ -1047,6 +1144,7 @@ function showPredictionDialog(pred) {
     : "<div class='driver-row'><span>No factor breakdown available</span></div>";
 
   if (pred.disclaimer) $("resultDisclaimer").textContent = pred.disclaimer;
+  setStoreButtonsState(true, !!pred.stored);
   $("resultModal").classList.add("open");
 }
 
