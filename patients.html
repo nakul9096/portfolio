@@ -10,13 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Central Config -->
 <script src="config/config.js"></script>
 
-<!-- SheetJS -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -60,10 +57,6 @@ body {
   line-height: 1.5;
   font-size: 14px;
 }
-
-/* =========================================================
-   TOP NAVIGATION
-========================================================= */
 
 .top-nav {
   max-width: 1280px;
@@ -156,19 +149,11 @@ body {
   color: #60a5fa;
 }
 
-/* =========================================================
-   MAIN CONTAINER
-========================================================= */
-
 .container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 32px 24px;
 }
-
-/* =========================================================
-   PAGE HEADER
-========================================================= */
 
 .page-header {
   display: flex;
@@ -192,10 +177,6 @@ body {
   margin-top: 2px;
 }
 
-/* =========================================================
-   BUTTON
-========================================================= */
-
 .btn-secondary {
   background: var(--surface);
   color: var(--text-primary);
@@ -217,10 +198,6 @@ body {
   background: var(--surface-hover);
   border-color: var(--text-muted);
 }
-
-/* =========================================================
-   CONTROLS
-========================================================= */
 
 .controls-bar {
   display: flex;
@@ -312,10 +289,6 @@ body {
   background: #1f293d;
   color: var(--text-primary);
 }
-
-/* =========================================================
-   PATIENT CARD GRID
-========================================================= */
 
 .grid {
   display: grid;
@@ -487,10 +460,6 @@ body {
   border-color: var(--accent);
 }
 
-/* =========================================================
-   LOADING SKELETON
-========================================================= */
-
 .skeleton-card {
   height: 225px;
 
@@ -520,10 +489,6 @@ body {
     background-position: 0 50%;
   }
 }
-
-/* =========================================================
-   MODAL
-========================================================= */
 
 .modal-overlay {
   position: fixed;
@@ -614,10 +579,6 @@ body {
   background: var(--border-light);
 }
 
-/* =========================================================
-   MODAL SECTIONS
-========================================================= */
-
 .section-title {
   font-size: 12px;
 
@@ -695,10 +656,6 @@ body {
   word-break: break-word;
 }
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
 @media(max-width: 900px) {
 
   .top-nav {
@@ -775,10 +732,6 @@ body {
 
 <body>
 
-<!-- =====================================================
-     COMMON NAVIGATION HEADER
-====================================================== -->
-
 <header class="top-nav">
 
   <div class="brand-area">
@@ -810,7 +763,6 @@ body {
 
   <nav class="nav-links">
 
-    <!-- VIEW PATIENTS -->
     <a href="patients.html"
        class="nav-link active">
 
@@ -834,7 +786,6 @@ body {
 
     </a>
 
-    <!-- REGISTER PATIENT -->
     <a href="registerpatients.html"
        class="nav-link">
 
@@ -858,7 +809,6 @@ body {
 
     </a>
 
-    <!-- ANALYTICS -->
     <a href="analytics.html"
        class="nav-link">
 
@@ -883,7 +833,6 @@ body {
 
     </a>
 
-    <!-- ASSESSMENT -->
     <a href="oral_clinical_assessment.html"
        class="nav-link">
 
@@ -903,7 +852,44 @@ body {
 
     </a>
 
-    <!-- NFC CARD -->
+    <a href="https://nakuldhande.me/prediction.html"
+       class="nav-link">
+
+      <svg width="15" height="15"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2">
+
+        <path d="M12 20V10"/>
+        <path d="M18 20V4"/>
+        <path d="M6 20v-6"/>
+
+      </svg>
+
+      Risk prediction
+
+    </a>
+
+    <a href="https://nakuldhande.me/image_prediction.html"
+       class="nav-link">
+
+      <svg width="15" height="15"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2">
+
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+
+      </svg>
+
+      Image prediction
+
+    </a>
+
     <a href="nfc.html"
        class="nav-link">
 
@@ -938,13 +924,8 @@ body {
 </header>
 
 
-<!-- =====================================================
-     MAIN CONTENT
-====================================================== -->
-
 <div class="container">
 
-  <!-- Page Header -->
   <header class="page-header">
 
     <div class="title-area">
@@ -985,8 +966,6 @@ body {
   </header>
 
 
-  <!-- Controls -->
-
   <div class="controls-bar">
 
     <div class="search-wrapper">
@@ -1026,12 +1005,6 @@ body {
 
       <button
         class="filter-btn"
-        onclick="setFilter('High Risk', this)">
-        High Risk
-      </button>
-
-      <button
-        class="filter-btn"
         onclick="setFilter('Smoker', this)">
         Smokers
       </button>
@@ -1053,8 +1026,6 @@ body {
   </div>
 
 
-  <!-- Patient Grid -->
-
   <main class="grid"
         id="patientGrid">
 
@@ -1069,10 +1040,6 @@ body {
 
 </div>
 
-
-<!-- =====================================================
-     COMPREHENSIVE VIEW ASSESSMENT MODAL
-====================================================== -->
 
 <div class="modal-overlay"
      id="detailModal">
@@ -1117,8 +1084,6 @@ body {
 
     </div>
 
-
-    <!-- 1. PATIENT DEMOGRAPHICS -->
 
     <div class="section-title">
       1. Patient Demographics & Location
@@ -1184,8 +1149,6 @@ body {
     </div>
 
 
-    <!-- 2. SMOKING -->
-
     <div class="section-title">
       2. Smoking Habits
     </div>
@@ -1229,8 +1192,6 @@ body {
 
     </div>
 
-
-    <!-- 3. CHEWING -->
 
     <div class="section-title">
       3. Chewing Habits
@@ -1286,8 +1247,6 @@ body {
     </div>
 
 
-    <!-- 4. ALCOHOL -->
-
     <div class="section-title">
       4. Alcohol History
     </div>
@@ -1321,8 +1280,6 @@ body {
 
     </div>
 
-
-    <!-- 5. MEDICAL HISTORY -->
 
     <div class="section-title">
       5. Medical & Oral History
@@ -1367,8 +1324,6 @@ body {
 
     </div>
 
-
-    <!-- 6. SYMPTOMS -->
 
     <div class="section-title">
       6. Symptoms & Anatomical Lesion Map
@@ -1484,8 +1439,6 @@ body {
     </div>
 
 
-    <!-- 7. EXAMINATION -->
-
     <div class="section-title">
       7. Examination & Regional Lymph Nodes
     </div>
@@ -1550,8 +1503,6 @@ body {
     </div>
 
 
-    <!-- 8. EVALUATION -->
-
     <div class="section-title">
       8. Evaluation Outputs
     </div>
@@ -1583,20 +1534,12 @@ body {
 
 <script>
 
-/* =========================================================
-   GLOBAL VARIABLES
-========================================================= */
-
 let supabaseClient = null;
 
 let patients = [];
 
 let activeFilter = 'All';
 
-
-/* =========================================================
-   INITIALIZE SUPABASE
-========================================================= */
 
 function initSupabase() {
 
@@ -1618,10 +1561,6 @@ function initSupabase() {
   return false;
 }
 
-
-/* =========================================================
-   COMPUTE RISK LEVEL
-========================================================= */
 
 function computeRiskLevel(p) {
 
@@ -1672,10 +1611,6 @@ function computeRiskLevel(p) {
     score += 2;
   }
 
-  if (score >= 7) {
-    return 'HIGH / SUSPICIOUS';
-  }
-
   if (score >= 4) {
     return 'MODERATE RISK';
   }
@@ -1683,10 +1618,6 @@ function computeRiskLevel(p) {
   return 'LOW RISK';
 }
 
-
-/* =========================================================
-   LOAD PATIENTS
-========================================================= */
 
 async function loadPatientsFromSupabase() {
 
@@ -1759,10 +1690,6 @@ async function loadPatientsFromSupabase() {
 }
 
 
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
-
 function escapeHtml(value) {
 
   if (
@@ -1780,10 +1707,6 @@ function escapeHtml(value) {
     .replace(/'/g, '&#039;');
 }
 
-
-/* =========================================================
-   RENDER PATIENTS
-========================================================= */
 
 function renderPatients() {
 
@@ -1822,17 +1745,9 @@ function renderPatients() {
         idStr.includes(searchVal) ||
         opdStr.includes(searchVal);
 
-      const risk =
-        computeRiskLevel(p);
-
       let matchesCategory = true;
 
-      if (activeFilter === 'High Risk') {
-
-        matchesCategory =
-          risk.includes('HIGH');
-
-      } else if (activeFilter === 'Smoker') {
+      if (activeFilter === 'Smoker') {
 
         matchesCategory =
           (p.smoking || '')
@@ -1882,11 +1797,9 @@ function renderPatients() {
       computeRiskLevel(p);
 
     const riskClass =
-      risk.includes('HIGH')
-        ? 'status-high'
-        : risk.includes('MODERATE')
-          ? 'status-moderate'
-          : 'status-low';
+      risk.includes('MODERATE')
+        ? 'status-moderate'
+        : 'status-low';
 
 
     const card =
@@ -1999,10 +1912,6 @@ function renderPatients() {
 }
 
 
-/* =========================================================
-   FILTER
-========================================================= */
-
 function setFilter(
   category,
   btnElement
@@ -2031,10 +1940,6 @@ function filterPatients() {
 }
 
 
-/* =========================================================
-   VALUE HELPER
-========================================================= */
-
 function val(
   v,
   suffix = ''
@@ -2055,10 +1960,6 @@ function val(
 }
 
 
-/* =========================================================
-   OPEN MODAL SAFELY
-========================================================= */
-
 function openModalByIndex(index) {
 
   const patient =
@@ -2073,13 +1974,7 @@ function openModalByIndex(index) {
 }
 
 
-/* =========================================================
-   OPEN MODAL
-========================================================= */
-
 function openModal(p) {
-
-  /* Modal title */
 
   document
     .getElementById('modalName')
@@ -2091,8 +1986,6 @@ function openModal(p) {
     .textContent =
       `OPD: ${p.opd_number || 'N/A'} | ID: ${p.patient_id || 'N/A'}`;
 
-
-  /* 1. Demographics */
 
   document
     .getElementById('mPatientId')
@@ -2161,8 +2054,6 @@ function openModal(p) {
         : 'N/A';
 
 
-  /* 2. Smoking */
-
   document
     .getElementById('mSmoking')
     .textContent =
@@ -2198,8 +2089,6 @@ function openModal(p) {
     .textContent =
       val(p.smoking_frequency_per_day);
 
-
-  /* 3. Chewing */
 
   document
     .getElementById('mChewing')
@@ -2251,8 +2140,6 @@ function openModal(p) {
       );
 
 
-  /* 4. Alcohol */
-
   document
     .getElementById('mAlcohol')
     .textContent =
@@ -2286,8 +2173,6 @@ function openModal(p) {
         p.habit_combination
       );
 
-
-  /* 5. Medical */
 
   document
     .getElementById('mDiabetes')
@@ -2328,8 +2213,6 @@ function openModal(p) {
         p.other_systemic_diseases
       );
 
-
-  /* 6. Symptoms */
 
   document
     .getElementById('mPain')
@@ -2474,8 +2357,6 @@ function openModal(p) {
       );
 
 
-  /* 7. Examination */
-
   document
     .getElementById('mInterIncisal')
     .textContent =
@@ -2556,8 +2437,6 @@ function openModal(p) {
       );
 
 
-  /* 8. Evaluation */
-
   document
     .getElementById('mComputedRiskLevel')
     .textContent =
@@ -2574,17 +2453,11 @@ function openModal(p) {
       );
 
 
-  /* Show modal */
-
   document
     .getElementById('detailModal')
     .classList.add('active');
 }
 
-
-/* =========================================================
-   CLOSE MODAL
-========================================================= */
 
 function closeModal() {
 
@@ -2594,10 +2467,6 @@ function closeModal() {
 
 }
 
-
-/* =========================================================
-   CLOSE MODAL ON BACKDROP
-========================================================= */
 
 document
   .getElementById('detailModal')
@@ -2613,10 +2482,6 @@ document
   );
 
 
-/* =========================================================
-   ESC KEY
-========================================================= */
-
 document.addEventListener(
   'keydown',
   function(event) {
@@ -2628,10 +2493,6 @@ document.addEventListener(
   }
 );
 
-
-/* =========================================================
-   EXPORT EXCEL
-========================================================= */
 
 function exportToExcel() {
 
@@ -2673,10 +2534,6 @@ function exportToExcel() {
 }
 
 
-/* =========================================================
-   INITIAL LOAD
-========================================================= */
-
 window.addEventListener(
   'DOMContentLoaded',
   loadPatientsFromSupabase
@@ -2686,3 +2543,4 @@ window.addEventListener(
 
 </body>
 </html>
+```[cite: 2]
