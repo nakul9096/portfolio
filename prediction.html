@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSCC Risk Prediction · Oral Clinical Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Load external configuration first (SUPABASE_URL + SUPABASE_ANON_KEY) -->
+<script src="config/config.js"></script>
+<!-- Load Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg: #0b0f19;
+  --card-bg: #151c2c;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: rgba(59, 130, 246, 0.12);
+  --border-color: #26334d;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.1);
+  --danger-bg: rgba(248, 113, 113, 0.1);
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+.top-nav {
+  max-width: 1280px; margin: 0 auto; padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  border-bottom: 1px solid #1f293d;
+}
+.brand-area { display: flex; align-items: center; gap: 11px; }
+.brand-icon {
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  background: rgba(37,99,235,.12); color: #60a5fa; border: 1px solid rgba(37,99,235,.25); border-radius: 8px;
+}
+.brand-title { color: #f9fafb; font-size: 14px; font-weight: 700; }
+.brand-subtitle { color: #6b7280; font-size: 11px; margin-top: 1px; }
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px;
+  color: #9ca3af; text-decoration: none; font-size: 12px; font-weight: 500;
+  border: 1px solid transparent; border-radius: 6px;
+}
+.nav-link:hover { color: #f9fafb; background: #111827; border-color: #1f293d; }
+.nav-link.active { color: #fff; background: #1f293d; border-color: #2d3748; }
+.container { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+.hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 50%, #0f172a 100%);
+  border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-lg);
+  padding: 28px 32px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.4); margin-bottom: 22px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; }
+.hero p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card {
+  background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-md);
+}
+.section-title {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
+  font-size: 17px; font-weight: 700;
+}
+.section-title span {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--primary-light);
+  color: var(--primary); display: grid; place-items: center; font-weight: 700; font-size: 13px;
+}
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.search-row .field { flex: 1; min-width: 160px; }
+label { font-size: 12px; font-weight: 600; color: #cbd5e1; display: block; margin-bottom: 6px; }
+input, select {
+  width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  padding: 11px 14px; background: #0f172a; color: var(--text-main); font: inherit; font-size: 14px; outline: none;
+}
+input:focus, select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96,165,250,.2); }
+.btn {
+  border: 0; border-radius: var(--radius-md); padding: 12px 22px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .2s ease; white-space: nowrap;
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn.primary:disabled { opacity: .55; cursor: not-allowed; }
+.btn.secondary { background: #1e293b; color: #cbd5e1; border: 1px solid var(--border-color); }
+.btn.secondary:hover { border-color: #3b82f6; }
+.btn.ghost { background: transparent; color: #93c5fd; border: 1px solid rgba(96,165,250,.35); }
+.patient-list {
+  margin-top: 12px; max-height: 300px; overflow: auto; border: 1px solid var(--border-color);
+  border-radius: 12px; background: #0b1220; display: none;
+}
+.patient-list.open { display: block; }
+.patient-option {
+  width: 100%; border: 0; border-bottom: 1px solid rgba(148,163,184,.1); background: transparent;
+  color: #e2e8f0; padding: 12px 14px; text-align: left; cursor: pointer;
+}
+.patient-option:hover, .patient-option.active { background: #172033; }
+.patient-option-top { display: flex; justify-content: space-between; gap: 10px; }
+.patient-option-name { font-weight: 700; font-size: 13px; }
+.patient-option-id { color: #60a5fa; font-size: 11px; font-weight: 700; }
+.patient-option-meta { margin-top: 3px; color: #64748b; font-size: 11px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+}
+.badge.ok { background: var(--success-bg); color: #6ee7b7; border: 1px solid #065f46; }
+.assessment-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.assessment-pill {
+  border: 1px solid var(--border-color); background: #0f172a; color: #e2e8f0;
+  border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.assessment-pill.active, .assessment-pill:hover {
+  border-color: var(--primary); background: var(--primary-light); color: #93c5fd;
+}
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px 16px; }
+.field.full { grid-column: 1 / -1; }
+.readonly {
+  min-height: 42px; display: flex; align-items: center; padding: 10px 14px;
+  border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  background: #111827; color: #94a3b8; font-size: 13.5px; word-break: break-word;
+}
+.readonly.empty { color: #475569; font-style: italic; }
+.hint { font-size: 12px; color: var(--text-muted); margin: 0 0 14px; }
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.status {
+  margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-md); display: none; font-size: 13px;
+}
+.status.show.ok { display: block; background: var(--success-bg); color: #6ee7b7; border: 1px solid #065f46; }
+.status.show.error { display: block; background: var(--danger-bg); color: #fca5a5; border: 1px solid #991b1b; }
+.status.show.info { display: block; background: var(--primary-light); color: #93c5fd; border: 1px solid #1e3a8a; }
+.hidden { display: none !important; }
+.config-notice {
+  display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px;
+  background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3);
+  color: #fcd34d; font-size: 12px; line-height: 1.5;
+}
+.api-config { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 8px; }
+.api-config .field { flex: 1; min-width: 220px; }
+.db-status {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 650; border: 1px solid var(--border-color); background: #0f172a;
+}
+.db-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+.db-status.connected .dot { background: #42d89b; box-shadow: 0 0 0 4px rgba(66,216,155,.12); }
+.db-status.connected { color: #9cb8ad; border-color: rgba(78,211,153,.2); }
+.db-status.error { color: #fca5a5; border-color: rgba(248,113,113,.25); }
+.db-status.error .dot { background: #f87171; }
+
+/* Prediction dialog */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 10000; background: rgba(3,10,22,.82); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: min(560px, 96vw); max-height: 90vh; overflow: auto;
+  background: #0b1526; border: 1px solid rgba(79,150,255,.28); border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0,0,0,.45);
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 18px 20px; border-bottom: 1px solid rgba(148,163,184,.12);
+}
+.modal-header h2 { margin: 0; font-size: 18px; }
+.modal-close {
+  width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08);
+  color: #fff; font-size: 20px; cursor: pointer;
+}
+.modal-body { padding: 20px; }
+.score-ring { text-align: center; padding: 18px 0 8px; }
+.score-value { font-size: 42px; font-weight: 800; letter-spacing: -1px; }
+.score-band {
+  display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 999px;
+  font-weight: 700; font-size: 13px; letter-spacing: .04em;
+}
+.score-band.LOW { background: var(--success-bg); color: #6ee7b7; border: 1px solid #065f46; }
+.score-band.MODERATE { background: var(--warning-bg); color: #fcd34d; border: 1px solid #92400e; }
+.score-band.HIGH { background: var(--danger-bg); color: #fca5a5; border: 1px solid #991b1b; }
+.drivers { margin-top: 18px; }
+.drivers h3 { margin: 0 0 10px; font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
+.driver-row {
+  display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px;
+  background: #0f172a; border-radius: 9px; margin-bottom: 6px; font-size: 12px;
+  border: 1px solid rgba(148,163,184,.1);
+}
+.driver-row .up { color: #f87171; }
+.driver-row .down { color: #34d399; }
+.disclaimer {
+  margin-top: 16px; padding: 11px 13px; border-radius: 10px; background: rgba(251,191,36,.08);
+  border: 1px solid rgba(251,191,36,.25); color: #fcd34d; font-size: 11px; line-height: 1.5;
+}
+.group-title {
+  margin: 10px 0 4px; font-size: 12px; font-weight: 700; color: #60a5fa;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+@media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .top-nav { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand-area">
+    <div class="brand-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3v18"/><path d="M3 12h18"/><path d="M5 5l14 14"/><path d="M19 5L5 19"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">Oral Clinical Registry</div>
+      <div class="brand-subtitle">OSCC Risk Prediction</div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="patients.html" class="nav-link">View Patients</a>
+    <a href="registerpatients.html" class="nav-link">Register Patient</a>
+    <a href="oral_clinical_assessment.html" class="nav-link">Assessment</a>
+    <a href="prediction.html" class="nav-link active">Prediction</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>OSCC Risk Prediction</h1>
+    <p>Search registered patients from Supabase → load assessment (read-only) → send JSON to <code>/getdata</code> → fetch result from <code>/fetchprediction</code></p>
+  </div>
+
+  <div id="configNotice" class="config-notice">
+    Supabase configuration missing or invalid. Populate <code>config/config.js</code> with your project's
+    <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>. Demo search will still work without it.
+  </div>
+
+  <!-- API base URL (prediction model server) -->
+  <div class="card">
+    <h2 class="section-title"><span>0</span> Model API Endpoint</h2>
+    <p class="hint">Base URL of the Flask prediction API (no trailing slash). Leave empty to use the same origin.</p>
+    <div class="api-config">
+      <div class="field">
+        <label for="apiBase">API Base URL</label>
+        <input id="apiBase" type="url" placeholder="https://your-app.onrender.com" value="">
+      </div>
+      <button type="button" class="btn secondary" onclick="saveApiBase()">Save</button>
+      <button type="button" class="btn ghost" onclick="pingHealth()">Test /health</button>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div id="dbStatus" class="db-status"><span class="dot"></span><span id="dbStatusText">Supabase: checking…</span></div>
+    </div>
+    <div id="apiStatus" class="status"></div>
+  </div>
+
+  <!-- Search -->
+  <div class="card">
+    <h2 class="section-title"><span>1</span> Search Registered Patient</h2>
+    <p class="hint">Search by name, patient ID, phone, or Aadhaar. Data is loaded from the <b>patients</b> and <b>oral_clinical_assessments</b> tables via Supabase.</p>
+    <div class="search-row">
+      <div class="field">
+        <label for="searchBy">Search by</label>
+        <select id="searchBy">
+          <option value="all">Name / ID / Phone / Aadhaar</option>
+          <option value="patient_name">Name</option>
+          <option value="patient_id">Patient ID</option>
+          <option value="phone">Phone</option>
+          <option value="aadhaar">Aadhaar</option>
+        </select>
+      </div>
+      <div class="field" style="flex:2">
+        <label for="searchQuery">Query</label>
+        <input id="searchQuery" type="search" placeholder="Type name, patient ID, phone or Aadhaar…" autocomplete="off">
+      </div>
+      <button type="button" class="btn primary" onclick="runSearch()">Search</button>
+    </div>
+    <div id="patientList" class="patient-list"></div>
+    <div id="selectedBadge" class="badge ok hidden" style="margin-top:12px"></div>
+  </div>
+
+  <!-- Assessment chooser (multiple) -->
+  <div class="card hidden" id="assessmentChooserCard">
+    <h2 class="section-title"><span>2</span> Select Assessment</h2>
+    <p class="hint">This patient has multiple assessments. Choose one to load the clinical record.</p>
+    <div id="assessmentPills" class="assessment-pills"></div>
+  </div>
+
+  <!-- Read-only profile + clinical data -->
+  <div class="card hidden" id="profileCard">
+    <h2 class="section-title">
+      <span>3</span> Patient Profile &amp; Clinical Data
+      <span style="font-size:11px;font-weight:500;color:#64748b;margin-left:auto">Read-only · auto-fetched</span>
+    </h2>
+    <div id="profileMeta" style="margin-bottom:16px;font-size:12px;color:#94a3b8"></div>
+    <div class="grid" id="fieldsGrid"></div>
+    <div class="actions">
+      <button type="button" class="btn secondary" onclick="clearSelection()">Clear</button>
+      <button type="button" class="btn primary" id="predictBtn" onclick="runPrediction()" disabled>Predict OSCC Risk</button>
+    </div>
+    <div id="predictStatus" class="status"></div>
+  </div>
+
+</div>
+
+<!-- Prediction result dialog -->
+<div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Prediction Result</h2>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="score-ring">
+        <div id="resultScore" class="score-value">—</div>
+        <div id="resultBand" class="score-band LOW">—</div>
+      </div>
+      <div class="drivers">
+        <h3>Top contributing factors</h3>
+        <div id="resultDrivers"></div>
+      </div>
+      <div class="disclaimer" id="resultDisclaimer">
+        Decision-support prototype trained on SYNTHETIC data. Not a diagnosis. Biopsy/histopathology is required for confirmation.
+      </div>
+      <div style="margin-top:14px;text-align:right">
+        <button type="button" class="btn secondary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   SUPABASE INITIALIZATION FROM config/config.js
+========================================================= */
+let supabaseClient = null;
+
+function initSupabase() {
+  const config = window.CONFIG || {};
+  const url = config.SUPABASE_URL;
+  const key = config.SUPABASE_ANON_KEY;
+  const notice = document.getElementById('configNotice');
+  const statusEl = document.getElementById('dbStatus');
+  const statusText = document.getElementById('dbStatusText');
+
+  if (window.supabase && url && url.startsWith('http') && key && key !== 'YOUR_SUPABASE_ANON_KEY') {
+    supabaseClient = window.supabase.createClient(url, key);
+    if (notice) notice.style.display = 'none';
+    if (statusEl) {
+      statusEl.className = 'db-status connected';
+      statusText.textContent = 'Supabase: connected';
+    }
+    return true;
+  }
+
+  if (notice) notice.style.display = 'block';
+  if (statusEl) {
+    statusEl.className = 'db-status error';
+    statusText.textContent = 'Supabase: not configured (using demo fallback)';
+  }
+  return false;
+}
+
+/* =========================================================
+   DEMO FALLBACK (used only when Supabase is unavailable)
+========================================================= */
+const DEMO_PATIENTS = [
+  {
+    patient_id: "P-1001", patient_name: "Rahul Sharma", phone: "9876543210", aadhaar: "XXXX-XXXX-1234",
+    age: 48, sex: "Male", occupation: "Farmer", residence: "Rural", marital_status: "Married",
+    patient_location: "Nashik", religion: "Hindu",
+    assessments: [
+      {
+        assessment_id: "ASMT-20251201-1001", assessment_no: "01", date: "2025-12-01",
+        smoking: "Yes", cigarette_smoking: "Yes", bidi_smoking: "No", reverse_smoking: "No", electronic_cigarette: "No",
+        smoking_duration_years: 18, smoking_frequency_per_day: 12,
+        any_chewing_habits: "Yes", tobacco_chewing: "Yes", gutkha: "Yes", khaini: "No", snuff: "No", mawa: "No",
+        tooth_powder: "No", betel_nut_chewing: "Yes", betel_quid_consumption: "Yes",
+        alcohol: "Yes", alcohol_duration_years: 10, alcohol_frequency: "Weekly", alcohol_quantity: "60 Ml",
+        diabetes_mellitus: "No", hypertension: "Yes", hiv_infection: "No", tuberculosis: "No", bronchial_asthma: "No",
+        previous_oral_diseases: "Leukoplakia", other_systemic_diseases: "None",
+        pain_presence: "Yes", swelling: "Yes", burning_sensation: "Yes", bleeding_gums: "No",
+        ulcer_less_than_2_weeks: "No", ulcer_greater_than_2_weeks: "Yes",
+        lesion_location: "Left Buccal Mucosa", lesion_color: "White", lesion_shape: "Irregular",
+        lesion_surface_characteristics: "Rough", lesion_texture: "Indurated", lesion_extension: "Localized",
+        lesion_length_mm: 18, lesion_width_mm: 12, lesion_maximum_diameter_mm: 18, affected_teeth: "36 37",
+        halitosis: "Yes", mobility_of_associated_teeth: "No", loss_of_appetite: "Yes", weight_loss: "Yes",
+        inter_incisal_distance_mm: 28,
+        regional_lymph_node_palpability: "Yes", lymph_node_involvement: "Submandibular",
+        lymph_node_laterality: "Unilateral", regional_lymph_node_number: 2, regional_lymph_node_size_mm: 15,
+        regional_lymph_node_consistency: "Firm", regional_lymph_node_mobility: "Mobile",
+        regional_lymph_node_shape: "Oval", regional_lymph_node_tenderness: "Yes"
+      },
+      {
+        assessment_id: "ASMT-20251015-1001", assessment_no: "02", date: "2025-10-15",
+        smoking: "Yes", cigarette_smoking: "Yes", bidi_smoking: "No", reverse_smoking: "No", electronic_cigarette: "No",
+        smoking_duration_years: 17, smoking_frequency_per_day: 10,
+        any_chewing_habits: "Yes", tobacco_chewing: "Yes", gutkha: "No", khaini: "No", snuff: "No", mawa: "No",
+        tooth_powder: "No", betel_nut_chewing: "Yes", betel_quid_consumption: "No",
+        alcohol: "Yes", alcohol_duration_years: 9, alcohol_frequency: "Occasional", alcohol_quantity: "30 Ml",
+        diabetes_mellitus: "No", hypertension: "Yes", hiv_infection: "No", tuberculosis: "No", bronchial_asthma: "No",
+        previous_oral_diseases: "None", other_systemic_diseases: "None",
+        pain_presence: "No", swelling: "No", burning_sensation: "Yes", bleeding_gums: "No",
+        ulcer_less_than_2_weeks: "No", ulcer_greater_than_2_weeks: "No",
+        lesion_location: "None", lesion_color: "None", lesion_shape: "None",
+        lesion_surface_characteristics: "None", lesion_texture: "None", lesion_extension: "None",
+        lesion_length_mm: 0, lesion_width_mm: 0, lesion_maximum_diameter_mm: 0, affected_teeth: "",
+        halitosis: "No", mobility_of_associated_teeth: "No", loss_of_appetite: "No", weight_loss: "No",
+        inter_incisal_distance_mm: 34,
+        regional_lymph_node_palpability: "No", lymph_node_involvement: "None",
+        lymph_node_laterality: "None", regional_lymph_node_number: 0, regional_lymph_node_size_mm: 0,
+        regional_lymph_node_consistency: "None", regional_lymph_node_mobility: "None",
+        regional_lymph_node_shape: "None", regional_lymph_node_tenderness: "None"
+      }
+    ]
+  },
+  {
+    patient_id: "P-1002", patient_name: "Priya Patil", phone: "9123456780", aadhaar: "XXXX-XXXX-5678",
+    age: 36, sex: "Female", occupation: "Teacher", residence: "Urban", marital_status: "Married",
+    patient_location: "Pune", religion: "Hindu",
+    assessments: [{
+      assessment_id: "ASMT-20251120-1002", assessment_no: "01", date: "2025-11-20",
+      smoking: "No", cigarette_smoking: "No", bidi_smoking: "No", reverse_smoking: "No", electronic_cigarette: "No",
+      smoking_duration_years: 0, smoking_frequency_per_day: 0,
+      any_chewing_habits: "No", tobacco_chewing: "No", gutkha: "No", khaini: "No", snuff: "No", mawa: "No",
+      tooth_powder: "No", betel_nut_chewing: "No", betel_quid_consumption: "No",
+      alcohol: "No", alcohol_duration_years: 0, alcohol_frequency: "None", alcohol_quantity: "None",
+      diabetes_mellitus: "No", hypertension: "No", hiv_infection: "No", tuberculosis: "No", bronchial_asthma: "No",
+      previous_oral_diseases: "None", other_systemic_diseases: "None",
+      pain_presence: "No", swelling: "No", burning_sensation: "No", bleeding_gums: "No",
+      ulcer_less_than_2_weeks: "No", ulcer_greater_than_2_weeks: "No",
+      lesion_location: "None", lesion_color: "None", lesion_shape: "None",
+      lesion_surface_characteristics: "None", lesion_texture: "None", lesion_extension: "None",
+      lesion_length_mm: 0, lesion_width_mm: 0, lesion_maximum_diameter_mm: 0, affected_teeth: "",
+      halitosis: "No", mobility_of_associated_teeth: "No", loss_of_appetite: "No", weight_loss: "No",
+      inter_incisal_distance_mm: 42,
+      regional_lymph_node_palpability: "No", lymph_node_involvement: "None",
+      lymph_node_laterality: "None", regional_lymph_node_number: 0, regional_lymph_node_size_mm: 0,
+      regional_lymph_node_consistency: "None", regional_lymph_node_mobility: "None",
+      regional_lymph_node_shape: "None", regional_lymph_node_tenderness: "None"
+    }]
+  },
+  {
+    patient_id: "P-1003", patient_name: "Suresh Jadhav", phone: "9988776655", aadhaar: "XXXX-XXXX-9012",
+    age: 55, sex: "Male", occupation: "Labourer", residence: "Rural", marital_status: "Married",
+    patient_location: "Amravati", religion: "Hindu",
+    assessments: [{
+      assessment_id: "ASMT-20251205-1003", assessment_no: "01", date: "2025-12-05",
+      smoking: "Yes", cigarette_smoking: "No", bidi_smoking: "Yes", reverse_smoking: "No", electronic_cigarette: "No",
+      smoking_duration_years: 25, smoking_frequency_per_day: 20,
+      any_chewing_habits: "Yes", tobacco_chewing: "Yes", gutkha: "Yes", khaini: "Yes", snuff: "No", mawa: "Yes",
+      tooth_powder: "Danth Manjan", betel_nut_chewing: "Yes", betel_quid_consumption: "Yes",
+      alcohol: "Yes", alcohol_duration_years: 20, alcohol_frequency: "Daily", alcohol_quantity: "90 Ml+",
+      diabetes_mellitus: "Yes", hypertension: "Yes", hiv_infection: "No", tuberculosis: "No", bronchial_asthma: "No",
+      previous_oral_diseases: "OSMF", other_systemic_diseases: "None",
+      pain_presence: "Yes", swelling: "Yes", burning_sensation: "Yes", bleeding_gums: "Yes",
+      ulcer_less_than_2_weeks: "No", ulcer_greater_than_2_weeks: "Yes",
+      lesion_location: "Tongue", lesion_color: "Red-White", lesion_shape: "Ill-defined",
+      lesion_surface_characteristics: "Ulcerated", lesion_texture: "Indurated", lesion_extension: "Regional",
+      lesion_length_mm: 28, lesion_width_mm: 22, lesion_maximum_diameter_mm: 28, affected_teeth: "46 47 48",
+      halitosis: "Yes", mobility_of_associated_teeth: "Yes", loss_of_appetite: "Yes", weight_loss: "Yes",
+      inter_incisal_distance_mm: 18,
+      regional_lymph_node_palpability: "Yes", lymph_node_involvement: "Multiple",
+      lymph_node_laterality: "Bilateral", regional_lymph_node_number: 4, regional_lymph_node_size_mm: 22,
+      regional_lymph_node_consistency: "Hard", regional_lymph_node_mobility: "Fixed",
+      regional_lymph_node_shape: "Round", regional_lymph_node_tenderness: "Yes"
+    }]
+  }
+];
+
+const FIELD_GROUPS = [
+  { title: "Demographics", keys: [
+    ["patient_id","Patient ID"],["patient_name","Patient Name"],["age","Age"],["sex","Sex"],
+    ["occupation","Occupation"],["residence","Residence"],["marital_status","Marital Status"],
+    ["patient_location","Location"],["phone","Phone"],["aadhaar","Aadhaar"]
+  ]},
+  { title: "Habits", keys: [
+    ["smoking","Smoking"],["cigarette_smoking","Cigarette"],["bidi_smoking","Bidi"],
+    ["smoking_duration_years","Smoking Duration (yrs)"],["smoking_frequency_per_day","Smokes / day"],
+    ["any_chewing_habits","Any Chewing"],["tobacco_chewing","Tobacco Chewing"],["gutkha","Gutkha"],
+    ["khaini","Khaini"],["mawa","Mawa"],["betel_nut_chewing","Betel Nut"],["betel_quid_consumption","Betel Quid"],
+    ["tooth_powder","Tooth Powder"],["alcohol","Alcohol"],["alcohol_duration_years","Alcohol Duration"],
+    ["alcohol_frequency","Alcohol Frequency"],["alcohol_quantity","Alcohol Quantity"]
+  ]},
+  { title: "Medical History", keys: [
+    ["diabetes_mellitus","Diabetes"],["hypertension","Hypertension"],["hiv_infection","HIV"],
+    ["tuberculosis","TB"],["bronchial_asthma","Asthma"],["previous_oral_diseases","Previous Oral Disease"],
+    ["other_systemic_diseases","Other Systemic"]
+  ]},
+  { title: "Symptoms & Lesion", keys: [
+    ["pain_presence","Pain"],["swelling","Swelling"],["burning_sensation","Burning Sensation"],
+    ["bleeding_gums","Bleeding Gums"],["ulcer_less_than_2_weeks","Ulcer < 2 weeks"],
+    ["ulcer_greater_than_2_weeks","Ulcer > 2 weeks"],["lesion_location","Lesion Location"],
+    ["lesion_color","Lesion Color"],["lesion_shape","Lesion Shape"],
+    ["lesion_surface_characteristics","Surface"],["lesion_texture","Texture"],
+    ["lesion_extension","Extension"],["lesion_length_mm","Length (mm)"],
+    ["lesion_width_mm","Width (mm)"],["lesion_maximum_diameter_mm","Max Diameter (mm)"],
+    ["affected_teeth","Affected Teeth"],["halitosis","Halitosis"],
+    ["mobility_of_associated_teeth","Tooth Mobility"],["loss_of_appetite","Loss of Appetite"],
+    ["weight_loss","Weight Loss"]
+  ]},
+  { title: "Mouth Opening & Lymph Nodes", keys: [
+    ["inter_incisal_distance_mm","Inter-incisal Distance (mm)"],
+    ["regional_lymph_node_palpability","LN Palpable"],["lymph_node_involvement","LN Involvement"],
+    ["lymph_node_laterality","LN Laterality"],["regional_lymph_node_number","LN Number"],
+    ["regional_lymph_node_size_mm","LN Size (mm)"],["regional_lymph_node_consistency","LN Consistency"],
+    ["regional_lymph_node_mobility","LN Mobility"],["regional_lymph_node_shape","LN Shape"],
+    ["regional_lymph_node_tenderness","LN Tenderness"]
+  ]}
+];
+
+let selectedPatient = null;
+let selectedAssessment = null;
+let currentSessionId = null;
+
+/* =========================================================
+   HELPERS
+========================================================= */
+function $(id) { return document.getElementById(id); }
+
+function getApiBase() {
+  const saved = localStorage.getItem("oscc_api_base");
+  if (saved) return saved.replace(/\/$/, "");
+  return window.location.origin;
+}
+
+function saveApiBase() {
+  const v = $("apiBase").value.trim().replace(/\/$/, "");
+  localStorage.setItem("oscc_api_base", v);
+  showStatus("apiStatus", "API base saved: " + (v || "(same origin)"), "ok");
+}
+
+async function pingHealth() {
+  const base = getApiBase();
+  showStatus("apiStatus", "Pinging " + base + "/health …", "info");
+  try {
+    const r = await fetch(base + "/health");
+    const j = await r.json();
+    showStatus("apiStatus", "OK — " + JSON.stringify(j), "ok");
+  } catch (e) {
+    showStatus("apiStatus", "Failed: " + e.message, "error");
+  }
+}
+
+function showStatus(id, text, type) {
+  const el = $(id);
+  if (!el) return;
+  el.className = "status show " + type;
+  el.textContent = text;
+}
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+  }[c]));
+}
+
+/* =========================================================
+   SEARCH — Supabase first, demo fallback
+========================================================= */
+async function runSearch() {
+  const q = $("searchQuery").value.trim();
+  const by = $("searchBy").value;
+
+  if (supabaseClient) {
+    await liveSearch(q, by);
+  } else {
+    demoSearch(q, by);
+  }
+}
+
+function demoSearch(q, by) {
+  const ql = q.toLowerCase();
+  const results = DEMO_PATIENTS.filter(p => {
+    const hay = {
+      patient_name: p.patient_name,
+      patient_id: p.patient_id,
+      phone: p.phone,
+      aadhaar: p.aadhaar,
+      all: [p.patient_name, p.patient_id, p.phone, p.aadhaar].join(" ")
+    };
+    const target = String(hay[by] || hay.all || "").toLowerCase();
+    return !ql || target.includes(ql);
+  });
+  renderPatientList(results);
+}
+
+async function liveSearch(q, by) {
+  const list = $("patientList");
+  list.innerHTML = '<div class="patient-option">Loading from Supabase…</div>';
+  list.classList.add("open");
+
+  try {
+    let query = supabaseClient.from("patients").select("*").limit(80);
+
+    if (q) {
+      if (by === "patient_id") query = query.ilike("patient_id", `%${q}%`);
+      else if (by === "patient_name") query = query.ilike("patient_name", `%${q}%`);
+      else if (by === "phone") query = query.ilike("phone", `%${q}%`);
+      else if (by === "aadhaar") query = query.or(`aadhaar.ilike.%${q}%,aadhar.ilike.%${q}%`);
+      else {
+        // broad search across common columns
+        query = query.or(
+          `patient_name.ilike.%${q}%,patient_id.ilike.%${q}%,phone.ilike.%${q}%,aadhaar.ilike.%${q}%`
+        );
+      }
+    }
+
+    const { data, error } = await query.order("patient_id", { ascending: true });
+    if (error) throw error;
+
+    const patients = [];
+    for (const p of (data || [])) {
+      // Prefer oral_clinical_assessments; also try assessments join by patient_id
+      let assessments = [];
+      const { data: clinical, error: cErr } = await supabaseClient
+        .from("oral_clinical_assessments")
+        .select("*")
+        .eq("patient_id", p.patient_id)
+        .order("created_at", { ascending: false });
+
+      if (!cErr && clinical && clinical.length) {
+        assessments = clinical;
+      } else {
+        // fallback: assessments table metadata only
+        const { data: meta } = await supabaseClient
+          .from("assessments")
+          .select("*")
+          .eq("patient_id", p.patient_id)
+          .order("timestamp", { ascending: false });
+        assessments = meta || [];
+      }
+
+      patients.push({ ...p, assessments });
+    }
+
+    renderPatientList(patients);
+  } catch (e) {
+    console.error(e);
+    list.innerHTML = `<div class="patient-option">Supabase error: ${esc(e.message)}. Falling back to demo…</div>`;
+    setTimeout(() => demoSearch(q, by), 800);
+  }
+}
+
+function renderPatientList(patients) {
+  const list = $("patientList");
+  if (!patients.length) {
+    list.innerHTML = '<div class="patient-option">No registered patient found.</div>';
+    list.classList.add("open");
+    return;
+  }
+  list.innerHTML = patients.map((p, i) => `
+    <button type="button" class="patient-option" data-idx="${i}">
+      <div class="patient-option-top">
+        <span class="patient-option-name">${esc(p.patient_name || "Unnamed")}</span>
+        <span class="patient-option-id">${esc(p.patient_id || "")}</span>
+      </div>
+      <div class="patient-option-meta">
+        ${esc(p.phone || p.aadhaar || "—")} · Age ${esc(p.age ?? "—")} · ${esc(p.sex || "—")}
+        · ${(p.assessments || []).length} assessment(s)
+      </div>
+    </button>
+  `).join("");
+  list.classList.add("open");
+  list.querySelectorAll(".patient-option[data-idx]").forEach(btn => {
+    btn.addEventListener("click", () => selectPatient(patients[Number(btn.dataset.idx)]));
+  });
+}
+
+function selectPatient(patient) {
+  selectedPatient = patient;
+  $("patientList").classList.remove("open");
+  $("selectedBadge").classList.remove("hidden");
+  $("selectedBadge").textContent = `✓ ${patient.patient_name || ""} (${patient.patient_id || ""})`;
+  $("searchQuery").value = `${patient.patient_id || ""} — ${patient.patient_name || ""}`;
+
+  const assessments = patient.assessments || [];
+  if (assessments.length > 1) {
+    $("assessmentChooserCard").classList.remove("hidden");
+    $("assessmentPills").innerHTML = assessments.map((a, i) => {
+      const label = a.assessment_id || a.assessment_no || ("Assessment " + (i + 1));
+      const date = a.date || (a.created_at ? String(a.created_at).slice(0, 10) : "") || (a.timestamp ? String(a.timestamp).slice(0, 10) : "");
+      return `<button type="button" class="assessment-pill" data-i="${i}">${esc(label)}${date ? " · " + esc(date) : ""}</button>`;
+    }).join("");
+    $("assessmentPills").querySelectorAll(".assessment-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $("assessmentPills").querySelectorAll(".assessment-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadAssessment(assessments[Number(btn.dataset.i)]);
+      });
+    });
+    $("assessmentPills").querySelector(".assessment-pill")?.click();
+  } else if (assessments.length === 1) {
+    $("assessmentChooserCard").classList.add("hidden");
+    loadAssessment(assessments[0]);
+  } else {
+    $("assessmentChooserCard").classList.add("hidden");
+    loadAssessment({});
+    showStatus("predictStatus", "Patient has no clinical assessments yet. Profile only.", "info");
+  }
+}
+
+function loadAssessment(assessment) {
+  selectedAssessment = assessment;
+  const merged = { ...selectedPatient, ...assessment };
+
+  // Keep demographics from patient row (not overwritten by empty assessment fields)
+  ["patient_id","patient_name","age","sex","occupation","residence","marital_status",
+   "patient_location","phone","aadhaar","aadhar","religion","address"].forEach(k => {
+    if (selectedPatient[k] != null && selectedPatient[k] !== "") merged[k] = selectedPatient[k];
+  });
+  // Normalize aadhaar key
+  if (!merged.aadhaar && merged.aadhar) merged.aadhaar = merged.aadhar;
+
+  $("profileCard").classList.remove("hidden");
+  $("profileMeta").textContent =
+    `Assessment: ${merged.assessment_id || merged.assessment_no || "—"} · Date: ${merged.date || (merged.created_at ? String(merged.created_at).slice(0,10) : "—")}`;
+
+  const grid = $("fieldsGrid");
+  grid.innerHTML = "";
+  FIELD_GROUPS.forEach(group => {
+    const title = document.createElement("div");
+    title.className = "field full";
+    title.innerHTML = `<div class="group-title">${group.title}</div>`;
+    grid.appendChild(title);
+    group.keys.forEach(([key, label]) => {
+      const val = merged[key];
+      const display = (val === null || val === undefined || val === "") ? "—" : String(val);
+      const div = document.createElement("div");
+      div.className = "field";
+      div.innerHTML = `<label>${label}</label><div class="readonly ${display === "—" ? "empty" : ""}">${esc(display)}</div>`;
+      grid.appendChild(div);
+    });
+  });
+
+  $("predictBtn").disabled = false;
+  window._currentPayload = merged;
+  showStatus("predictStatus", "Assessment loaded (read-only). Click Predict to send full JSON to the model.", "info");
+}
+
+function clearSelection() {
+  selectedPatient = null;
+  selectedAssessment = null;
+  window._currentPayload = null;
+  $("selectedBadge").classList.add("hidden");
+  $("assessmentChooserCard").classList.add("hidden");
+  $("profileCard").classList.add("hidden");
+  $("predictBtn").disabled = true;
+  $("predictStatus").className = "status";
+  $("searchQuery").value = "";
+  $("patientList").classList.remove("open");
+}
+
+/* =========================================================
+   PREDICTION: POST /getdata  →  GET /fetchprediction
+========================================================= */
+async function runPrediction() {
+  const payload = window._currentPayload;
+  if (!payload) return;
+
+  const btn = $("predictBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  showStatus("predictStatus", "POST /getdata — sending full clinical JSON to model…", "info");
+
+  const base = getApiBase();
+  currentSessionId = "sess-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+
+  // Strip UI-only / heavy fields that the model does not need
+  const body = { ...payload };
+  delete body.assessments;
+  delete body.lesion_image;
+  if (body.lesion_image instanceof File) delete body.lesion_image;
+
+  try {
+    const sendRes = await fetch(base + "/getdata?session_id=" + encodeURIComponent(currentSessionId), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Session-Id": currentSessionId
+      },
+      body: JSON.stringify(body)
+    });
+    const sendJson = await sendRes.json();
+    if (!sendRes.ok) throw new Error(sendJson.error || "getdata failed");
+
+    showStatus(
+      "predictStatus",
+      `Model ran · band=${sendJson.band} · score=${sendJson.score_pct}% — fetching full result…`,
+      "info"
+    );
+    btn.textContent = "Fetching…";
+
+    const fetchRes = await fetch(
+      base + "/fetchprediction?session_id=" + encodeURIComponent(currentSessionId)
+    );
+    const pred = await fetchRes.json();
+    if (!fetchRes.ok) throw new Error(pred.error || "fetchprediction failed");
+
+    showPredictionDialog(pred);
+    showStatus(
+      "predictStatus",
+      `Prediction ready · ${pred.band} · ${pred.score_pct}% (session ${pred.session_id})`,
+      "ok"
+    );
+  } catch (e) {
+    showStatus("predictStatus", "Error: " + e.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Predict OSCC Risk";
+  }
+}
+
+function showPredictionDialog(pred) {
+  const pct = pred.score_pct != null ? pred.score_pct : (Number(pred.score) * 100).toFixed(1);
+  $("resultScore").textContent = pct + "%";
+  $("resultScore").style.color =
+    pred.band === "HIGH" ? "#f87171" : pred.band === "MODERATE" ? "#fbbf24" : "#34d399";
+
+  const bandEl = $("resultBand");
+  bandEl.textContent = (pred.band || "LOW") + " RISK";
+  bandEl.className = "score-band " + (pred.band || "LOW");
+
+  const drivers = pred.drivers || [];
+  $("resultDrivers").innerHTML = drivers.length
+    ? drivers.map(d => `
+        <div class="driver-row">
+          <span>${esc(d.factor)}</span>
+          <span class="${d.effect && String(d.effect).includes("raises") ? "up" : "down"}">
+            ${esc(d.effect)} · ${esc(d.impact_pts)} pts
+          </span>
+        </div>`).join("")
+    : "<div class='driver-row'><span>No factor breakdown available</span></div>";
+
+  if (pred.disclaimer) $("resultDisclaimer").textContent = pred.disclaimer;
+  $("resultModal").classList.add("open");
+}
+
+function closeModal() {
+  $("resultModal").classList.remove("open");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+$("resultModal").addEventListener("click", e => {
+  if (e.target === $("resultModal")) closeModal();
+});
+$("searchQuery").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); runSearch(); }
+});
+
+/* =========================================================
+   BOOT
+========================================================= */
+window.addEventListener("DOMContentLoaded", () => {
+  initSupabase();
+  $("apiBase").value = localStorage.getItem("oscc_api_base") || getApiBase();
+});
+</script>
+
+</body>
+</html>
