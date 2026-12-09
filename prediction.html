@@ -1075,6 +1075,7 @@ async function storePrediction() {
   const p = selectedPatient || window._currentPayload || {};
   const a = selectedAssessment || window._currentPayload || {};
   const assessmentId = a.assessment_id || a.opd_number || a.assessment_no || null;
+  const assessmentNo = a.assessment_no || a.assessment_id || a.opd_number || "01";
 
   if (!p.patient_id || !assessmentId) {
     showStatus("predictStatus", "Missing patient ID or assessment ID for storing prediction.", "error");
@@ -1094,7 +1095,7 @@ async function storePrediction() {
       patient_id: p.patient_id,
       patient_name: p.patient_name || null,
       assessment_id: assessmentId,
-      assessment_no: a.assessment_no || null,
+      assessment_no: String(assessmentNo),
       risk_probability: numericScore
     };
 
