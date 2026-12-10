@@ -58,9 +58,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* =========================================================
-   HEADER
-========================================================= */
 .top-nav {
   max-width: 1280px;
   margin: 0 auto;
@@ -138,10 +135,6 @@ body {
   border-color: var(--border-light);
 }
 
-.nav-link.active svg {
-  color: var(--accent);
-}
-
 @media (max-width: 900px) {
   .top-nav {
     flex-direction: column;
@@ -167,9 +160,6 @@ body {
   }
 }
 
-/* =========================================================
-   LAYOUT & CARDS
-========================================================= */
 .container {
   max-width: 1180px;
   margin: 28px auto 64px;
@@ -286,9 +276,6 @@ body {
   flex-shrink: 0;
 }
 
-/* =========================================================
-   PATIENT SEARCH & SELECTION
-========================================================= */
 .search-row {
   display: flex;
   gap: 12px;
@@ -436,7 +423,7 @@ input:focus, select:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .assessment-pill {
@@ -459,9 +446,34 @@ input:focus, select:focus {
   color: #93c5fd;
 }
 
-/* =========================================================
-   SCORES & COMBINED PROBABILITY GRID
-========================================================= */
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mini-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.mini-stat-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mini-stat-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-top: 4px;
+}
+
 .score-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -477,7 +489,7 @@ input:focus, select:focus {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .score-box.combined {
@@ -499,11 +511,38 @@ input:focus, select:focus {
   font-weight: 800;
   color: #ffffff;
   line-height: 1.1;
+  margin-top: 6px;
 }
 
 .score-sub {
   font-size: 12px;
   color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.pred-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.pred-pill.cancer {
+  background: var(--danger-bg);
+  color: #fca5a5;
+  border-color: var(--danger-border);
+}
+
+.pred-pill.non-cancer {
+  background: var(--success-bg);
+  color: #6ee7b7;
+  border-color: var(--success-border);
 }
 
 .progress-track {
@@ -512,7 +551,6 @@ input:focus, select:focus {
   border-radius: 999px;
   background: #1a2438;
   overflow: hidden;
-  margin-top: 4px;
 }
 
 .progress-fill {
@@ -523,42 +561,37 @@ input:focus, select:focus {
   transition: width 0.35s ease, background 0.25s ease;
 }
 
-.manual-override-row {
+.summary-predictions-bar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.pred-summary-card {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 12px;
-  margin-bottom: 20px;
-  align-items: end;
+  padding: 14px 16px;
 }
 
-.override-note {
-  grid-column: 1 / -1;
-  font-size: 12px;
+.pred-summary-card .k {
+  font-size: 11.5px;
   color: var(--text-muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  margin-bottom: 4px;
 }
 
-/* =========================================================
-   BIOPSY RECOMMENDATION BANNER
-========================================================= */
+.pred-summary-card .v {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
 .decision-banner {
   border-radius: 14px;
   padding: 20px 22px;
   border: 1px solid var(--border);
   background: var(--surface-2);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
 }
 
 .decision-banner.biopsy-yes {
@@ -614,7 +647,7 @@ input:focus, select:focus {
 .decision-desc {
   font-size: 13px;
   color: #e2e8f0;
-  max-width: 720px;
+  max-width: 760px;
 }
 
 .criteria-list {
@@ -628,9 +661,6 @@ input:focus, select:focus {
   margin-bottom: 4px;
 }
 
-/* =========================================================
-   BUTTONS & STATUS
-========================================================= */
 .btn {
   border: 0;
   border-radius: var(--radius-md);
@@ -649,15 +679,6 @@ input:focus, select:focus {
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
 }
 
 .btn-success {
@@ -717,33 +738,6 @@ input:focus, select:focus {
   border: 1px solid var(--danger-border);
 }
 
-.clinical-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.mini-stat {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.mini-stat-label {
-  font-size: 11px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.mini-stat-val {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #f8fafc;
-  margin-top: 4px;
-}
-
 .disclaimer {
   margin-top: 18px;
   padding: 12px 14px;
@@ -760,7 +754,7 @@ input:focus, select:focus {
 
 @media (max-width: 860px) {
   .score-grid,
-  .manual-override-row {
+  .summary-predictions-bar {
     grid-template-columns: 1fr;
   }
   .clinical-grid {
@@ -812,7 +806,7 @@ input:focus, select:focus {
   <section class="hero">
     <div>
       <h1>Combined OSCC Probability &amp; Biopsy Suggestion</h1>
-      <p>Select a patient first to load stored image and clinical risk scores and compute a combined biopsy recommendation.</p>
+      <p>Select a patient first to load stored image and clinical risk scores from <code>oral_image_predictions</code> and compute a combined biopsy recommendation.</p>
     </div>
     <div id="dbStatusPill" class="db-pill">
       <span class="dot"></span>
@@ -869,19 +863,35 @@ input:focus, select:focus {
     </div>
   </section>
 
-  <!-- STEP 2: COMBINED PROBABILITY & BIOPSY SUGGESTION -->
+  <!-- STEP 2: PREDICTIONS & BIOPSY SUGGESTION -->
   <section id="decisionCard" class="card hidden">
-    <h2 class="section-title"><span class="step-badge">2</span> Stored Scores &amp; Biopsy Recommendation</h2>
+    <h2 class="section-title"><span class="step-badge">2</span> Image Prediction, Risk Prediction &amp; Final Biopsy Suggestion</h2>
 
-    <div id="clinicalSnapshot" class="clinical-grid" style="margin-bottom: 20px;"></div>
+    <div id="clinicalSnapshot" class="clinical-grid"></div>
+
+    <div class="summary-predictions-bar">
+      <div class="pred-summary-card">
+        <div class="k">Image Prediction</div>
+        <div id="imgPredSummary" class="v">—</div>
+      </div>
+      <div class="pred-summary-card">
+        <div class="k">Risk Prediction</div>
+        <div id="riskPredSummary" class="v">—</div>
+      </div>
+      <div class="pred-summary-card">
+        <div class="k">Final Combined Prediction</div>
+        <div id="finalPredSummary" class="v">—</div>
+      </div>
+    </div>
 
     <div class="score-grid">
       <div class="score-box">
         <div>
-          <div class="score-label">Stored Image Probability</div>
+          <div class="score-label">Image Cancer Probability</div>
           <div id="imageScoreVal" class="score-num">—</div>
           <div id="imageScoreSource" class="score-sub">Awaiting stored image score</div>
         </div>
+        <span id="imageCategoryBadge" class="pred-pill">—</span>
         <div class="progress-track">
           <div id="imageBar" class="progress-fill" style="background: #38bdf8;"></div>
         </div>
@@ -889,10 +899,11 @@ input:focus, select:focus {
 
       <div class="score-box">
         <div>
-          <div class="score-label">Stored Risk Prediction Score</div>
+          <div class="score-label">Clinical Risk Probability</div>
           <div id="riskScoreVal" class="score-num">—</div>
           <div id="riskScoreSource" class="score-sub">Awaiting stored risk score</div>
         </div>
+        <span id="riskBandBadge" class="pred-pill">—</span>
         <div class="progress-track">
           <div id="riskBar" class="progress-fill" style="background: #a78bfa;"></div>
         </div>
@@ -904,31 +915,10 @@ input:focus, select:focus {
           <div id="combinedScoreVal" class="score-num">—</div>
           <div id="combinedFormulaText" class="score-sub">Weighted fusion of image &amp; risk scores</div>
         </div>
+        <span id="combinedBandBadge" class="pred-pill">—</span>
         <div class="progress-track">
           <div id="combinedBar" class="progress-fill"></div>
         </div>
-      </div>
-    </div>
-
-    <div class="manual-override-row">
-      <div class="field">
-        <label for="imageWeightInput">Image Weight (%)</label>
-        <input id="imageWeightInput" type="number" min="0" max="100" step="5" value="50">
-      </div>
-
-      <div class="field">
-        <label for="biopsyThresholdInput">Biopsy Threshold (%)</label>
-        <input id="biopsyThresholdInput" type="number" min="5" max="95" step="1" value="50">
-      </div>
-
-      <div class="field">
-        <label for="manualScoreInput">Score Input Override (Optional 0–100%)</label>
-        <input id="manualScoreInput" type="number" min="0" max="100" step="0.1" placeholder="Leave blank to use stored scores">
-      </div>
-
-      <div class="override-note">
-        <span id="riskWeightLabel">Clinical Risk Weight: 50% · Combined = (Image × 50%) + (Risk × 50%)</span>
-        <button type="button" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="clearOverrides()">Reset Weights &amp; Override</button>
       </div>
     </div>
 
@@ -942,8 +932,8 @@ input:focus, select:focus {
     </div>
 
     <div class="actions-row">
-      <button type="button" class="btn btn-secondary" onclick="recalculateAndRender()">Recalculate</button>
-      <button type="button" id="saveDecisionBtn" class="btn btn-success" onclick="saveCombinedDecision()">Save Combined Result</button>
+      <button type="button" class="btn btn-secondary" onclick="recalculateAndRender()">Refresh Evaluation</button>
+      <button type="button" id="saveDecisionBtn" class="btn btn-success" onclick="saveCombinedDecision()">Store Combined Result</button>
     </div>
 
     <div id="statusBox" class="status-msg"></div>
@@ -955,8 +945,13 @@ input:focus, select:focus {
 </main>
 
 <script>
-const PREDICTION_TABLE = "oral_image_predictions";
-const IMAGE_PRED_TABLE = "image_predictions";
+const ORAL_PRED_TABLE = "oral_image_predictions";
+
+// Fixed internal weights & biopsy decision thresholds (not exposed in UI)
+const IMAGE_WEIGHT = 0.55;
+const RISK_WEIGHT = 0.45;
+const BIOPSY_THRESHOLD = 0.50;
+const BORDERLINE_THRESHOLD = 0.35;
 
 let supabaseClient = null;
 let allPatients = [];
@@ -964,6 +959,8 @@ let selectedPatient = null;
 let selectedAssessment = null;
 let loadedScores = {
   imageProb: null,
+  imageCategory: null,
+  imageResponse: null,
   imageSource: "Not found in stored records",
   riskProb: null,
   riskSource: "Not found in stored records"
@@ -987,8 +984,10 @@ const DEMO_DATA = [
         ulcer_greater_than_2_weeks: "Yes",
         tobacco_chewing: "Yes",
         smoking: "Yes",
-        stored_image_probability: 0.78,
-        stored_risk_probability: 0.71
+        demo_image_prob: 0.78,
+        demo_image_category: "Cancer",
+        demo_image_response: 1,
+        demo_risk_prob: 0.71
       }
     ]
   },
@@ -1009,8 +1008,10 @@ const DEMO_DATA = [
         ulcer_greater_than_2_weeks: "No",
         tobacco_chewing: "No",
         smoking: "No",
-        stored_image_probability: 0.14,
-        stored_risk_probability: 0.19
+        demo_image_prob: 0.14,
+        demo_image_category: "Non-Cancer",
+        demo_image_response: 0,
+        demo_risk_prob: 0.19
       }
     ]
   },
@@ -1031,8 +1032,10 @@ const DEMO_DATA = [
         ulcer_greater_than_2_weeks: "Yes",
         tobacco_chewing: "Yes",
         smoking: "Yes",
-        stored_image_probability: 0.62,
-        stored_risk_probability: 0.44
+        demo_image_prob: 0.62,
+        demo_image_category: "Cancer",
+        demo_image_response: 1,
+        demo_risk_prob: 0.44
       }
     ]
   }
@@ -1068,7 +1071,15 @@ function normalizeProb(raw) {
   if (raw === null || raw === undefined || raw === "") return null;
   const num = Number(raw);
   if (!Number.isFinite(num)) return null;
-  return num > 1 ? Math.min(1, Math.max(0, num / 100)) : Math.min(1, Math.max(0, num));
+  const val = num > 1 ? num / 100 : num;
+  return Math.min(1, Math.max(0, val));
+}
+
+function getRiskLabel(prob) {
+  if (prob === null) return "Pending";
+  if (prob >= 0.65) return "High Risk";
+  if (prob >= 0.35) return "Moderate Risk";
+  return "Low Risk";
 }
 
 function initSupabase() {
@@ -1076,7 +1087,13 @@ function initSupabase() {
   const pill = $("dbStatusPill");
   const text = $("dbStatusText");
 
-  if (window.supabase && cfg.SUPABASE_URL && cfg.SUPABASE_URL.startsWith("http") && cfg.SUPABASE_ANON_KEY && cfg.SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY") {
+  if (
+    window.supabase &&
+    cfg.SUPABASE_URL &&
+    cfg.SUPABASE_URL.startsWith("http") &&
+    cfg.SUPABASE_ANON_KEY &&
+    cfg.SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
+  ) {
     supabaseClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
     pill.className = "db-pill ok";
     text.textContent = "Supabase Connected";
@@ -1280,124 +1297,111 @@ async function chooseAssessment(assessment) {
 
 async function loadStoredScores(patient, assessment) {
   loadedScores = {
-    imageProb: normalizeProb(assessment.stored_image_probability ?? assessment.image_probability),
-    imageSource: assessment.stored_image_probability != null ? "Assessment record" : "Not found in stored records",
-    riskProb: normalizeProb(assessment.stored_risk_probability ?? assessment.risk_probability),
-    riskSource: assessment.stored_risk_probability != null ? "Assessment record" : "Not found in stored records"
+    imageProb: normalizeProb(assessment.demo_image_prob),
+    imageCategory: assessment.demo_image_category || null,
+    imageResponse: assessment.demo_image_response ?? null,
+    imageSource: assessment.demo_image_prob != null ? "Demo record" : "Not found in oral_image_predictions",
+    riskProb: normalizeProb(assessment.demo_risk_prob),
+    riskSource: assessment.demo_risk_prob != null ? "Demo record" : "Not found in oral_image_predictions"
   };
 
   if (!supabaseClient || !patient?.patient_id) {
-    if (loadedScores.imageProb !== null) loadedScores.imageSource = "Local demo record";
-    if (loadedScores.riskProb !== null) loadedScores.riskSource = "Local demo record";
     return;
   }
 
   try {
-    const { data: predRows } = await supabaseClient
-      .from(PREDICTION_TABLE)
+    const { data: rows, error } = await supabaseClient
+      .from(ORAL_PRED_TABLE)
       .select("*")
-      .eq("patient_id", patient.patient_id);
+      .eq("patient_id", patient.patient_id)
+      .order("updated_at", { ascending: false });
 
-    if (Array.isArray(predRows) && predRows.length) {
-      const targetId = assessment.assessment_id || assessment.opd_number || assessment.assessment_no;
-      const matched = targetId
-        ? (predRows.find(r => String(r.assessment_id || "") === String(targetId)) || predRows[0])
-        : predRows[0];
-
-      const riskCandidate = normalizeProb(
-        matched.risk_probability ?? matched.risk_score ?? matched.clinical_risk_probability
-      );
-      if (riskCandidate !== null) {
-        loadedScores.riskProb = riskCandidate;
-        loadedScores.riskSource = `${PREDICTION_TABLE} (${matched.assessment_id || "latest"})`;
-      }
-
-      const imgCandidate = normalizeProb(
-        matched.image_probability ?? matched.oscc_probability ?? matched.lesion_probability ?? matched.probability ?? matched.confidence
-      );
-      if (imgCandidate !== null) {
-        loadedScores.imageProb = imgCandidate;
-        loadedScores.imageSource = `${PREDICTION_TABLE} (${matched.assessment_id || "latest"})`;
-      }
+    if (error) {
+      console.error("oral_image_predictions query error:", error);
+      return;
     }
 
-    if (loadedScores.imageProb === null) {
-      const { data: imgRows, error: imgErr } = await supabaseClient
-        .from(IMAGE_PRED_TABLE)
-        .select("*")
-        .eq("patient_id", patient.patient_id);
+    if (Array.isArray(rows) && rows.length > 0) {
+      const targetId = assessment.assessment_id || assessment.opd_number || assessment.assessment_no;
+      const matched = targetId
+        ? (rows.find(r => String(r.assessment_id || "") === String(targetId)) || rows[0])
+        : rows[0];
 
-      if (!imgErr && Array.isArray(imgRows) && imgRows.length) {
-        const targetId = assessment.assessment_id || assessment.opd_number || assessment.assessment_no;
-        const matchedImg = targetId
-          ? (imgRows.find(r => String(r.assessment_id || "") === String(targetId)) || imgRows[0])
-          : imgRows[0];
+      const imgProb = normalizeProb(matched.image_cancer_probability);
+      if (imgProb !== null) {
+        loadedScores.imageProb = imgProb;
+        loadedScores.imageSource = `${ORAL_PRED_TABLE} (${matched.assessment_id || "record"})`;
+      }
 
-        const prob = normalizeProb(
-          matchedImg.image_probability ?? matchedImg.oscc_probability ?? matchedImg.probability ?? matchedImg.risk_probability ?? matchedImg.confidence
-        );
-        if (prob !== null) {
-          loadedScores.imageProb = prob;
-          loadedScores.imageSource = `${IMAGE_PRED_TABLE} (${matchedImg.assessment_id || "latest"})`;
-        }
+      if (matched.image_prediction_category) {
+        loadedScores.imageCategory = matched.image_prediction_category;
+      } else if (imgProb !== null) {
+        loadedScores.imageCategory = imgProb >= BIOPSY_THRESHOLD ? "Cancer" : "Non-Cancer";
+      }
+
+      if (matched.image_prediction_response === 0 || matched.image_prediction_response === 1) {
+        loadedScores.imageResponse = matched.image_prediction_response;
+      } else if (loadedScores.imageCategory) {
+        loadedScores.imageResponse = loadedScores.imageCategory === "Cancer" ? 1 : 0;
+      }
+
+      const riskProb = normalizeProb(matched.risk_probability);
+      if (riskProb !== null) {
+        loadedScores.riskProb = riskProb;
+        loadedScores.riskSource = `${ORAL_PRED_TABLE} (${matched.assessment_id || "record"})`;
       }
     }
   } catch (err) {
-    console.warn("Score lookup note:", err);
+    console.error("Failed loading stored scores:", err);
   }
-}
-
-function clearOverrides() {
-  $("imageWeightInput").value = "50";
-  $("biopsyThresholdInput").value = "50";
-  $("manualScoreInput").value = "";
-  recalculateAndRender();
 }
 
 function recalculateAndRender() {
   if (!selectedPatient) return;
 
-  let imgWeightPct = Number($("imageWeightInput").value);
-  if (!Number.isFinite(imgWeightPct)) imgWeightPct = 50;
-  imgWeightPct = Math.min(100, Math.max(0, imgWeightPct));
-  const riskWeightPct = 100 - imgWeightPct;
-
-  let thresholdPct = Number($("biopsyThresholdInput").value);
-  if (!Number.isFinite(thresholdPct)) thresholdPct = 50;
-  thresholdPct = Math.min(95, Math.max(5, thresholdPct));
-
-  const manualRaw = $("manualScoreInput").value.trim();
-  const manualProb = manualRaw === "" ? null : normalizeProb(manualRaw);
-
   const imgProb = loadedScores.imageProb;
   const riskProb = loadedScores.riskProb;
+
+  const imgCategory = loadedScores.imageCategory || (imgProb !== null ? (imgProb >= BIOPSY_THRESHOLD ? "Cancer" : "Non-Cancer") : "Not Available");
+  const imgResponse = loadedScores.imageResponse !== null ? loadedScores.imageResponse : (imgProb !== null ? (imgProb >= BIOPSY_THRESHOLD ? 1 : 0) : null);
 
   $("imageScoreVal").textContent = imgProb !== null ? `${(imgProb * 100).toFixed(1)}%` : "Missing";
   $("imageScoreSource").textContent = loadedScores.imageSource;
   $("imageBar").style.width = imgProb !== null ? `${(imgProb * 100).toFixed(1)}%` : "0%";
 
+  const imgBadge = $("imageCategoryBadge");
+  imgBadge.textContent = imgResponse !== null ? `${imgCategory} (${imgResponse})` : imgCategory;
+  imgBadge.className = "pred-pill " + (imgCategory === "Cancer" ? "cancer" : (imgCategory === "Non-Cancer" ? "non-cancer" : ""));
+
+  $("imgPredSummary").textContent = imgProb !== null
+    ? `${imgCategory} · ${(imgProb * 100).toFixed(1)}%`
+    : "No Image Score Stored";
+
   $("riskScoreVal").textContent = riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "Missing";
   $("riskScoreSource").textContent = loadedScores.riskSource;
   $("riskBar").style.width = riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "0%";
 
-  $("riskWeightLabel").textContent =
-    `Clinical Risk Weight: ${riskWeightPct}% · Combined = (Image × ${imgWeightPct}%) + (Risk × ${riskWeightPct}%)`;
+  const riskLabel = getRiskLabel(riskProb);
+  const riskBadge = $("riskBandBadge");
+  riskBadge.textContent = riskLabel;
+  riskBadge.className = "pred-pill " + (riskProb !== null && riskProb >= 0.65 ? "cancer" : (riskProb !== null && riskProb < 0.35 ? "non-cancer" : ""));
+
+  $("riskPredSummary").textContent = riskProb !== null
+    ? `${riskLabel} · ${(riskProb * 100).toFixed(1)}%`
+    : "No Risk Score Stored";
 
   let combinedProb = null;
   let formulaNote = "";
 
-  if (manualProb !== null) {
-    combinedProb = manualProb;
-    formulaNote = "Using manual score override";
-  } else if (imgProb !== null && riskProb !== null) {
-    combinedProb = (imgProb * (imgWeightPct / 100)) + (riskProb * (riskWeightPct / 100));
-    formulaNote = `(${(imgProb * 100).toFixed(1)}% × ${imgWeightPct}%) + (${(riskProb * 100).toFixed(1)}% × ${riskWeightPct}%)`;
+  if (imgProb !== null && riskProb !== null) {
+    combinedProb = (imgProb * IMAGE_WEIGHT) + (riskProb * RISK_WEIGHT);
+    formulaNote = `(${(imgProb * 100).toFixed(1)}% × ${(IMAGE_WEIGHT * 100).toFixed(0)}%) + (${(riskProb * 100).toFixed(1)}% × ${(RISK_WEIGHT * 100).toFixed(0)}%)`;
   } else if (imgProb !== null) {
     combinedProb = imgProb;
-    formulaNote = "Based on stored image probability (risk score not stored)";
+    formulaNote = "Based on stored image_cancer_probability (risk_probability not stored)";
   } else if (riskProb !== null) {
     combinedProb = riskProb;
-    formulaNote = "Based on stored risk score (image score not stored)";
+    formulaNote = "Based on stored risk_probability (image_cancer_probability not stored)";
   }
 
   $("combinedFormulaText").textContent = formulaNote || "No stored scores available for this patient";
@@ -1407,17 +1411,21 @@ function recalculateAndRender() {
   const title = $("decisionTitle");
   const desc = $("decisionDesc");
   const criteriaList = $("decisionCriteria");
+  const combBadge = $("combinedBandBadge");
 
   banner.classList.remove("biopsy-yes", "biopsy-borderline", "biopsy-no");
 
   if (combinedProb === null) {
     $("combinedScoreVal").textContent = "—";
     $("combinedBar").style.width = "0%";
+    $("finalPredSummary").textContent = "Pending Stored Scores";
+    combBadge.textContent = "Pending";
+    combBadge.className = "pred-pill";
     banner.classList.add("biopsy-borderline");
-    tag.textContent = "Insufficient Data";
+    tag.textContent = "Awaiting Predictions";
     title.textContent = "No Stored Prediction Score Found";
-    desc.textContent = "Run Image Prediction or Risk Prediction for this patient first, or enter a manual probability above to generate a biopsy suggestion.";
-    criteriaList.innerHTML = "<li>Missing both stored image probability and clinical risk score.</li>";
+    desc.textContent = "Ensure image_cancer_probability and/or risk_probability are stored in oral_image_predictions for this patient.";
+    criteriaList.innerHTML = "<li>Missing stored image cancer probability and clinical risk probability.</li>";
     window._latestDecision = null;
     return;
   }
@@ -1431,96 +1439,117 @@ function recalculateAndRender() {
   const hasInduration = String(merged.lesion_texture || "").toLowerCase().includes("indurat");
   const hasHabit = String(merged.tobacco_chewing || "").toLowerCase() === "yes" || String(merged.smoking || "").toLowerCase() === "yes";
 
-  const borderlineLow = Math.max(10, thresholdPct - 10);
-  const suggestBiopsy = combinedPct >= thresholdPct || (combinedPct >= borderlineLow && (hasChronicUlcer || hasInduration));
-  const isBorderline = !suggestBiopsy && combinedPct >= borderlineLow;
+  const suggestBiopsy =
+    combinedProb >= BIOPSY_THRESHOLD ||
+    imgCategory === "Cancer" ||
+    (combinedProb >= BORDERLINE_THRESHOLD && (hasChronicUlcer || hasInduration));
 
-  const reasons = [
-    `Combined probability (${combinedPct.toFixed(1)}%) vs. biopsy threshold (${thresholdPct.toFixed(0)}%)`,
-    `Chronic ulcer > 2 weeks: ${hasChronicUlcer ? "Present (elevates concern)" : "Not flagged"}`,
-    `Indurated lesion texture: ${hasInduration ? "Present (elevates concern)" : "Not flagged"}`,
-    `Tobacco / smoking history: ${hasHabit ? "Present" : "Not flagged"}`
-  ];
+  const isBorderline = !suggestBiopsy && combinedProb >= BORDERLINE_THRESHOLD;
 
-  criteriaList.innerHTML = reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
+  const finalLabel = suggestBiopsy
+    ? "Biopsy Suggested"
+    : (isBorderline ? "Borderline · Review" : "Biopsy Not Suggested");
+
+  $("finalPredSummary").textContent = `${finalLabel} · ${combinedPct.toFixed(1)}%`;
+  combBadge.textContent = suggestBiopsy ? "Cancer / Biopsy" : (isBorderline ? "Borderline" : "Non-Cancer / Routine");
+  combBadge.className = "pred-pill " + (suggestBiopsy ? "cancer" : (!isBorderline ? "non-cancer" : ""));
+
+  criteriaList.innerHTML = [
+    `Image prediction: ${imgProb !== null ? `${imgCategory} (${(imgProb * 100).toFixed(1)}%)` : "Missing"}`,
+    `Risk prediction: ${riskProb !== null ? `${riskLabel} (${(riskProb * 100).toFixed(1)}%)` : "Missing"}`,
+    `Combined probability: ${combinedPct.toFixed(1)}% (internal biopsy threshold: ${(BIOPSY_THRESHOLD * 100).toFixed(0)}%)`,
+    `Clinical flags: Chronic ulcer > 2w (${hasChronicUlcer ? "Yes" : "No"}), Induration (${hasInduration ? "Yes" : "No"}), Tobacco/Smoking (${hasHabit ? "Yes" : "No"})`
+  ].map(item => `<li>${escapeHtml(item)}</li>`).join("");
 
   if (suggestBiopsy) {
     banner.classList.add("biopsy-yes");
     tag.textContent = "Biopsy Suggested";
-    title.textContent = "Recommend Oral Biopsy / Specialist Referral";
-    desc.textContent = `Combined OSCC probability is ${combinedPct.toFixed(1)}%, meeting or exceeding the biopsy threshold (${thresholdPct.toFixed(0)}%) or presenting high-concern clinical signs.`;
+    title.textContent = "Final Prediction: Suggest Oral Biopsy";
+    desc.textContent = `Combined OSCC probability is ${combinedPct.toFixed(1)}%. Image prediction is ${imgCategory} and risk prediction is ${riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "unscored"}. Proceed with biopsy / specialist evaluation.`;
   } else if (isBorderline) {
     banner.classList.add("biopsy-borderline");
-    tag.textContent = "Borderline · Close Follow-Up";
-    title.textContent = "Short-Interval Review — Consider Biopsy if Persistent";
-    desc.textContent = `Combined probability is ${combinedPct.toFixed(1)}%, slightly below the ${thresholdPct.toFixed(0)}% threshold. Re-evaluate within 14 days and proceed to biopsy if the lesion persists or worsens.`;
+    tag.textContent = "Borderline · Short Follow-Up";
+    title.textContent = "Final Prediction: Close Follow-Up Before Biopsy";
+    desc.textContent = `Combined OSCC probability is ${combinedPct.toFixed(1)}%. Image prediction is ${imgCategory} and risk prediction is ${riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "unscored"}. Re-assess lesion shortly and biopsy if persistent.`;
   } else {
     banner.classList.add("biopsy-no");
-    tag.textContent = "Biopsy Not Immediately Indicated";
-    title.textContent = "Routine Monitoring / Preventive Guidance";
-    desc.textContent = `Combined probability is ${combinedPct.toFixed(1)}%, below the ${thresholdPct.toFixed(0)}% biopsy threshold without high-risk clinical flags. Continue routine follow-up and risk-factor cessation support.`;
+    tag.textContent = "Biopsy Not Suggested";
+    title.textContent = "Final Prediction: Biopsy Not Immediately Indicated";
+    desc.textContent = `Combined OSCC probability is ${combinedPct.toFixed(1)}%. Image prediction is ${imgCategory} and risk prediction is ${riskProb !== null ? `${(riskProb * 100).toFixed(1)}%` : "unscored"}. Continue routine follow-up and habit cessation.`;
   }
 
   window._latestDecision = {
     patient_id: selectedPatient.patient_id,
-    patient_name: selectedPatient.patient_name || null,
-    assessment_id: selectedAssessment.assessment_id || selectedAssessment.opd_number || selectedAssessment.assessment_no || null,
-    assessment_no: String(selectedAssessment.assessment_no || selectedAssessment.assessment_id || "01"),
-    image_probability: imgProb,
-    risk_probability: riskProb,
+    patient_name: selectedPatient.patient_name || "Unknown Patient",
+    assessment_id: selectedAssessment.assessment_id || selectedAssessment.opd_number || `ASMT-${selectedPatient.patient_id}`,
+    assessment_no: String(selectedAssessment.assessment_no || "01"),
+    image_cancer_probability: imgProb !== null ? Number(imgProb.toFixed(4)) : null,
+    image_prediction_category: loadedScores.imageCategory || (imgProb !== null ? (imgProb >= BIOPSY_THRESHOLD ? "Cancer" : "Non-Cancer") : null),
+    image_prediction_response: imgResponse,
+    risk_probability: riskProb !== null ? Number(riskProb.toFixed(4)) : null,
     combined_probability: Number(combinedProb.toFixed(4)),
-    biopsy_suggested: suggestBiopsy
+    biopsy_suggested: suggestBiopsy,
+    final_prediction: finalLabel
   };
 }
 
 async function saveCombinedDecision() {
   const rec = window._latestDecision;
   if (!rec) {
-    showStatus("Select a patient with a valid probability before saving.", "err");
+    showStatus("Select a patient with stored prediction scores first.", "err");
     return;
   }
 
   if (!supabaseClient) {
-    showStatus(`Combined probability ${(rec.combined_probability * 100).toFixed(1)}% (${rec.biopsy_suggested ? "Biopsy Suggested" : "No Biopsy"}) evaluated in demo mode.`, "ok");
+    showStatus(
+      `Evaluated in demo mode: Image (${rec.image_cancer_probability != null ? (rec.image_cancer_probability * 100).toFixed(1) + "%" : "—"}) + Risk (${rec.risk_probability != null ? (rec.risk_probability * 100).toFixed(1) + "%" : "—"}) => ${(rec.combined_probability * 100).toFixed(1)}% (${rec.final_prediction}).`,
+      "ok"
+    );
     return;
   }
 
   const btn = $("saveDecisionBtn");
   btn.disabled = true;
-  btn.textContent = "Saving…";
-  showStatus("Saving combined probability & biopsy decision…", "info");
+  btn.textContent = "Storing…";
+  showStatus("Storing combined prediction into oral_image_predictions…", "info");
 
   try {
-    if (rec.assessment_id) {
-      const payload = {
-        patient_id: rec.patient_id,
-        patient_name: rec.patient_name,
-        assessment_id: rec.assessment_id,
-        assessment_no: rec.assessment_no,
-        combined_probability: rec.combined_probability,
-        biopsy_suggested: rec.biopsy_suggested
-      };
-      if (rec.risk_probability !== null) {
-        payload.risk_probability = rec.risk_probability;
-      }
+    const row = {
+      patient_id: rec.patient_id,
+      patient_name: rec.patient_name,
+      assessment_id: rec.assessment_id,
+      assessment_no: rec.assessment_no
+    };
 
-      const { error } = await supabaseClient
-        .from(PREDICTION_TABLE)
-        .upsert(payload, { onConflict: "assessment_id" });
-
-      if (error) throw error;
+    if (rec.image_cancer_probability !== null) {
+      row.image_cancer_probability = rec.image_cancer_probability;
+    }
+    if (rec.image_prediction_category === "Cancer" || rec.image_prediction_category === "Non-Cancer") {
+      row.image_prediction_category = rec.image_prediction_category;
+    }
+    if (rec.image_prediction_response === 0 || rec.image_prediction_response === 1) {
+      row.image_prediction_response = rec.image_prediction_response;
+    }
+    if (rec.risk_probability !== null) {
+      row.risk_probability = rec.risk_probability;
     }
 
+    const { error } = await supabaseClient
+      .from(ORAL_PRED_TABLE)
+      .upsert(row, { onConflict: "assessment_id" });
+
+    if (error) throw error;
+
     showStatus(
-      `Saved combined probability (${(rec.combined_probability * 100).toFixed(1)}%) — ${rec.biopsy_suggested ? "Biopsy Suggested" : "Biopsy Not Immediately Indicated"} for ${rec.patient_name || rec.patient_id}.`,
+      `Stored for ${rec.patient_name} (${rec.assessment_id}) · Image: ${rec.image_cancer_probability != null ? (rec.image_cancer_probability * 100).toFixed(1) + "%" : "—"} · Risk: ${rec.risk_probability != null ? (rec.risk_probability * 100).toFixed(1) + "%" : "—"} · Combined: ${(rec.combined_probability * 100).toFixed(1)}% · ${rec.final_prediction}.`,
       "ok"
     );
   } catch (err) {
-    console.error("Save error:", err);
-    showStatus(`Could not save to ${PREDICTION_TABLE}: ${err.message || err}. Combined score is still displayed above.`, "err");
+    console.error("Save combined decision error:", err);
+    showStatus(`Failed to store: ${err.message || err}`, "err");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Save Combined Result";
+    btn.textContent = "Store Combined Result";
   }
 }
 
@@ -1542,10 +1571,6 @@ $("patientQuickSelect").addEventListener("change", e => {
     selectPatient(allPatients[idx]);
   }
 });
-
-$("imageWeightInput").addEventListener("input", recalculateAndRender);
-$("biopsyThresholdInput").addEventListener("input", recalculateAndRender);
-$("manualScoreInput").addEventListener("input", recalculateAndRender);
 
 document.addEventListener("click", e => {
   if (!e.target.closest("#searchWrap")) {
